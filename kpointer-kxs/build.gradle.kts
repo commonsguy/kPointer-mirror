@@ -123,7 +123,7 @@ mavenPublishing {
   configure(KotlinMultiplatform(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml")))
 
   pom {
-    name = "KPointer for Kotlinx Serialization JSON"
+    name = "kPointer for Kotlinx Serialization JSON"
     description =
       "Support for reading and mutating kotlinx.serialization JsonObject and JsonArray values using JSON Pointer paths"
     inceptionYear = "2026"

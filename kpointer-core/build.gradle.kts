@@ -120,7 +120,7 @@ mavenPublishing {
   configure(KotlinMultiplatform(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml")))
 
   pom {
-    name = "KPointer"
+    name = "kPointer"
     description = "Provides RFC 6901 JSON Pointer support for Kotlin Multiplatform"
     inceptionYear = "2026"
     url = "https://codeberg.org/commonsguy/kpointer"

@@ -123,7 +123,7 @@ mavenPublishing {
   configure(KotlinMultiplatform(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml")))
 
   pom {
-    name = "KPointer Adapter"
+    name = "kPointer Adapter"
     description = "Provides a generic adapter API for using JSON Pointer with any object tree representation"
     inceptionYear = "2026"
     url = "https://codeberg.org/commonsguy/kpointer"

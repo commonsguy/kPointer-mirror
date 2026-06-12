@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KPointer"
+rootProject.name = "kPointer"
 include(":kpointer-adapter", ":kpointer-core", ":kpointer-kxs")
