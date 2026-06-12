@@ -1,7 +1,7 @@
 # KPointer Adapter
 
 A generic adapter API that decouples [KPointer](../kpointer-core/README.md) navigation and mutation from any
-specific JSON representation. Provides the core interfaces (`KpaStruct`, `KpaList`, `KpaPrimitive`,
+specific object tree representation. Provides the core interfaces (`KpaStruct`, `KpaList`, `KpaPrimitive`,
 `KpaElementFactory`) and pointer-based `get` and `mutate` operations that work with any conforming adapter.
 
 For most use cases, you do not depend on this module directly — the
@@ -9,7 +9,7 @@ For most use cases, you do not depend on this module directly — the
 `kotlinx.serialization` types and re-exports this module transitively.
 
 Depend on `kpointer-adapter` directly only when:
-- implementing a custom adapter for a different JSON library, or
+- implementing a custom adapter for a different object tree, or
 - writing generic code that must work with any adapter family.
 
 ## Supported Platforms

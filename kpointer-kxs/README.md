@@ -1,4 +1,4 @@
-# KPointer for kotlinx.serialization
+# kPointer for kotlinx.serialization
 
 Provides adapter implementations for [`kotlinx.serialization`](https://github.com/Kotlin/kotlinx.serialization)
 `JsonObject` and `JsonArray` values, enabling reading and mutation via JSON Pointer paths. Built on top of

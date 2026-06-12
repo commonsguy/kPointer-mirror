@@ -1,9 +1,10 @@
-# KPointer
+# kPointer
 
 Kotlin Multiplatform libraries for [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901) JSON Pointer support.
-Provides parsing, navigation, and manipulation of JSON Pointer expressions, a generic adapter API for integrating
-any JSON representation, and a complete implementation for
-[kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) JSON structures.
+
+Provides parsing, navigation, and manipulation of JSON Pointer and related expressions, a generic adapter API for integrating
+any object tree representation, and a complete implementation for [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) JSON structures.
+
 Supports JVM, Android, iOS, Linux, JavaScript, and WebAssembly targets.
 
 ## Modules
@@ -16,7 +17,7 @@ Supports JVM, Android, iOS, Linux, JavaScript, and WebAssembly targets.
 
 ## Dokka and KDocs
 
-Dokka documentation generated from the KDocs can be found [here](https://docs.commonsware.com/cw-json).
+Dokka documentation generated from the KDocs can be found [here](https://docs.commonsware.com/kpointer).
 
 ## Changelog
 

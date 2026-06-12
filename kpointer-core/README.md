@@ -4,7 +4,7 @@ An implementation of [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901) JSON Poi
 Provides parsing, segment access, and pointer arithmetic.
 
 If you want to navigate or mutate JSON content using pointer paths, see the
-[kpointer-adapter](../kpointer-adapter/README.md) module (for custom JSON representations) or the
+[kpointer-adapter](../kpointer-adapter/README.md) module (for custom object tree representations) or the
 [kpointer-kxs](../kpointer-kxs/README.md) module (for `kotlinx.serialization`).
 
 ## Supported Platforms
