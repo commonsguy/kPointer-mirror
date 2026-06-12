@@ -1,0 +1,128 @@
+/*
+ Copyright 2026 Mark L. Murphy
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+import io.gitlab.arturbosch.detekt.Detekt
+
+plugins {
+    alias(libs.plugins.android.kotlin.multiplatform.library) apply false
+    alias(libs.plugins.kotlinMultiplatform) apply false
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.detektifier)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.kover)
+    alias(libs.plugins.ktfmt) apply false
+    alias(libs.plugins.poko) apply false
+    alias(libs.plugins.vanniktech.mavenPublish) apply false
+}
+
+subprojects {
+    apply(plugin = "com.ncorti.ktfmt.gradle")
+    apply(plugin = "io.gitlab.arturbosch.detekt")
+
+    configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
+        googleStyle()
+        maxWidth.set(120)
+    }
+}
+
+dependencies {
+    detektPlugins(libs.detekt.rules.libraries)
+    dokka(project(":kpointer-adapter"))
+    dokka(project(":kpointer-core"))
+    dokka(project(":kpointer-kxs"))
+    dokkaPlugin(libs.dokka.versioning.plugin)
+    kover(project(":kpointer-adapter"))
+    kover(project(":kpointer-core"))
+    kover(project(":kpointer-kxs"))
+}
+
+val docVersionDir = rootProject.layout.projectDirectory
+  .dir("documentation/version/${libs.versions.kpointer.get()}")
+
+dokka {
+  pluginsConfiguration {
+    versioning {
+      version.set(libs.versions.kpointer.get())
+      olderVersionsDir.set(rootProject.layout.projectDirectory.dir("documentation/version/"))
+    }
+  }
+}
+
+tasks.named("dokkaGeneratePublicationHtml", org.jetbrains.dokka.gradle.tasks.DokkaGeneratePublicationTask::class) {
+  outputDirectory.set(docVersionDir)
+}
+
+kover {
+    reports {
+        total {
+            xml
+            html
+        }
+
+        verify {
+            rule {
+                bound {
+                    minValue = 100
+                }
+            }
+        }
+    }
+}
+
+detekt {
+    toolVersion = "1.23.8"
+    config.setFrom("config/detekt/detekt.yml")
+    buildUponDefaultConfig = true
+    debug = true
+}
+val checkLegacyAbi by tasks.registering {
+    description = "Check ABI compatibility across all submodules"
+    subprojects.forEach { dependsOn("${it.path}:checkLegacyAbi") }
+}
+val detektAll by tasks.registering(Detekt::class) {
+    description = "Run detekt analysis on entire project"
+    parallel = true
+    buildUponDefaultConfig = true
+    config.setFrom("config/detekt/detekt.yml")
+    setSource(files(projectDir))
+    include("**/*.kt", "**/*.kts")
+    exclude(
+        "resources/",
+        "**/build/**",
+        "**/androidDebug/**",
+        "**/commonTest/**",
+        "**/build.gradle.kts",
+    )
+}
+val hostTest by tasks.registering {
+    description = "Runs all non-browser tests across all submodules"
+    subprojects.forEach { sub ->
+        dependsOn(
+            sub.tasks.matching { task ->
+                task.name in
+                    setOf(
+                        "iosSimulatorArm64Test",
+                        "iosX64Test",
+                        "jsNodeTest",
+                        "jvmTest",
+                        "linuxX64Test",
+                        "testAndroidHostTest",
+                        "wasmJsNodeTest",
+                    )
+            }
+        )
+    }
+}

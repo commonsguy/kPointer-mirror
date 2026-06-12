@@ -1,0 +1,58 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.commonsware.json:kmp-jsonpointer-kxs>
+open annotation class com.commonsware.json.pointer.kxs/JsonMutationDsl : kotlin/Annotation { // com.commonsware.json.pointer.kxs/JsonMutationDsl|null[0]
+    constructor <init>() // com.commonsware.json.pointer.kxs/JsonMutationDsl.<init>|<init>(){}[0]
+}
+
+final class com.commonsware.json.pointer.kxs/JsonArrayMutationScope { // com.commonsware.json.pointer.kxs/JsonArrayMutationScope|null[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Boolean) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Boolean){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Double) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Double){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Float) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Float){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Int) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Int){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Long) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Long){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Nothing?) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Nothing?){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/String) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.String){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlinx.serialization.json/JsonElement) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlinx.serialization.json.JsonElement){}[0]
+    final fun (kotlin/String).to(kotlin/Boolean) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.Boolean){}[0]
+    final fun (kotlin/String).to(kotlin/Double) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.Double){}[0]
+    final fun (kotlin/String).to(kotlin/Float) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.Float){}[0]
+    final fun (kotlin/String).to(kotlin/Int) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.Int){}[0]
+    final fun (kotlin/String).to(kotlin/Long) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.Long){}[0]
+    final fun (kotlin/String).to(kotlin/Nothing?) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.Nothing?){}[0]
+    final fun (kotlin/String).to(kotlin/String) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlin.String){}[0]
+    final fun (kotlin/String).to(kotlinx.serialization.json/JsonElement) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.to|to@kotlin.String(kotlinx.serialization.json.JsonElement){}[0]
+    final fun remove(com.commonsware.json.pointer/JsonPointer) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.remove|remove(com.commonsware.json.pointer.JsonPointer){}[0]
+    final fun remove(kotlin/String) // com.commonsware.json.pointer.kxs/JsonArrayMutationScope.remove|remove(kotlin.String){}[0]
+}
+
+final class com.commonsware.json.pointer.kxs/JsonObjectMutationScope { // com.commonsware.json.pointer.kxs/JsonObjectMutationScope|null[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Boolean) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Boolean){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Double) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Double){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Float) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Float){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Int) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Int){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Long) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Long){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/Nothing?) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.Nothing?){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlin/String) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlin.String){}[0]
+    final fun (com.commonsware.json.pointer/JsonPointer).to(kotlinx.serialization.json/JsonElement) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@com.commonsware.json.pointer.JsonPointer(kotlinx.serialization.json.JsonElement){}[0]
+    final fun (kotlin/String).to(kotlin/Boolean) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.Boolean){}[0]
+    final fun (kotlin/String).to(kotlin/Double) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.Double){}[0]
+    final fun (kotlin/String).to(kotlin/Float) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.Float){}[0]
+    final fun (kotlin/String).to(kotlin/Int) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.Int){}[0]
+    final fun (kotlin/String).to(kotlin/Long) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.Long){}[0]
+    final fun (kotlin/String).to(kotlin/Nothing?) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.Nothing?){}[0]
+    final fun (kotlin/String).to(kotlin/String) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlin.String){}[0]
+    final fun (kotlin/String).to(kotlinx.serialization.json/JsonElement) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.to|to@kotlin.String(kotlinx.serialization.json.JsonElement){}[0]
+    final fun remove(com.commonsware.json.pointer/JsonPointer) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.remove|remove(com.commonsware.json.pointer.JsonPointer){}[0]
+    final fun remove(kotlin/String) // com.commonsware.json.pointer.kxs/JsonObjectMutationScope.remove|remove(kotlin.String){}[0]
+}
+
+final fun (kotlinx.serialization.json/JsonArray).com.commonsware.json.pointer.kxs/get(com.commonsware.json.pointer/JsonPointer): kotlinx.serialization.json/JsonElement? // com.commonsware.json.pointer.kxs/get|get@kotlinx.serialization.json.JsonArray(com.commonsware.json.pointer.JsonPointer){}[0]
+final fun (kotlinx.serialization.json/JsonArray).com.commonsware.json.pointer.kxs/mutate(kotlin/Function1<com.commonsware.json.pointer.kxs/JsonArrayMutationScope, kotlin/Unit>): kotlinx.serialization.json/JsonArray // com.commonsware.json.pointer.kxs/mutate|mutate@kotlinx.serialization.json.JsonArray(kotlin.Function1<com.commonsware.json.pointer.kxs.JsonArrayMutationScope,kotlin.Unit>){}[0]
+final fun (kotlinx.serialization.json/JsonObject).com.commonsware.json.pointer.kxs/get(com.commonsware.json.pointer/JsonPointer): kotlinx.serialization.json/JsonElement? // com.commonsware.json.pointer.kxs/get|get@kotlinx.serialization.json.JsonObject(com.commonsware.json.pointer.JsonPointer){}[0]
+final fun (kotlinx.serialization.json/JsonObject).com.commonsware.json.pointer.kxs/mutate(kotlin/Function1<com.commonsware.json.pointer.kxs/JsonObjectMutationScope, kotlin/Unit>): kotlinx.serialization.json/JsonObject // com.commonsware.json.pointer.kxs/mutate|mutate@kotlinx.serialization.json.JsonObject(kotlin.Function1<com.commonsware.json.pointer.kxs.JsonObjectMutationScope,kotlin.Unit>){}[0]
