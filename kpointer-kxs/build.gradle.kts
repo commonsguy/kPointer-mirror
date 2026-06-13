@@ -53,7 +53,11 @@ kotlin {
     withHostTestBuilder {}.configure {}
     withDeviceTestBuilder { sourceSetTreeName = "test" }
 
-    compilations.configureEach { compilerOptions.configure { jvmTarget.set(JvmTarget.JVM_11) } }
+    compilations.all {
+      compileTaskProvider.configure {
+        compilerOptions.jvmTarget.set(JvmTarget.JVM_11)
+      }
+    }
   }
 
   iosX64()
