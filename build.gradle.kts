@@ -107,22 +107,24 @@ val detektAll by tasks.registering(Detekt::class) {
         "**/build.gradle.kts",
     )
 }
+
 val hostTest by tasks.registering {
     description = "Runs all non-browser tests across all submodules"
+    val targetNames = listOf(
+        "iosSimulatorArm64Test",
+        "iosX64Test",
+        "jsNodeTest",
+        "jvmTest",
+        "linuxX64Test",
+        "testAndroidHostTest",
+        "wasmJsNodeTest",
+    )
+
     subprojects.forEach { sub ->
-        dependsOn(
-            sub.tasks.matching { task ->
-                task.name in
-                    setOf(
-                        "iosSimulatorArm64Test",
-                        "iosX64Test",
-                        "jsNodeTest",
-                        "jvmTest",
-                        "linuxX64Test",
-                        "testAndroidHostTest",
-                        "wasmJsNodeTest",
-                    )
+        targetNames.forEach { name ->
+            if (name in sub.tasks.names) {
+                dependsOn("${sub.path}:$name")
             }
-        )
+        }
     }
 }

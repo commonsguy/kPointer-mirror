@@ -9,6 +9,7 @@ captures
 local.properties
 xcuserdata
 .kotlin
+.konan
 *.gpg
 /docs/superpowers
 .claude
