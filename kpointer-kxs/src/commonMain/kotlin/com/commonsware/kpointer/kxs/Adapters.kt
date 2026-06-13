@@ -23,6 +23,7 @@ import com.commonsware.kpointer.adapter.KpaElementFactory
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaPrimitive
 import com.commonsware.kpointer.adapter.KpaStruct
+import com.commonsware.kpointer.adapter.get
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull

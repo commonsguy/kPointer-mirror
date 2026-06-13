@@ -1,12 +1,12 @@
 package com.commonsware.kpointer.kxs
 
 import com.commonsware.kpointer.KPointer
-import com.commonsware.kpointer.adapter.get
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.types.shouldBeInstanceOf
+import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeSameInstanceAs
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.buildJsonObject
@@ -38,92 +38,47 @@ val JsonObjectExtensionsSuite by testSuite {
       }
     }
     .asParameterForEach {
-      test("root") { underTest ->
-        (underTest.asKpaStruct()[KPointer.ROOT] as JsonObjectAdapter).backing shouldBeSameInstanceAs underTest
-      }
+      test("root") { underTest -> (underTest[KPointer.ROOT] as JsonObject) shouldBeSameInstanceAs underTest }
 
       test("first level") { underTest ->
-        val adapter = underTest.asKpaStruct()
-        adapter[KPointer.from("/booleanTrue")]
-          ?.let { it as JsonPrimitiveAdapter }
-          ?.backing
-          ?.jsonPrimitive
-          ?.boolean shouldBe true
-        adapter[KPointer.from("/booleanFalse")]
-          ?.let { it as JsonPrimitiveAdapter }
-          ?.backing
-          ?.jsonPrimitive
-          ?.boolean shouldBe false
-        adapter[KPointer.from("/string")]?.let { it as JsonPrimitiveAdapter }?.backing?.jsonPrimitive?.content shouldBe
-          "hello"
-        adapter[KPointer.from("/null")]
-          ?.let { it as JsonPrimitiveAdapter }
-          ?.backing
-          ?.jsonPrimitive
-          ?.contentOrNull shouldBe null
-        adapter[KPointer.from("/int")]?.let { it as JsonPrimitiveAdapter }?.backing?.jsonPrimitive?.int shouldBe 1337
-        adapter[KPointer.from("/float")]?.let { it as JsonPrimitiveAdapter }?.backing?.jsonPrimitive?.float shouldBe
-          3.14159f
-        adapter[KPointer.from("/double")]?.let { it as JsonPrimitiveAdapter }?.backing?.jsonPrimitive?.double shouldBe
-          2.71828
-        adapter[KPointer.from("/array")].shouldBeInstanceOf<JsonArrayAdapter>()
-        adapter[KPointer.from("/object")].shouldBeInstanceOf<JsonObjectAdapter>()
+        underTest[KPointer.from("/booleanTrue")]?.jsonPrimitive?.boolean shouldBe true
+        underTest[KPointer.from("/booleanFalse")]?.jsonPrimitive?.boolean shouldBe false
+        underTest[KPointer.from("/string")]?.jsonPrimitive?.content shouldBe "hello"
+        underTest[KPointer.from("/null")]?.jsonPrimitive?.contentOrNull shouldBe null
+        underTest[KPointer.from("/int")]?.jsonPrimitive?.int shouldBe 1337
+        underTest[KPointer.from("/float")]?.jsonPrimitive?.float shouldBe 3.14159f
+        underTest[KPointer.from("/double")]?.jsonPrimitive?.double shouldBe 2.71828
+        underTest.arrayAt("/array") shouldNotBe null
+        underTest.objectAt("/object") shouldNotBe null
       }
 
       test("second level") { underTest ->
-        val adapter = underTest.asKpaStruct()
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/booleanTrue/0")] }
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/booleanFalse/0")] }
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/string/0")] }
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/null/0")] }
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/int/0")] }
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/float/0")] }
-        shouldThrow<IllegalStateException> { adapter[KPointer.from("/double/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/booleanTrue/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/booleanFalse/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/string/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/null/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/int/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/float/0")] }
+        shouldThrow<IllegalStateException> { underTest[KPointer.from("/double/0")] }
 
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter).backing["booleanTrue"]?.jsonPrimitive?.boolean shouldBe
-          true
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter)
-          .backing["booleanFalse"]
-          ?.jsonPrimitive
-          ?.boolean shouldBe false
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter).backing["string"]?.jsonPrimitive?.content shouldBe
-          "hello"
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter).backing["null"]?.jsonPrimitive?.contentOrNull shouldBe
-          null
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter).backing["int"]?.jsonPrimitive?.int shouldBe 1337
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter).backing["float"]?.jsonPrimitive?.float shouldBe
-          3.14159f
-        (adapter[KPointer.from("/object")] as JsonObjectAdapter).backing["double"]?.jsonPrimitive?.double shouldBe
-          2.71828
+        underTest.objectAt("/object")?.get("booleanTrue")?.jsonPrimitive?.boolean shouldBe true
+        underTest.objectAt("/object")?.get("booleanFalse")?.jsonPrimitive?.boolean shouldBe false
+        underTest.objectAt("/object")?.get("string")?.jsonPrimitive?.content shouldBe "hello"
+        underTest.objectAt("/object")?.get("null")?.jsonPrimitive?.contentOrNull shouldBe null
+        underTest.objectAt("/object")?.get("int")?.jsonPrimitive?.int shouldBe 1337
+        underTest.objectAt("/object")?.get("float")?.jsonPrimitive?.float shouldBe 3.14159f
+        underTest.objectAt("/object")?.get("double")?.jsonPrimitive?.double shouldBe 2.71828
       }
 
       test("third level") { underTest ->
-        val adapter = underTest.asKpaStruct()
         (0..9).forEach { index ->
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter)
-            .backing["booleanTrue"]
-            ?.jsonPrimitive
-            ?.boolean shouldBe true
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter)
-            .backing["booleanFalse"]
-            ?.jsonPrimitive
-            ?.boolean shouldBe false
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter)
-            .backing["string"]
-            ?.jsonPrimitive
-            ?.content shouldBe "hello"
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter)
-            .backing["null"]
-            ?.jsonPrimitive
-            ?.contentOrNull shouldBe null
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter).backing["int"]?.jsonPrimitive?.int shouldBe
-            1337
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter).backing["float"]?.jsonPrimitive?.float shouldBe
-            3.14159f
-          (adapter[KPointer.from("/array/$index")] as JsonObjectAdapter)
-            .backing["double"]
-            ?.jsonPrimitive
-            ?.double shouldBe 2.71828
+          underTest.objectAt("/array/$index")?.get("booleanTrue")?.jsonPrimitive?.boolean shouldBe true
+          underTest.objectAt("/array/$index")?.get("booleanFalse")?.jsonPrimitive?.boolean shouldBe false
+          underTest.objectAt("/array/$index")?.get("string")?.jsonPrimitive?.content shouldBe "hello"
+          underTest.objectAt("/array/$index")?.get("null")?.jsonPrimitive?.contentOrNull shouldBe null
+          underTest.objectAt("/array/$index")?.get("int")?.jsonPrimitive?.int shouldBe 1337
+          underTest.objectAt("/array/$index")?.get("float")?.jsonPrimitive?.float shouldBe 3.14159f
+          underTest.objectAt("/array/$index")?.get("double")?.jsonPrimitive?.double shouldBe 2.71828
         }
       }
     }

@@ -47,11 +47,13 @@ dependencies {
 
 ## Usage
 
-Wrap a `JsonObject` with `asKpaStruct()` or a `JsonArray` with `asKpaList()` to obtain an adapter. The adapter
-supports navigation and mutation via `KPointer` paths. Call `toJsonElement()` on any adapter or result element to
-convert back to a kotlinx.serialization `JsonElement`.
+Most consumers should use the convenience extensions on `JsonObject`, `JsonArray`, and
+`JsonElement` directly. These let you read and mutate kotlinx.serialization JSON values
+via JSON Pointer paths without going through the adapter layer.
 
-### Reading with a Pointer
+### Reading a Value
+
+Use the `[]` operator with a `KPointer` to retrieve a value:
 
 ```kotlin
 val obj = buildJsonObject {
@@ -61,47 +63,83 @@ val obj = buildJsonObject {
     }
 }
 
-// Navigate to a value; result is a KpaElement?
-val nameElem: KpaElement? = obj.asKpaStruct()[KPointer.from("/user/name")]
-
-// Convert to JsonElement when you need kotlinx.serialization types
-val name: JsonElement? = nameElem?.toJsonElement()
+val name: JsonElement? = obj[KPointer.from("/user/name")]
 println(name)  // "Alice"
 
 // Returns null for missing paths
-val missing: KpaElement? = obj.asKpaStruct()[KPointer.from("/user/email")]
+val missing: JsonElement? = obj[KPointer.from("/user/email")]
 println(missing)  // null
+```
 
+Use `elementAt` when you want to pass a plain string instead of constructing a `KPointer`:
+
+```kotlin
+val name: JsonElement? = obj.elementAt("/user/name")
+```
+
+`JsonArray` works the same way:
+
+```kotlin
 val arr = buildJsonArray {
     addJsonObject { put("name", "Bob") }
     addJsonObject { put("name", "Carol") }
 }
-val second: KpaElement? = arr.asKpaList()[KPointer.from("/1/name")]
+val second: JsonElement? = arr[KPointer.from("/1/name")]
+```
+
+### Typed Accessors
+
+When you know the shape at a path, use the typed accessors. They return `null` for absent
+paths and throw `IllegalArgumentException` for type mismatches (matching the `jsonObject` /
+`jsonArray` / `jsonPrimitive` idiom from kotlinx.serialization):
+
+```kotlin
+val user: JsonObject?    = obj.objectAt("/user")
+val tags: JsonArray?     = obj.arrayAt("/user/tags")
+val name: JsonPrimitive? = obj.primitiveAt("/user/name")
+```
+
+Each accessor also accepts a pre-parsed `KPointer`:
+
+```kotlin
+val pointer = KPointer.from("/user/name")
+val name: JsonPrimitive? = obj.primitiveAt(pointer)
+```
+
+### Checking Whether a Path Exists
+
+`contains` distinguishes "absent" from "present and `JsonNull`":
+
+```kotlin
+KPointer.from("/user/name") in obj      // true
+obj.contains(KPointer.from("/user/nullField"))  // true even if value is JsonNull
+obj.contains(KPointer.from("/missing"))         // false
 ```
 
 ### Mutating a JsonObject
 
-Call `asKpaStruct()` to wrap a `JsonObject`, apply changes with `mutate()`, then call `toJsonElement()` to
-retrieve the updated `JsonObject`:
+Call `mutate` on a `JsonObject`. It returns a new `JsonObject`; the original is unchanged:
 
 ```kotlin
-val original = buildJsonObject { put("count", 1) }
+val updated: JsonObject = obj.mutate {
+    "/user/name"   to "Bob"
+    "/user/active" to true
+    "/user/age"    to 42
+    "/user/ratio"  to 3.14
+    "/user/temp"   to null
+    remove("/user/deprecated")
+}
+```
 
-// Supported value types: String, Boolean, Int, Long, Float, Double, null, KpaElement
-val updated = original.asKpaStruct().mutate {
-    "/name"    to "Alice"
-    "/active"  to true
-    "/count"   to 42
-    "/ratio"   to 3.14
-    "/deleted" to null
-}.toJsonElement() as JsonObject
-// original is unchanged; updated contains all the new values
+Supported value types on the right-hand side of `to`: `String`, `Boolean`, `Int`, `Long`,
+`Float`, `Double`, `null`, and `KpaElement` (wrap a `JsonElement` with `.toKpaElement()`
+to insert a nested object or array).
 
-// KPointer receiver form (avoids re-parsing the pointer string on each call)
-val pointer = KPointer.from("/name")
-val updated2 = original.asKpaStruct().mutate {
-    pointer to "Bob"
-}.toJsonElement() as JsonObject
+Use a pre-parsed `KPointer` as the receiver to avoid re-parsing on each call:
+
+```kotlin
+val pointer = KPointer.from("/user/name")
+val updated = obj.mutate { pointer to "Carol" }
 ```
 
 ### Mutating a JsonArray
@@ -110,32 +148,36 @@ val updated2 = original.asKpaStruct().mutate {
 val original = buildJsonArray { add("a"); add("b"); add("c") }
 
 // Replace element at index 1
-val replaced = original.asKpaList().mutate { "/1" to "B" }.toJsonElement() as JsonArray
+val replaced: JsonArray = original.mutate { "/1" to "B" }
 // ["a", "B", "c"]
 
 // Append using the RFC 6901 "-" segment
-val appended = original.asKpaList().mutate { "/-" to "d" }.toJsonElement() as JsonArray
+val appended: JsonArray = original.mutate { "/-" to "d" }
 // ["a", "b", "c", "d"]
+
+// Remove element at index 1
+val removed: JsonArray = original.mutate { remove("/1") }
+// ["a", "c"]
 ```
 
 ### Nested Paths
 
+Both `mutate` variants navigate arbitrarily deep paths in a single call:
+
 ```kotlin
 // Deep set in a JsonObject
 val obj = buildJsonObject {
-    putJsonObject("address") {
-        put("city", "Springfield")
-    }
-}.asKpaStruct().mutate {
+    putJsonObject("address") { put("city", "Springfield") }
+}.mutate {
     "/address/city" to "Shelbyville"
-}.toJsonElement() as JsonObject
+}
 
 // Deep set in a JsonArray
 val arr = buildJsonArray {
     addJsonArray { add("x"); add("y") }
-}.asKpaList().mutate {
+}.mutate {
     "/0/1" to "Z"
-}.toJsonElement() as JsonArray
+}
 // [["x", "Z"]]
 ```
 
@@ -145,20 +187,41 @@ val arr = buildJsonArray {
 val obj = buildJsonObject {
     put("keep", "yes")
     put("remove", "me")
-}.asKpaStruct().mutate {
+}.mutate {
     remove("/remove")
     // or: remove(KPointer.from("/remove"))
-}.toJsonElement() as JsonObject
+}
 // { "keep": "yes" }
 
-val arr = buildJsonArray { add("a"); add("b"); add("c") }.asKpaList().mutate {
+val arr = buildJsonArray { add("a"); add("b"); add("c") }.mutate {
     remove("/1")
-}.toJsonElement() as JsonArray
+}
 // ["a", "c"]
 ```
 
-Removing a key that does not exist throws `IllegalArgumentException`. Removing an out-of-bounds array index
-throws `IndexOutOfBoundsException`.
+Removing a key that does not exist throws `IllegalArgumentException`. Removing an
+out-of-bounds array index throws `IndexOutOfBoundsException`.
+
+## Supplying Adapters to Other Libraries
+
+If you are integrating with code that consumes `KpaStruct` or `KpaList` directly — for
+instance, a generic adapter-based library built on top of `kpointer-adapter` — wrap a
+`JsonObject` with `asKpaStruct()` or a `JsonArray` with `asKpaList()`:
+
+```kotlin
+val struct: KpaStruct = obj.asKpaStruct()
+someLibrary.consume(struct)
+
+val list: KpaList = arr.asKpaList()
+someLibrary.consume(list)
+```
+
+To convert a `KpaElement` produced by the adapter layer back into a kotlinx.serialization
+type, call `toJsonElement()`:
+
+```kotlin
+val element: JsonElement = someKpaElement.toJsonElement()
+```
 
 ## Changelog
 

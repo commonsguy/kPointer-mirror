@@ -30,6 +30,21 @@ public final class com/commonsware/json/pointer/kxs/JsonArrayMutationScopeKt {
 public abstract interface annotation class com/commonsware/json/pointer/kxs/JsonMutationDsl : java/lang/annotation/Annotation {
 }
 
+public final class com/commonsware/kpointer/kxs/PointerExtensionsKt {
+	public static final fun arrayAt (Lkotlinx/serialization/json/JsonElement;Lcom/commonsware/kpointer/KPointer;)Lkotlinx/serialization/json/JsonArray;
+	public static final fun arrayAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonArray;
+	public static final fun contains (Lkotlinx/serialization/json/JsonElement;Lcom/commonsware/kpointer/KPointer;)Z
+	public static final fun elementAt (Lkotlinx/serialization/json/JsonElement;Lcom/commonsware/kpointer/KPointer;)Lkotlinx/serialization/json/JsonElement;
+	public static final fun elementAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+	public static final fun get (Lkotlinx/serialization/json/JsonElement;Lcom/commonsware/kpointer/KPointer;)Lkotlinx/serialization/json/JsonElement;
+	public static final fun mutate (Lkotlinx/serialization/json/JsonArray;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonArray;
+	public static final fun mutate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun objectAt (Lkotlinx/serialization/json/JsonElement;Lcom/commonsware/kpointer/KPointer;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun objectAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonObject;
+	public static final fun primitiveAt (Lkotlinx/serialization/json/JsonElement;Lcom/commonsware/kpointer/KPointer;)Lkotlinx/serialization/json/JsonPrimitive;
+	public static final fun primitiveAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonPrimitive;
+}
+
 public final class com/commonsware/json/pointer/kxs/JsonObjectExtensionsKt {
 	public static final fun get--CDvxa0 (Lkotlinx/serialization/json/JsonObject;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/serialization/json/JsonElement;
 }
