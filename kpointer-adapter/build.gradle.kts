@@ -53,11 +53,7 @@ kotlin {
     withHostTestBuilder {}.configure {}
     withDeviceTestBuilder { sourceSetTreeName = "test" }
 
-    compilations.all {
-      compileTaskProvider.configure {
-        compilerOptions.jvmTarget.set(JvmTarget.JVM_11)
-      }
-    }
+    compilations.all { compileTaskProvider.configure { compilerOptions.jvmTarget.set(JvmTarget.JVM_11) } }
   }
 
   iosX64()
@@ -106,8 +102,7 @@ dokka {
     skipDeprecated.set(false)
 
     val ref = providers.gradleProperty("DOKKA_REF").orNull ?: "branch/main"
-    val repoUrl =
-      "https://codeberg.org/commonsguy/kpointer/src/$ref/kpointer-adapter/src/commonMain/kotlin"
+    val repoUrl = "https://codeberg.org/commonsguy/kPointer/src/$ref/kpointer-adapter/src/commonMain/kotlin"
 
     sourceLink {
       localDirectory.set(project.file("src/commonMain/kotlin"))
@@ -130,7 +125,7 @@ mavenPublishing {
     name = "kPointer Adapter"
     description = "Provides a generic adapter API for using JSON Pointer with any object tree representation"
     inceptionYear = "2026"
-    url = "https://codeberg.org/commonsguy/kpointer"
+    url = "https://codeberg.org/commonsguy/kPointer"
 
     licenses {
       license {
@@ -148,9 +143,9 @@ mavenPublishing {
     }
 
     scm {
-      url = "https://codeberg.org/commonsguy/kpointer"
-      connection = "scm:git:https://codeberg.org/commonsguy/kpointer.git"
-      developerConnection = "scm:git:ssh://codeberg.org/commonsguy/kpointer.git"
+      url = "https://codeberg.org/commonsguy/kPointer"
+      connection = "scm:git:https://codeberg.org/commonsguy/kPointer.git"
+      developerConnection = "scm:git:ssh://codeberg.org/commonsguy/kPointer.git"
     }
   }
 }

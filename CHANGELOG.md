@@ -12,3 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 Initial release, after migration from the original [cw-json](https://codeberg.org/commonsguy/cw-json) project.
+
+[Unreleased]: https://codeberg.org/commonsguy/kPointer/compare/0.1.0...HEAD
+[0.1.0]: https://codeberg.org/commonsguy/kPointer/releases/tag/0.1.0
