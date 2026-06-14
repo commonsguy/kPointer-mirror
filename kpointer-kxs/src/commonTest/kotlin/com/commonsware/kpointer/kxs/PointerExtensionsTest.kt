@@ -67,6 +67,9 @@ val PointerExtensionsSuite by testSuite {
       (sampleObject[KPointer.from("/tags/1")] as JsonPrimitive).content shouldBe "editor"
     }
     test("returns null for absent key in JsonObject") { sampleObject[KPointer.from("/missing")] shouldBe null }
+    test("returns null for absent key inside nested JsonObject in JsonArray") {
+      sampleArray[KPointer.from("/2/missing")] shouldBe null
+    }
     test("throws when navigating through a primitive in JsonObject") {
       shouldThrow<IllegalStateException> { sampleObject[KPointer.from("/name/x")] }
     }

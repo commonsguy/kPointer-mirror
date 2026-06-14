@@ -29,6 +29,9 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.longOrNull
 
 /**
  * Common interface for all kxs adapters, exposing the underlying [JsonElement].
@@ -147,7 +150,42 @@ public class JsonArrayAdapter(public override val backing: JsonArray) : JsonElem
  *
  * @param backing The underlying [JsonPrimitive].
  */
-public class JsonPrimitiveAdapter(public override val backing: JsonPrimitive) : JsonElementAdapter, KpaPrimitive
+public class JsonPrimitiveAdapter(public override val backing: JsonPrimitive) : JsonElementAdapter, KpaPrimitive {
+  /** `true` if [backing] was constructed with a string value. */
+  override val isString: Boolean
+    get() = backing.isString
+
+  /** `true` if [backing] is a non-string whose content parses as a boolean (`"true"` or `"false"`). */
+  override val isBoolean: Boolean
+    get() = !backing.isString && backing.booleanOrNull != null
+
+  /** `true` if [backing] is a non-string, non-boolean value whose content parses as a [Double]. */
+  override val isNumber: Boolean
+    get() = !backing.isString && backing.doubleOrNull != null && backing.booleanOrNull == null
+
+  /** `true` if [backing] is [JsonNull]. */
+  override val isNull: Boolean
+    get() = backing is JsonNull
+
+  /** The unquoted string content if [isString]; `null` otherwise. */
+  override val stringOrNull: String?
+    get() = if (isString) backing.content else null
+
+  /** The boolean value if [isBoolean]; `null` otherwise. */
+  override val booleanOrNull: Boolean?
+    get() = if (isBoolean) backing.booleanOrNull else null
+
+  /** The numeric value as [Double] if [isNumber]; `null` otherwise. */
+  override val doubleOrNull: Double?
+    get() = if (isNumber) backing.doubleOrNull else null
+
+  /** The numeric value as [Long] if [isNumber] and the content is integer-representable; `null` otherwise. */
+  override val longOrNull: Long?
+    get() = if (isNumber) backing.longOrNull else null
+
+  /** The unquoted string content for strings; the JSON-literal representation for all other types. */
+  override fun renderedString(): String = if (isString) backing.content else backing.toString()
+}
 
 /**
  * Wraps this [JsonElement] in the appropriate [JsonElementAdapter].

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `KpaPrimitive` now exposes typed accessors (`isString`, `isBoolean`, `isNumber`, `isNull`, `stringOrNull`,
+  `booleanOrNull`, `doubleOrNull`, `longOrNull`) and `renderedString()` for inspecting and unwrapping leaf values
+  without depending on a concrete adapter type.
+
 ## [0.1.0] - 2026-06-14
 
 ### Added

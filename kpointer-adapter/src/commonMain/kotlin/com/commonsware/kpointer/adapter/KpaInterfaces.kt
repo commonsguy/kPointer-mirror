@@ -26,12 +26,64 @@ package com.commonsware.kpointer.adapter
 public sealed interface KpaElement
 
 /**
- * Marker interface representing a leaf value (string, number, boolean, null, etc.).
+ * Represents a leaf value (string, number, boolean, or null) in an adapter-neutral way.
  *
- * Reads of typed contents are done via the implementing adapter's concrete type — the abstraction itself exposes no
- * typed accessors.
+ * Typed accessors ([isString], [isBoolean], [isNumber], [isNull], [stringOrNull], [booleanOrNull], [doubleOrNull],
+ * [longOrNull]) allow callers to inspect and unwrap the value without depending on a concrete adapter type. Use
+ * [renderedString] to obtain a human-readable representation.
  */
-public interface KpaPrimitive : KpaElement
+public interface KpaPrimitive : KpaElement {
+  /** `true` if this primitive holds a JSON string value. */
+  public val isString: Boolean
+
+  /** `true` if this primitive holds a JSON boolean value. */
+  public val isBoolean: Boolean
+
+  /** `true` if this primitive holds a JSON number value (integer or floating-point, but not boolean). */
+  public val isNumber: Boolean
+
+  /** `true` if this primitive represents JSON null. */
+  public val isNull: Boolean
+
+  /**
+   * The string content if [isString]; `null` otherwise.
+   *
+   * @return The unquoted string value, or `null` if the primitive is not a string.
+   */
+  public val stringOrNull: String?
+
+  /**
+   * The boolean value if [isBoolean]; `null` otherwise.
+   *
+   * @return The boolean value, or `null` if the primitive is not a boolean.
+   */
+  public val booleanOrNull: Boolean?
+
+  /**
+   * The numeric value as [Double] if [isNumber]; `null` otherwise.
+   *
+   * @return The double value, or `null` if the primitive is not a number.
+   */
+  public val doubleOrNull: Double?
+
+  /**
+   * The numeric value as [Long] if [isNumber] and the value is representable as a [Long] without data loss; `null`
+   * otherwise.
+   *
+   * @return The long value, or `null` if the primitive is not a number or has a fractional component.
+   */
+  public val longOrNull: Long?
+
+  /**
+   * Returns a human-readable string form of this primitive's value.
+   *
+   * For string primitives the unquoted content is returned. For all other types (number, boolean, null) the
+   * JSON-literal representation is returned (e.g. `"42"`, `"true"`, `"null"`).
+   *
+   * @return The rendered string value.
+   */
+  public fun renderedString(): String
+}
 
 /**
  * Factory of [KpaElement] values for a particular backing representation.

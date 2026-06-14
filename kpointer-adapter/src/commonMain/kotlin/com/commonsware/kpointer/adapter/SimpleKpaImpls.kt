@@ -31,7 +31,53 @@ import kotlinx.collections.immutable.toPersistentMap
  *
  * @param value The wrapped value (can be any type, including null).
  */
-@Poko public class SimplePrimitive(public val value: Any?) : KpaPrimitive
+@Poko
+public class SimplePrimitive(public val value: Any?) : KpaPrimitive {
+  /** `true` if [value] is a [String]. */
+  override val isString: Boolean
+    get() = value is String
+
+  /** `true` if [value] is a [Boolean]. */
+  override val isBoolean: Boolean
+    get() = value is Boolean
+
+  /** `true` if [value] is a [Number] (covers [Int], [Long], [Float], [Double]). */
+  override val isNumber: Boolean
+    get() = value is Number
+
+  /** `true` if [value] is `null`. */
+  override val isNull: Boolean
+    get() = value == null
+
+  /** The string [value] if [isString]; `null` otherwise. */
+  override val stringOrNull: String?
+    get() = value as? String
+
+  /** The boolean [value] if [isBoolean]; `null` otherwise. */
+  override val booleanOrNull: Boolean?
+    get() = value as? Boolean
+
+  /** The numeric [value] as [Double] if [isNumber]; `null` otherwise. */
+  override val doubleOrNull: Double?
+    get() = (value as? Number)?.toDouble()
+
+  /** The numeric [value] as [Long] if [value] is [Long] or [Int]; `null` for all other types. */
+  override val longOrNull: Long?
+    get() =
+      when (value) {
+        is Long -> value
+        is Int -> value.toLong()
+        else -> null
+      }
+
+  /** The string [value] for strings; `"null"` for null; `value.toString()` for all other types. */
+  override fun renderedString(): String =
+    when (value) {
+      null -> "null"
+      is String -> value
+      else -> value.toString()
+    }
+}
 
 /**
  * Trivial implementation of [KpaElementFactory] creating [SimplePrimitive], [SimpleStruct], and [SimpleList] instances.
