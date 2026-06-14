@@ -49,9 +49,7 @@ val PointerExtensionsSuite by testSuite {
     test("navigates into JsonArray with index") {
       (sampleArray[KPointer.from("/0")] as JsonPrimitive).content shouldBe "first"
     }
-    test("returns JsonNull from JsonArray index") {
-      sampleArray[KPointer.from("/1")] shouldBe JsonNull
-    }
+    test("returns JsonNull from JsonArray index") { sampleArray[KPointer.from("/1")] shouldBe JsonNull }
     test("navigates into JsonObject inside JsonArray") {
       (sampleArray[KPointer.from("/2/k")] as JsonPrimitive).content shouldBe "v"
     }

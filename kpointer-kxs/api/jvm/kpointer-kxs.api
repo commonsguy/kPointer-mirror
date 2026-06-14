@@ -49,15 +49,21 @@ public final class com/commonsware/kpointer/kxs/JsonPrimitiveAdapter : com/commo
 	public fun getBacking ()Lkotlinx/serialization/json/JsonPrimitive;
 }
 
+public final class com/commonsware/kpointer/kxs/MutationExtensionsKt {
+	public static final fun mutate (Lkotlinx/serialization/json/JsonArray;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonArray;
+	public static final fun mutate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonObject;
+}
+
 public final class com/commonsware/kpointer/kxs/PointerExtensionsKt {
-	public static final fun arrayAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonArray;
-	public static final fun arrayAt-_nR5Q6g (Lkotlinx/serialization/json/JsonElement;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/serialization/json/JsonArray;
 	public static final fun contains-_nR5Q6g (Lkotlinx/serialization/json/JsonElement;Lkotlinx/collections/immutable/ImmutableList;)Z
 	public static final fun elementAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
 	public static final fun elementAt-_nR5Q6g (Lkotlinx/serialization/json/JsonElement;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/serialization/json/JsonElement;
 	public static final fun get-_nR5Q6g (Lkotlinx/serialization/json/JsonElement;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/serialization/json/JsonElement;
-	public static final fun mutate (Lkotlinx/serialization/json/JsonArray;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonArray;
-	public static final fun mutate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class com/commonsware/kpointer/kxs/TypedAccessExtensionsKt {
+	public static final fun arrayAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonArray;
+	public static final fun arrayAt-_nR5Q6g (Lkotlinx/serialization/json/JsonElement;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/serialization/json/JsonArray;
 	public static final fun objectAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonObject;
 	public static final fun objectAt-_nR5Q6g (Lkotlinx/serialization/json/JsonElement;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/serialization/json/JsonObject;
 	public static final fun primitiveAt (Lkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lkotlinx/serialization/json/JsonPrimitive;
