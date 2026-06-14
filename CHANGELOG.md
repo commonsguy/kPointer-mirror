@@ -7,10 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-06-14
+
 ### Added
 
-- `kpointer-kxs`: convenience extensions on `JsonElement`, `JsonObject`, and `JsonArray`
-  for pointer-based reads (`get` operator, `elementAt`), typed-shape accessors
-  (`objectAt`, `arrayAt`, `primitiveAt`), pointer-aware membership (`contains`), and
-  in-place mutations (`mutate`). Typed accessors throw `IllegalArgumentException` on type
-  mismatch and return `null` only for absent paths.
+Initial release, after migration from the original [cw-json](https://codeberg.org/commonsguy/cw-json) project.
