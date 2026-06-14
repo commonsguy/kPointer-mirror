@@ -94,15 +94,26 @@ public object JsonElementFactory : KpaElementFactory {
  * @param backing The underlying [JsonObject].
  */
 public class JsonObjectAdapter(public override val backing: JsonObject) : JsonElementAdapter, KpaStruct {
+  /**
+   * @param key The key to look up.
+   * @return The [KpaElement] at [key], or `null` if the key is absent.
+   */
   override fun get(key: String): KpaElement? = backing[key]?.toKpaElement()
 
+  /**
+   * @param key The key to check.
+   * @return `true` if [key] is present in the backing [JsonObject].
+   */
   override fun contains(key: String): Boolean = key in backing
 
+  /** The set of keys in the backing [JsonObject]. */
   override val keys: Set<String>
     get() = backing.keys
 
+  /** @return The backing [JsonObject] contents as a [Map] of [KpaElement] values. */
   override fun toMap(): Map<String, KpaElement> = backing.mapValues { (_, v) -> v.toKpaElement() }
 
+  /** Always [JsonElementFactory]. */
   override val factory: KpaElementFactory
     get() = JsonElementFactory
 }
@@ -113,13 +124,20 @@ public class JsonObjectAdapter(public override val backing: JsonObject) : JsonEl
  * @param backing The underlying [JsonArray].
  */
 public class JsonArrayAdapter(public override val backing: JsonArray) : JsonElementAdapter, KpaList {
+  /**
+   * @param index The zero-based position to retrieve.
+   * @return The [KpaElement] at [index].
+   */
   override fun get(index: Int): KpaElement = backing[index].toKpaElement()
 
+  /** The number of elements in the backing [JsonArray]. */
   override val size: Int
     get() = backing.size
 
+  /** @return The backing [JsonArray] contents as a [List] of [KpaElement] values. */
   override fun toList(): List<KpaElement> = backing.map { it.toKpaElement() }
 
+  /** Always [JsonElementFactory]. */
   override val factory: KpaElementFactory
     get() = JsonElementFactory
 }

@@ -1,0 +1,59 @@
+public final class com/commonsware/kpointer/KPointer {
+	public static final field Companion Lcom/commonsware/kpointer/KPointer$Companion;
+	public static final synthetic fun box-impl (Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/KPointer;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;)Z
+	public static final fun get-impl (Lkotlinx/collections/immutable/ImmutableList;I)Ljava/lang/String;
+	public static final fun getDepth-impl (Lkotlinx/collections/immutable/ImmutableList;)I
+	public static final fun getParent-kxH9J6A (Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/collections/immutable/ImmutableList;
+	public static final fun getSegment-impl (Lkotlinx/collections/immutable/ImmutableList;I)Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lkotlinx/collections/immutable/ImmutableList;)I
+	public static final fun isRoot-impl (Lkotlinx/collections/immutable/ImmutableList;)Z
+	public static final fun minus-qDpXyhk (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun plus-impl (Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;)Lcom/commonsware/kpointer/RelativePointerResult;
+	public static final fun plus-kSrsg6U (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/collections/immutable/ImmutableList;
+	public static final fun pop-impl (Lkotlinx/collections/immutable/ImmutableList;)Lkotlin/Pair;
+	public static final fun toDotNotation-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun toFragment-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lkotlinx/collections/immutable/ImmutableList;
+}
+
+public final class com/commonsware/kpointer/KPointer$Companion {
+	public final fun from-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
+	public final fun fromDotNotation-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
+	public final fun fromFragment-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
+	public final fun fromKPointer-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getROOT-kxH9J6A ()Lkotlinx/collections/immutable/ImmutableList;
+}
+
+public abstract interface class com/commonsware/kpointer/RelativePointerResult {
+}
+
+public final class com/commonsware/kpointer/RelativePointerResult$Index : com/commonsware/kpointer/RelativePointerResult {
+	public fun <init> (I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/commonsware/kpointer/RelativePointerResult$Key : com/commonsware/kpointer/RelativePointerResult {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/commonsware/kpointer/RelativePointerResult$Pointer : com/commonsware/kpointer/RelativePointerResult {
+	public synthetic fun <init> (Lkotlinx/collections/immutable/ImmutableList;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPointer-kxH9J6A ()Lkotlinx/collections/immutable/ImmutableList;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

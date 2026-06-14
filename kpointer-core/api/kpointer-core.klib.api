@@ -1,0 +1,73 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.commonsware.kpointer:kpointer-core>
+sealed interface com.commonsware.kpointer/RelativePointerResult { // com.commonsware.kpointer/RelativePointerResult|null[0]
+    final class Index : com.commonsware.kpointer/RelativePointerResult { // com.commonsware.kpointer/RelativePointerResult.Index|null[0]
+        constructor <init>(kotlin/Int) // com.commonsware.kpointer/RelativePointerResult.Index.<init>|<init>(kotlin.Int){}[0]
+
+        final val index // com.commonsware.kpointer/RelativePointerResult.Index.index|{}index[0]
+            final fun <get-index>(): kotlin/Int // com.commonsware.kpointer/RelativePointerResult.Index.index.<get-index>|<get-index>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer/RelativePointerResult.Index.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.commonsware.kpointer/RelativePointerResult.Index.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.commonsware.kpointer/RelativePointerResult.Index.toString|toString(){}[0]
+    }
+
+    final class Key : com.commonsware.kpointer/RelativePointerResult { // com.commonsware.kpointer/RelativePointerResult.Key|null[0]
+        constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativePointerResult.Key.<init>|<init>(kotlin.String){}[0]
+
+        final val key // com.commonsware.kpointer/RelativePointerResult.Key.key|{}key[0]
+            final fun <get-key>(): kotlin/String // com.commonsware.kpointer/RelativePointerResult.Key.key.<get-key>|<get-key>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer/RelativePointerResult.Key.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.commonsware.kpointer/RelativePointerResult.Key.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.commonsware.kpointer/RelativePointerResult.Key.toString|toString(){}[0]
+    }
+
+    final class Pointer : com.commonsware.kpointer/RelativePointerResult { // com.commonsware.kpointer/RelativePointerResult.Pointer|null[0]
+        constructor <init>(com.commonsware.kpointer/KPointer) // com.commonsware.kpointer/RelativePointerResult.Pointer.<init>|<init>(com.commonsware.kpointer.KPointer){}[0]
+
+        final val pointer // com.commonsware.kpointer/RelativePointerResult.Pointer.pointer|{}pointer[0]
+            final fun <get-pointer>(): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/RelativePointerResult.Pointer.pointer.<get-pointer>|<get-pointer>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer/RelativePointerResult.Pointer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.commonsware.kpointer/RelativePointerResult.Pointer.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.commonsware.kpointer/RelativePointerResult.Pointer.toString|toString(){}[0]
+    }
+}
+
+final value class com.commonsware.kpointer/KPointer { // com.commonsware.kpointer/KPointer|null[0]
+    final val depth // com.commonsware.kpointer/KPointer.depth|{}depth[0]
+        final fun <get-depth>(): kotlin/Int // com.commonsware.kpointer/KPointer.depth.<get-depth>|<get-depth>(){}[0]
+    final val isRoot // com.commonsware.kpointer/KPointer.isRoot|{}isRoot[0]
+        final fun <get-isRoot>(): kotlin/Boolean // com.commonsware.kpointer/KPointer.isRoot.<get-isRoot>|<get-isRoot>(){}[0]
+    final val parent // com.commonsware.kpointer/KPointer.parent|{}parent[0]
+        final fun <get-parent>(): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.parent.<get-parent>|<get-parent>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer/KPointer.equals|equals(kotlin.Any?){}[0]
+    final fun get(kotlin/Int): kotlin/String // com.commonsware.kpointer/KPointer.get|get(kotlin.Int){}[0]
+    final fun getSegment(kotlin/Int): kotlin/String // com.commonsware.kpointer/KPointer.getSegment|getSegment(kotlin.Int){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer/KPointer.hashCode|hashCode(){}[0]
+    final fun minus(com.commonsware.kpointer/KPointer): kotlin/String // com.commonsware.kpointer/KPointer.minus|minus(com.commonsware.kpointer.KPointer){}[0]
+    final fun plus(com.commonsware.kpointer/KPointer): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.plus|plus(com.commonsware.kpointer.KPointer){}[0]
+    final fun plus(kotlin/String): com.commonsware.kpointer/RelativePointerResult // com.commonsware.kpointer/KPointer.plus|plus(kotlin.String){}[0]
+    final fun pop(): kotlin/Pair<kotlin/String, com.commonsware.kpointer/KPointer> // com.commonsware.kpointer/KPointer.pop|pop(){}[0]
+    final fun toDotNotation(): kotlin/String // com.commonsware.kpointer/KPointer.toDotNotation|toDotNotation(){}[0]
+    final fun toFragment(): kotlin/String // com.commonsware.kpointer/KPointer.toFragment|toFragment(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer/KPointer.toString|toString(){}[0]
+
+    final object Companion { // com.commonsware.kpointer/KPointer.Companion|null[0]
+        final val ROOT // com.commonsware.kpointer/KPointer.Companion.ROOT|{}ROOT[0]
+            final fun <get-ROOT>(): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.ROOT.<get-ROOT>|<get-ROOT>(){}[0]
+
+        final fun from(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.from|from(kotlin.String){}[0]
+        final fun fromDotNotation(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromDotNotation|fromDotNotation(kotlin.String){}[0]
+        final fun fromFragment(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromFragment|fromFragment(kotlin.String){}[0]
+        final fun fromKPointer(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromKPointer|fromKPointer(kotlin.String){}[0]
+    }
+}

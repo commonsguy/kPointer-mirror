@@ -102,9 +102,9 @@ dokka {
     skipEmptyPackages.set(true)
     skipDeprecated.set(false)
 
+    val ref = providers.gradleProperty("DOKKA_REF").orNull ?: "branch/main"
     val repoUrl =
-      providers.gradleProperty("DOKKA_REMOTE_URL").orNull
-        ?: "https://codeberg.org/commonsguy/kpointer/src/branch/main/kpointer-core/src/commonMain/kotlin"
+      "https://codeberg.org/commonsguy/kpointer/src/$ref/kpointer-core/src/commonMain/kotlin"
 
     sourceLink {
       localDirectory.set(project.file("src/commonMain/kotlin"))

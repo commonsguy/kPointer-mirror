@@ -1,0 +1,175 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.commonsware.kpointer:kpointer-adapter>
+open annotation class com.commonsware.kpointer.adapter/KpaMutationDsl : kotlin/Annotation { // com.commonsware.kpointer.adapter/KpaMutationDsl|null[0]
+    constructor <init>() // com.commonsware.kpointer.adapter/KpaMutationDsl.<init>|<init>(){}[0]
+}
+
+abstract interface com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.adapter/KpaElementFactory|null[0]
+    abstract val nullPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.nullPrimitive|{}nullPrimitive[0]
+        abstract fun <get-nullPrimitive>(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.nullPrimitive.<get-nullPrimitive>|<get-nullPrimitive>(){}[0]
+
+    abstract fun (kotlin/Boolean).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.toPrimitive|toPrimitive@kotlin.Boolean(){}[0]
+    abstract fun (kotlin/Double).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.toPrimitive|toPrimitive@kotlin.Double(){}[0]
+    abstract fun (kotlin/Float).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.toPrimitive|toPrimitive@kotlin.Float(){}[0]
+    abstract fun (kotlin/Int).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.toPrimitive|toPrimitive@kotlin.Int(){}[0]
+    abstract fun (kotlin/Long).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.toPrimitive|toPrimitive@kotlin.Long(){}[0]
+    abstract fun (kotlin/String).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.toPrimitive|toPrimitive@kotlin.String(){}[0]
+    abstract fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.adapter/KpaElementFactory.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    abstract fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.adapter/KpaElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+}
+
+abstract interface com.commonsware.kpointer.adapter/KpaList : com.commonsware.kpointer.adapter/KpaElement { // com.commonsware.kpointer.adapter/KpaList|null[0]
+    abstract val factory // com.commonsware.kpointer.adapter/KpaList.factory|{}factory[0]
+        abstract fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.adapter/KpaList.factory.<get-factory>|<get-factory>(){}[0]
+    abstract val size // com.commonsware.kpointer.adapter/KpaList.size|{}size[0]
+        abstract fun <get-size>(): kotlin/Int // com.commonsware.kpointer.adapter/KpaList.size.<get-size>|<get-size>(){}[0]
+
+    abstract fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/KpaList.get|get(kotlin.Int){}[0]
+    abstract fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/KpaList.toList|toList(){}[0]
+}
+
+abstract interface com.commonsware.kpointer.adapter/KpaPrimitive : com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/KpaPrimitive|null[0]
+
+abstract interface com.commonsware.kpointer.adapter/KpaStruct : com.commonsware.kpointer.adapter/KpaElement { // com.commonsware.kpointer.adapter/KpaStruct|null[0]
+    abstract val factory // com.commonsware.kpointer.adapter/KpaStruct.factory|{}factory[0]
+        abstract fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.adapter/KpaStruct.factory.<get-factory>|<get-factory>(){}[0]
+    abstract val keys // com.commonsware.kpointer.adapter/KpaStruct.keys|{}keys[0]
+        abstract fun <get-keys>(): kotlin.collections/Set<kotlin/String> // com.commonsware.kpointer.adapter/KpaStruct.keys.<get-keys>|<get-keys>(){}[0]
+
+    abstract fun contains(kotlin/String): kotlin/Boolean // com.commonsware.kpointer.adapter/KpaStruct.contains|contains(kotlin.String){}[0]
+    abstract fun get(kotlin/String): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.adapter/KpaStruct.get|get(kotlin.String){}[0]
+    abstract fun toMap(): kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/KpaStruct.toMap|toMap(){}[0]
+}
+
+sealed interface com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/KpaElement|null[0]
+
+final class com.commonsware.kpointer.adapter/KpaListMutationScope : com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.adapter/KpaListMutationScope|null[0]
+    final val nullPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.nullPrimitive|{}nullPrimitive[0]
+        final fun <get-nullPrimitive>(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.nullPrimitive.<get-nullPrimitive>|<get-nullPrimitive>(){}[0]
+
+    final fun (com.commonsware.kpointer/KPointer).to(com.commonsware.kpointer.adapter/KpaElement) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(com.commonsware.kpointer.adapter.KpaElement){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Boolean) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Boolean){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Double) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Double){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Float) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Float){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Int) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Int){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Long) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Long){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Nothing?) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Nothing?){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/String) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.String){}[0]
+    final fun (kotlin/Boolean).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.toPrimitive|toPrimitive@kotlin.Boolean(){}[0]
+    final fun (kotlin/Double).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.toPrimitive|toPrimitive@kotlin.Double(){}[0]
+    final fun (kotlin/Float).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.toPrimitive|toPrimitive@kotlin.Float(){}[0]
+    final fun (kotlin/Int).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.toPrimitive|toPrimitive@kotlin.Int(){}[0]
+    final fun (kotlin/Long).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.toPrimitive|toPrimitive@kotlin.Long(){}[0]
+    final fun (kotlin/String).to(com.commonsware.kpointer.adapter/KpaElement) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(com.commonsware.kpointer.adapter.KpaElement){}[0]
+    final fun (kotlin/String).to(kotlin/Boolean) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.Boolean){}[0]
+    final fun (kotlin/String).to(kotlin/Double) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.Double){}[0]
+    final fun (kotlin/String).to(kotlin/Float) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.Float){}[0]
+    final fun (kotlin/String).to(kotlin/Int) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.Int){}[0]
+    final fun (kotlin/String).to(kotlin/Long) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.Long){}[0]
+    final fun (kotlin/String).to(kotlin/Nothing?) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.Nothing?){}[0]
+    final fun (kotlin/String).to(kotlin/String) // com.commonsware.kpointer.adapter/KpaListMutationScope.to|to@kotlin.String(kotlin.String){}[0]
+    final fun (kotlin/String).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.toPrimitive|toPrimitive@kotlin.String(){}[0]
+    final fun remove(com.commonsware.kpointer/KPointer) // com.commonsware.kpointer.adapter/KpaListMutationScope.remove|remove(com.commonsware.kpointer.KPointer){}[0]
+    final fun remove(kotlin/String) // com.commonsware.kpointer.adapter/KpaListMutationScope.remove|remove(kotlin.String){}[0]
+    final fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.adapter/KpaListMutationScope.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.adapter/KpaListMutationScope.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+}
+
+final class com.commonsware.kpointer.adapter/KpaStructMutationScope : com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.adapter/KpaStructMutationScope|null[0]
+    final val nullPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.nullPrimitive|{}nullPrimitive[0]
+        final fun <get-nullPrimitive>(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.nullPrimitive.<get-nullPrimitive>|<get-nullPrimitive>(){}[0]
+
+    final fun (com.commonsware.kpointer/KPointer).to(com.commonsware.kpointer.adapter/KpaElement) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(com.commonsware.kpointer.adapter.KpaElement){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Boolean) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Boolean){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Double) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Double){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Float) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Float){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Int) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Int){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Long) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Long){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/Nothing?) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.Nothing?){}[0]
+    final fun (com.commonsware.kpointer/KPointer).to(kotlin/String) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@com.commonsware.kpointer.KPointer(kotlin.String){}[0]
+    final fun (kotlin/Boolean).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.toPrimitive|toPrimitive@kotlin.Boolean(){}[0]
+    final fun (kotlin/Double).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.toPrimitive|toPrimitive@kotlin.Double(){}[0]
+    final fun (kotlin/Float).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.toPrimitive|toPrimitive@kotlin.Float(){}[0]
+    final fun (kotlin/Int).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.toPrimitive|toPrimitive@kotlin.Int(){}[0]
+    final fun (kotlin/Long).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.toPrimitive|toPrimitive@kotlin.Long(){}[0]
+    final fun (kotlin/String).to(com.commonsware.kpointer.adapter/KpaElement) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(com.commonsware.kpointer.adapter.KpaElement){}[0]
+    final fun (kotlin/String).to(kotlin/Boolean) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.Boolean){}[0]
+    final fun (kotlin/String).to(kotlin/Double) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.Double){}[0]
+    final fun (kotlin/String).to(kotlin/Float) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.Float){}[0]
+    final fun (kotlin/String).to(kotlin/Int) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.Int){}[0]
+    final fun (kotlin/String).to(kotlin/Long) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.Long){}[0]
+    final fun (kotlin/String).to(kotlin/Nothing?) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.Nothing?){}[0]
+    final fun (kotlin/String).to(kotlin/String) // com.commonsware.kpointer.adapter/KpaStructMutationScope.to|to@kotlin.String(kotlin.String){}[0]
+    final fun (kotlin/String).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaStructMutationScope.toPrimitive|toPrimitive@kotlin.String(){}[0]
+    final fun remove(com.commonsware.kpointer/KPointer) // com.commonsware.kpointer.adapter/KpaStructMutationScope.remove|remove(com.commonsware.kpointer.KPointer){}[0]
+    final fun remove(kotlin/String) // com.commonsware.kpointer.adapter/KpaStructMutationScope.remove|remove(kotlin.String){}[0]
+    final fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.adapter/KpaStructMutationScope.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.adapter/KpaStructMutationScope.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+}
+
+final class com.commonsware.kpointer.adapter/SimpleList : com.commonsware.kpointer.adapter/KpaList { // com.commonsware.kpointer.adapter/SimpleList|null[0]
+    constructor <init>(kotlinx.collections.immutable/ImmutableList<com.commonsware.kpointer.adapter/KpaElement>) // com.commonsware.kpointer.adapter/SimpleList.<init>|<init>(kotlinx.collections.immutable.ImmutableList<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+
+    final val factory // com.commonsware.kpointer.adapter/SimpleList.factory|{}factory[0]
+        final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.adapter/SimpleList.factory.<get-factory>|<get-factory>(){}[0]
+    final val size // com.commonsware.kpointer.adapter/SimpleList.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // com.commonsware.kpointer.adapter/SimpleList.size.<get-size>|<get-size>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.adapter/SimpleList.equals|equals(kotlin.Any?){}[0]
+    final fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/SimpleList.get|get(kotlin.Int){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.adapter/SimpleList.hashCode|hashCode(){}[0]
+    final fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/SimpleList.toList|toList(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.adapter/SimpleList.toString|toString(){}[0]
+}
+
+final class com.commonsware.kpointer.adapter/SimplePrimitive : com.commonsware.kpointer.adapter/KpaPrimitive { // com.commonsware.kpointer.adapter/SimplePrimitive|null[0]
+    constructor <init>(kotlin/Any?) // com.commonsware.kpointer.adapter/SimplePrimitive.<init>|<init>(kotlin.Any?){}[0]
+
+    final val value // com.commonsware.kpointer.adapter/SimplePrimitive.value|{}value[0]
+        final fun <get-value>(): kotlin/Any? // com.commonsware.kpointer.adapter/SimplePrimitive.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.adapter/SimplePrimitive.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.adapter/SimplePrimitive.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.adapter/SimplePrimitive.toString|toString(){}[0]
+}
+
+final class com.commonsware.kpointer.adapter/SimpleStruct : com.commonsware.kpointer.adapter/KpaStruct { // com.commonsware.kpointer.adapter/SimpleStruct|null[0]
+    constructor <init>(kotlinx.collections.immutable/ImmutableMap<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>) // com.commonsware.kpointer.adapter/SimpleStruct.<init>|<init>(kotlinx.collections.immutable.ImmutableMap<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+
+    final val factory // com.commonsware.kpointer.adapter/SimpleStruct.factory|{}factory[0]
+        final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.adapter/SimpleStruct.factory.<get-factory>|<get-factory>(){}[0]
+    final val keys // com.commonsware.kpointer.adapter/SimpleStruct.keys|{}keys[0]
+        final fun <get-keys>(): kotlin.collections/Set<kotlin/String> // com.commonsware.kpointer.adapter/SimpleStruct.keys.<get-keys>|<get-keys>(){}[0]
+
+    final fun contains(kotlin/String): kotlin/Boolean // com.commonsware.kpointer.adapter/SimpleStruct.contains|contains(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.adapter/SimpleStruct.equals|equals(kotlin.Any?){}[0]
+    final fun get(kotlin/String): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.adapter/SimpleStruct.get|get(kotlin.String){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.adapter/SimpleStruct.hashCode|hashCode(){}[0]
+    final fun toMap(): kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/SimpleStruct.toMap|toMap(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.adapter/SimpleStruct.toString|toString(){}[0]
+}
+
+final object com.commonsware.kpointer.adapter/SimpleElementFactory : com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.adapter/SimpleElementFactory|null[0]
+    final val nullPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.nullPrimitive|{}nullPrimitive[0]
+        final fun <get-nullPrimitive>(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.nullPrimitive.<get-nullPrimitive>|<get-nullPrimitive>(){}[0]
+
+    final fun (kotlin/Boolean).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.toPrimitive|toPrimitive@kotlin.Boolean(){}[0]
+    final fun (kotlin/Double).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.toPrimitive|toPrimitive@kotlin.Double(){}[0]
+    final fun (kotlin/Float).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.toPrimitive|toPrimitive@kotlin.Float(){}[0]
+    final fun (kotlin/Int).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.toPrimitive|toPrimitive@kotlin.Int(){}[0]
+    final fun (kotlin/Long).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.toPrimitive|toPrimitive@kotlin.Long(){}[0]
+    final fun (kotlin/String).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/SimpleElementFactory.toPrimitive|toPrimitive@kotlin.String(){}[0]
+    final fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.adapter/SimpleElementFactory.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.adapter/SimpleElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+}
+
+final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.adapter/get(com.commonsware.kpointer/KPointer): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.adapter/get|get@com.commonsware.kpointer.adapter.KpaList(com.commonsware.kpointer.KPointer){}[0]
+final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.adapter/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaListMutationScope, kotlin/Unit>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.adapter/mutate|mutate@com.commonsware.kpointer.adapter.KpaList(kotlin.Function1<com.commonsware.kpointer.adapter.KpaListMutationScope,kotlin.Unit>){}[0]
+final fun (com.commonsware.kpointer.adapter/KpaStruct).com.commonsware.kpointer.adapter/get(com.commonsware.kpointer/KPointer): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.adapter/get|get@com.commonsware.kpointer.adapter.KpaStruct(com.commonsware.kpointer.KPointer){}[0]
+final fun (com.commonsware.kpointer.adapter/KpaStruct).com.commonsware.kpointer.adapter/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaStructMutationScope, kotlin/Unit>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.adapter/mutate|mutate@com.commonsware.kpointer.adapter.KpaStruct(kotlin.Function1<com.commonsware.kpointer.adapter.KpaStructMutationScope,kotlin.Unit>){}[0]

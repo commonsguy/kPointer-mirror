@@ -51,18 +51,27 @@ dependencies {
 
 val docVersionDir = rootProject.layout.projectDirectory
   .dir("documentation/version/${libs.versions.kpointer.get()}")
+val docArchiveDir = rootProject.layout.projectDirectory
+  .dir("documentation/archive/${libs.versions.kpointer.get()}")
 
 dokka {
   pluginsConfiguration {
     versioning {
       version.set(libs.versions.kpointer.get())
-      olderVersionsDir.set(rootProject.layout.projectDirectory.dir("documentation/version/"))
+      olderVersionsDir.set(rootProject.layout.projectDirectory.dir("documentation/archive/"))
     }
   }
 }
 
 tasks.named("dokkaGeneratePublicationHtml", org.jetbrains.dokka.gradle.tasks.DokkaGeneratePublicationTask::class) {
   outputDirectory.set(docVersionDir)
+}
+
+val publishDokkaArchive by tasks.registering(Copy::class) {
+  description = "Copy the freshly generated Dokka publication into the committed archive directory"
+  dependsOn("dokkaGeneratePublicationHtml")
+  from(docVersionDir)
+  into(docArchiveDir)
 }
 
 kover {
@@ -88,9 +97,14 @@ detekt {
     buildUponDefaultConfig = true
     debug = true
 }
-val checkLegacyAbi by tasks.registering {
-    description = "Check ABI compatibility across all submodules"
-    subprojects.forEach { dependsOn("${it.path}:checkLegacyAbi") }
+val checkAbi by tasks.registering {
+    description = "Verify the ABI of every submodule against its committed dump"
+    subprojects.forEach { dependsOn("${it.path}:checkKotlinAbi") }
+}
+
+val updateAbi by tasks.registering {
+    description = "Rewrite the committed ABI dump for every submodule"
+    subprojects.forEach { dependsOn("${it.path}:updateKotlinAbi") }
 }
 val detektAll by tasks.registering(Detekt::class) {
     description = "Run detekt analysis on entire project"
