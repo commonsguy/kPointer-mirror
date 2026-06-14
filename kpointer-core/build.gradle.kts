@@ -156,3 +156,21 @@ koverGate {
 }
 
 tasks.named("check") { dependsOn("koverGateReport") }
+
+val hostTest by tasks.registering {
+  description = "Runs all non-browser tests"
+  listOf(
+      "iosSimulatorArm64Test",
+      "iosX64Test",
+      "jsNodeTest",
+      "jvmTest",
+      "linuxX64Test",
+      "testAndroidHostTest",
+      "wasmJsNodeTest",
+    )
+    .forEach { name ->
+      if (name in tasks.names) {
+        dependsOn(name)
+      }
+    }
+}

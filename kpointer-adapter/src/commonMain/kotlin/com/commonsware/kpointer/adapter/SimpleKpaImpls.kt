@@ -61,12 +61,23 @@ public class SimplePrimitive(public val value: Any?) : KpaPrimitive {
   override val doubleOrNull: Double?
     get() = (value as? Number)?.toDouble()
 
-  /** The numeric [value] as [Long] if [value] is [Long] or [Int]; `null` for all other types. */
+  /**
+   * The numeric [value] as [Long] if [value] is [Long] or [Int]; `null` for all other types.
+   *
+   * On Kotlin/JS, `is Int`, `is Float`, and `is Double` cannot be distinguished in an [Any?] context, so the
+   * implementation uses a round-trip check: a [Number] is returned as [Long] only when its [Double] representation
+   * equals the [Double] of its truncated [Long] value (i.e. it has no fractional part).
+   */
   override val longOrNull: Long?
     get() =
       when (value) {
         is Long -> value
-        is Int -> value.toLong()
+        is Number -> {
+          val d = value.toDouble()
+          val l = d.toLong()
+
+          if (d == l.toDouble()) l else null
+        }
         else -> null
       }
 
