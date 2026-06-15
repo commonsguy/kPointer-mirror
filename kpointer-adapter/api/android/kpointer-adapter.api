@@ -62,6 +62,15 @@ public abstract interface annotation class com/commonsware/kpointer/adapter/KpaM
 }
 
 public abstract interface class com/commonsware/kpointer/adapter/KpaPrimitive : com/commonsware/kpointer/adapter/KpaElement {
+	public abstract fun getBooleanOrNull ()Ljava/lang/Boolean;
+	public abstract fun getDoubleOrNull ()Ljava/lang/Double;
+	public abstract fun getLongOrNull ()Ljava/lang/Long;
+	public abstract fun getStringOrNull ()Ljava/lang/String;
+	public abstract fun isBoolean ()Z
+	public abstract fun isNull ()Z
+	public abstract fun isNumber ()Z
+	public abstract fun isString ()Z
+	public abstract fun renderedString ()Ljava/lang/String;
 }
 
 public abstract interface class com/commonsware/kpointer/adapter/KpaStruct : com/commonsware/kpointer/adapter/KpaElement {
@@ -137,8 +146,17 @@ public final class com/commonsware/kpointer/adapter/SimpleList : com/commonsware
 public final class com/commonsware/kpointer/adapter/SimplePrimitive : com/commonsware/kpointer/adapter/KpaPrimitive {
 	public fun <init> (Ljava/lang/Object;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public fun getBooleanOrNull ()Ljava/lang/Boolean;
+	public fun getDoubleOrNull ()Ljava/lang/Double;
+	public fun getLongOrNull ()Ljava/lang/Long;
+	public fun getStringOrNull ()Ljava/lang/String;
 	public final fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
+	public fun isBoolean ()Z
+	public fun isNull ()Z
+	public fun isNumber ()Z
+	public fun isString ()Z
+	public fun renderedString ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 

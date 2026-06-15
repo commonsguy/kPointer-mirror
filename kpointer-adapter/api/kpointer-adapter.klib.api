@@ -34,7 +34,26 @@ abstract interface com.commonsware.kpointer.adapter/KpaList : com.commonsware.kp
     abstract fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/KpaList.toList|toList(){}[0]
 }
 
-abstract interface com.commonsware.kpointer.adapter/KpaPrimitive : com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/KpaPrimitive|null[0]
+abstract interface com.commonsware.kpointer.adapter/KpaPrimitive : com.commonsware.kpointer.adapter/KpaElement { // com.commonsware.kpointer.adapter/KpaPrimitive|null[0]
+    abstract val booleanOrNull // com.commonsware.kpointer.adapter/KpaPrimitive.booleanOrNull|{}booleanOrNull[0]
+        abstract fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.adapter/KpaPrimitive.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
+    abstract val doubleOrNull // com.commonsware.kpointer.adapter/KpaPrimitive.doubleOrNull|{}doubleOrNull[0]
+        abstract fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.adapter/KpaPrimitive.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
+    abstract val isBoolean // com.commonsware.kpointer.adapter/KpaPrimitive.isBoolean|{}isBoolean[0]
+        abstract fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.adapter/KpaPrimitive.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
+    abstract val isNull // com.commonsware.kpointer.adapter/KpaPrimitive.isNull|{}isNull[0]
+        abstract fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.adapter/KpaPrimitive.isNull.<get-isNull>|<get-isNull>(){}[0]
+    abstract val isNumber // com.commonsware.kpointer.adapter/KpaPrimitive.isNumber|{}isNumber[0]
+        abstract fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.adapter/KpaPrimitive.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
+    abstract val isString // com.commonsware.kpointer.adapter/KpaPrimitive.isString|{}isString[0]
+        abstract fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.adapter/KpaPrimitive.isString.<get-isString>|<get-isString>(){}[0]
+    abstract val longOrNull // com.commonsware.kpointer.adapter/KpaPrimitive.longOrNull|{}longOrNull[0]
+        abstract fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.adapter/KpaPrimitive.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
+    abstract val stringOrNull // com.commonsware.kpointer.adapter/KpaPrimitive.stringOrNull|{}stringOrNull[0]
+        abstract fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.adapter/KpaPrimitive.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
+
+    abstract fun renderedString(): kotlin/String // com.commonsware.kpointer.adapter/KpaPrimitive.renderedString|renderedString(){}[0]
+}
 
 abstract interface com.commonsware.kpointer.adapter/KpaStruct : com.commonsware.kpointer.adapter/KpaElement { // com.commonsware.kpointer.adapter/KpaStruct|null[0]
     abstract val factory // com.commonsware.kpointer.adapter/KpaStruct.factory|{}factory[0]
@@ -131,11 +150,28 @@ final class com.commonsware.kpointer.adapter/SimpleList : com.commonsware.kpoint
 final class com.commonsware.kpointer.adapter/SimplePrimitive : com.commonsware.kpointer.adapter/KpaPrimitive { // com.commonsware.kpointer.adapter/SimplePrimitive|null[0]
     constructor <init>(kotlin/Any?) // com.commonsware.kpointer.adapter/SimplePrimitive.<init>|<init>(kotlin.Any?){}[0]
 
+    final val booleanOrNull // com.commonsware.kpointer.adapter/SimplePrimitive.booleanOrNull|{}booleanOrNull[0]
+        final fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.adapter/SimplePrimitive.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
+    final val doubleOrNull // com.commonsware.kpointer.adapter/SimplePrimitive.doubleOrNull|{}doubleOrNull[0]
+        final fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.adapter/SimplePrimitive.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
+    final val isBoolean // com.commonsware.kpointer.adapter/SimplePrimitive.isBoolean|{}isBoolean[0]
+        final fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.adapter/SimplePrimitive.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
+    final val isNull // com.commonsware.kpointer.adapter/SimplePrimitive.isNull|{}isNull[0]
+        final fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.adapter/SimplePrimitive.isNull.<get-isNull>|<get-isNull>(){}[0]
+    final val isNumber // com.commonsware.kpointer.adapter/SimplePrimitive.isNumber|{}isNumber[0]
+        final fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.adapter/SimplePrimitive.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
+    final val isString // com.commonsware.kpointer.adapter/SimplePrimitive.isString|{}isString[0]
+        final fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.adapter/SimplePrimitive.isString.<get-isString>|<get-isString>(){}[0]
+    final val longOrNull // com.commonsware.kpointer.adapter/SimplePrimitive.longOrNull|{}longOrNull[0]
+        final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.adapter/SimplePrimitive.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
+    final val stringOrNull // com.commonsware.kpointer.adapter/SimplePrimitive.stringOrNull|{}stringOrNull[0]
+        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.adapter/SimplePrimitive.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
     final val value // com.commonsware.kpointer.adapter/SimplePrimitive.value|{}value[0]
         final fun <get-value>(): kotlin/Any? // com.commonsware.kpointer.adapter/SimplePrimitive.value.<get-value>|<get-value>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.adapter/SimplePrimitive.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.commonsware.kpointer.adapter/SimplePrimitive.hashCode|hashCode(){}[0]
+    final fun renderedString(): kotlin/String // com.commonsware.kpointer.adapter/SimplePrimitive.renderedString|renderedString(){}[0]
     final fun toString(): kotlin/String // com.commonsware.kpointer.adapter/SimplePrimitive.toString|toString(){}[0]
 }
 
