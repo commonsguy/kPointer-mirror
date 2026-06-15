@@ -1,0 +1,99 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.commonsware.kpointer:kpointer-yamlkt>
+abstract interface com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlElementAdapter|null[0]
+    abstract val backing // com.commonsware.kpointer.yamlkt/YamlElementAdapter.backing|{}backing[0]
+        abstract fun <get-backing>(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlElementAdapter.backing.<get-backing>|<get-backing>(){}[0]
+}
+
+final class com.commonsware.kpointer.yamlkt/YamlListAdapter : com.commonsware.kpointer.adapter/KpaList, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlListAdapter|null[0]
+    constructor <init>(net.mamoe.yamlkt/YamlList) // com.commonsware.kpointer.yamlkt/YamlListAdapter.<init>|<init>(net.mamoe.yamlkt.YamlList){}[0]
+
+    final val backing // com.commonsware.kpointer.yamlkt/YamlListAdapter.backing|{}backing[0]
+        final fun <get-backing>(): net.mamoe.yamlkt/YamlList // com.commonsware.kpointer.yamlkt/YamlListAdapter.backing.<get-backing>|<get-backing>(){}[0]
+    final val factory // com.commonsware.kpointer.yamlkt/YamlListAdapter.factory|{}factory[0]
+        final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.yamlkt/YamlListAdapter.factory.<get-factory>|<get-factory>(){}[0]
+    final val size // com.commonsware.kpointer.yamlkt/YamlListAdapter.size|{}size[0]
+        final fun <get-size>(): kotlin/Int // com.commonsware.kpointer.yamlkt/YamlListAdapter.size.<get-size>|<get-size>(){}[0]
+
+    final fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.yamlkt/YamlListAdapter.get|get(kotlin.Int){}[0]
+    final fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.yamlkt/YamlListAdapter.toList|toList(){}[0]
+    final fun toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlListAdapter.toYamlElement|toYamlElement(){}[0]
+}
+
+final class com.commonsware.kpointer.yamlkt/YamlMapAdapter : com.commonsware.kpointer.adapter/KpaStruct, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlMapAdapter|null[0]
+    constructor <init>(net.mamoe.yamlkt/YamlMap) // com.commonsware.kpointer.yamlkt/YamlMapAdapter.<init>|<init>(net.mamoe.yamlkt.YamlMap){}[0]
+
+    final val backing // com.commonsware.kpointer.yamlkt/YamlMapAdapter.backing|{}backing[0]
+        final fun <get-backing>(): net.mamoe.yamlkt/YamlMap // com.commonsware.kpointer.yamlkt/YamlMapAdapter.backing.<get-backing>|<get-backing>(){}[0]
+    final val factory // com.commonsware.kpointer.yamlkt/YamlMapAdapter.factory|{}factory[0]
+        final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.yamlkt/YamlMapAdapter.factory.<get-factory>|<get-factory>(){}[0]
+    final val keys // com.commonsware.kpointer.yamlkt/YamlMapAdapter.keys|{}keys[0]
+        final fun <get-keys>(): kotlin.collections/Set<kotlin/String> // com.commonsware.kpointer.yamlkt/YamlMapAdapter.keys.<get-keys>|<get-keys>(){}[0]
+
+    final fun contains(kotlin/String): kotlin/Boolean // com.commonsware.kpointer.yamlkt/YamlMapAdapter.contains|contains(kotlin.String){}[0]
+    final fun get(kotlin/String): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.yamlkt/YamlMapAdapter.get|get(kotlin.String){}[0]
+    final fun toMap(): kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.yamlkt/YamlMapAdapter.toMap|toMap(){}[0]
+    final fun toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlMapAdapter.toYamlElement|toYamlElement(){}[0]
+}
+
+final class com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter : com.commonsware.kpointer.adapter/KpaPrimitive, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter|null[0]
+    constructor <init>(net.mamoe.yamlkt/YamlPrimitive) // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.<init>|<init>(net.mamoe.yamlkt.YamlPrimitive){}[0]
+
+    final val backing // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.backing|{}backing[0]
+        final fun <get-backing>(): net.mamoe.yamlkt/YamlPrimitive // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.backing.<get-backing>|<get-backing>(){}[0]
+    final val booleanOrNull // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.booleanOrNull|{}booleanOrNull[0]
+        final fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
+    final val doubleOrNull // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.doubleOrNull|{}doubleOrNull[0]
+        final fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
+    final val isBoolean // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isBoolean|{}isBoolean[0]
+        final fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
+    final val isNull // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isNull|{}isNull[0]
+        final fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isNull.<get-isNull>|<get-isNull>(){}[0]
+    final val isNumber // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isNumber|{}isNumber[0]
+        final fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
+    final val isString // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isString|{}isString[0]
+        final fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.isString.<get-isString>|<get-isString>(){}[0]
+    final val longOrNull // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.longOrNull|{}longOrNull[0]
+        final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
+    final val stringOrNull // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.stringOrNull|{}stringOrNull[0]
+        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
+
+    final fun renderedString(): kotlin/String // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.renderedString|renderedString(){}[0]
+    final fun toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter.toYamlElement|toYamlElement(){}[0]
+}
+
+final object com.commonsware.kpointer.yamlkt/YamlElementFactory : com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.yamlkt/YamlElementFactory|null[0]
+    final val nullPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.nullPrimitive|{}nullPrimitive[0]
+        final fun <get-nullPrimitive>(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.nullPrimitive.<get-nullPrimitive>|<get-nullPrimitive>(){}[0]
+
+    final fun (kotlin/Boolean).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Boolean(){}[0]
+    final fun (kotlin/Double).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Double(){}[0]
+    final fun (kotlin/Float).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Float(){}[0]
+    final fun (kotlin/Int).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Int(){}[0]
+    final fun (kotlin/Long).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Long(){}[0]
+    final fun (kotlin/String).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.String(){}[0]
+    final fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.yamlkt/YamlElementFactory.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.yamlkt/YamlElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+}
+
+final fun (com.commonsware.kpointer.adapter/KpaElement).com.commonsware.kpointer.yamlkt/toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/toYamlElement|toYamlElement@com.commonsware.kpointer.adapter.KpaElement(){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/contains(com.commonsware.kpointer/KPointer): kotlin/Boolean // com.commonsware.kpointer.yamlkt/contains|contains@net.mamoe.yamlkt.YamlElement(com.commonsware.kpointer.KPointer){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/elementAt(com.commonsware.kpointer/KPointer): net.mamoe.yamlkt/YamlElement? // com.commonsware.kpointer.yamlkt/elementAt|elementAt@net.mamoe.yamlkt.YamlElement(com.commonsware.kpointer.KPointer){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/elementAt(kotlin/String): net.mamoe.yamlkt/YamlElement? // com.commonsware.kpointer.yamlkt/elementAt|elementAt@net.mamoe.yamlkt.YamlElement(kotlin.String){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/listAt(com.commonsware.kpointer/KPointer): net.mamoe.yamlkt/YamlList? // com.commonsware.kpointer.yamlkt/listAt|listAt@net.mamoe.yamlkt.YamlElement(com.commonsware.kpointer.KPointer){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/listAt(kotlin/String): net.mamoe.yamlkt/YamlList? // com.commonsware.kpointer.yamlkt/listAt|listAt@net.mamoe.yamlkt.YamlElement(kotlin.String){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/mapAt(com.commonsware.kpointer/KPointer): net.mamoe.yamlkt/YamlMap? // com.commonsware.kpointer.yamlkt/mapAt|mapAt@net.mamoe.yamlkt.YamlElement(com.commonsware.kpointer.KPointer){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/mapAt(kotlin/String): net.mamoe.yamlkt/YamlMap? // com.commonsware.kpointer.yamlkt/mapAt|mapAt@net.mamoe.yamlkt.YamlElement(kotlin.String){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/primitiveAt(com.commonsware.kpointer/KPointer): net.mamoe.yamlkt/YamlPrimitive? // com.commonsware.kpointer.yamlkt/primitiveAt|primitiveAt@net.mamoe.yamlkt.YamlElement(com.commonsware.kpointer.KPointer){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/primitiveAt(kotlin/String): net.mamoe.yamlkt/YamlPrimitive? // com.commonsware.kpointer.yamlkt/primitiveAt|primitiveAt@net.mamoe.yamlkt.YamlElement(kotlin.String){}[0]
+final fun (net.mamoe.yamlkt/YamlElement).com.commonsware.kpointer.yamlkt/toKpaElement(): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.yamlkt/toKpaElement|toKpaElement@net.mamoe.yamlkt.YamlElement(){}[0]
+final fun (net.mamoe.yamlkt/YamlList).com.commonsware.kpointer.yamlkt/asKpaList(): com.commonsware.kpointer.yamlkt/YamlListAdapter // com.commonsware.kpointer.yamlkt/asKpaList|asKpaList@net.mamoe.yamlkt.YamlList(){}[0]
+final fun (net.mamoe.yamlkt/YamlList).com.commonsware.kpointer.yamlkt/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaListMutationScope, kotlin/Unit>): net.mamoe.yamlkt/YamlList // com.commonsware.kpointer.yamlkt/mutate|mutate@net.mamoe.yamlkt.YamlList(kotlin.Function1<com.commonsware.kpointer.adapter.KpaListMutationScope,kotlin.Unit>){}[0]
+final fun (net.mamoe.yamlkt/YamlMap).com.commonsware.kpointer.yamlkt/asKpaStruct(): com.commonsware.kpointer.yamlkt/YamlMapAdapter // com.commonsware.kpointer.yamlkt/asKpaStruct|asKpaStruct@net.mamoe.yamlkt.YamlMap(){}[0]
+final fun (net.mamoe.yamlkt/YamlMap).com.commonsware.kpointer.yamlkt/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaStructMutationScope, kotlin/Unit>): net.mamoe.yamlkt/YamlMap // com.commonsware.kpointer.yamlkt/mutate|mutate@net.mamoe.yamlkt.YamlMap(kotlin.Function1<com.commonsware.kpointer.adapter.KpaStructMutationScope,kotlin.Unit>){}[0]
