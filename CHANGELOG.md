@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   follows the YAML 1.2 core schema; non-literal map keys are filtered from pointer addressing. Targets JVM, Android,
   iOS, Linux x64, and JS — wasmJs is not supported because YamlKt does not publish that target.
 
+### Changed
+
+- `YamlPrimitiveAdapter` now derives `isNumber`, `doubleOrNull`, and `longOrNull` from a single
+  `numericLiteralContent` helper. The change is internal and preserves all observable semantics;
+  it eliminates an unreachable safe-call branch so `:kpointer-yamlkt` clears the 100% coverage gate.
+
 ## [0.1.0] - 2026-06-14
 
 ### Added

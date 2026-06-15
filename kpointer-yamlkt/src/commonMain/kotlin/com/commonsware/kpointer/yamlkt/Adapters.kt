@@ -216,15 +216,24 @@ public class YamlPrimitiveAdapter(public override val backing: YamlPrimitive) : 
   override val isBoolean: Boolean
     get() = literalContent in BOOLEAN_LITERALS
 
+  /**
+   * The literal content when this primitive classifies as a YAML 1.2 number; `null` otherwise.
+   *
+   * Returns `null` for booleans, for [YamlNull] (no literal content), and for literals whose content parses as neither
+   * [Long] nor [Double].
+   */
+  private val numericLiteralContent: String?
+    get() {
+      if (isBoolean) return null
+
+      val content = literalContent ?: return null
+
+      return if (content.toLongOrNull() != null || content.toDoubleOrNull() != null) content else null
+    }
+
   /** `true` if [backing] is a non-boolean [YamlLiteral] whose content parses as [Long] or [Double]. */
   override val isNumber: Boolean
-    get() {
-      if (isBoolean) return false
-
-      val content = literalContent ?: return false
-
-      return content.toLongOrNull() != null || content.toDoubleOrNull() != null
-    }
+    get() = numericLiteralContent != null
 
   /** `true` if [backing] is [YamlNull]. */
   override val isNull: Boolean
@@ -245,11 +254,11 @@ public class YamlPrimitiveAdapter(public override val backing: YamlPrimitive) : 
 
   /** The literal content parsed as [Double] if [isNumber]; `null` otherwise. */
   override val doubleOrNull: Double?
-    get() = if (isNumber) literalContent?.toDoubleOrNull() else null
+    get() = numericLiteralContent?.toDoubleOrNull()
 
   /** The literal content parsed as [Long] if [isNumber] and the content has no fractional part; `null` otherwise. */
   override val longOrNull: Long?
-    get() = if (isNumber) literalContent?.toLongOrNull() else null
+    get() = numericLiteralContent?.toLongOrNull()
 
   /** The literal content for [YamlLiteral]; `"null"` for [YamlNull]. */
   override fun renderedString(): String =

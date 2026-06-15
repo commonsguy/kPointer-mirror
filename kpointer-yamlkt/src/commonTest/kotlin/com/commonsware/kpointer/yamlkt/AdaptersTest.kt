@@ -1,6 +1,7 @@
 package com.commonsware.kpointer.yamlkt
 
 import com.commonsware.kpointer.adapter.SimplePrimitive
+import com.commonsware.kpointer.yamlkt.toYamlElement as kpaToYamlElement
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
@@ -163,7 +164,7 @@ val AdaptersSuite by testSuite {
     }
 
     test("throws for non-yamlkt KpaElement") {
-      shouldThrow<IllegalArgumentException> { SimplePrimitive("x").toYamlElement() }
+      shouldThrow<IllegalStateException> { SimplePrimitive("x").kpaToYamlElement() }
     }
   }
 
