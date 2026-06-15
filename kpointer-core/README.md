@@ -24,7 +24,7 @@ This library is published on [Maven Central](https://central.sonatype.com/artifa
 
 ```kotlin
 dependencies {
-    implementation("com.commonsware.kpointer:kpointer-core:0.1.0")
+    implementation("com.commonsware.kpointer:kpointer-core:0.2.0")
 }
 ```
 
@@ -32,7 +32,7 @@ dependencies {
 
 ```toml
 [versions]
-kpointer = "0.1.0"
+kpointer = "0.2.0"
 
 [libraries]
 kpointer-core = { module = "com.commonsware.kpointer:kpointer-core", version.ref = "kpointer" }
