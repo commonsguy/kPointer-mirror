@@ -45,6 +45,24 @@ final class com.commonsware.kpointer.kxs/JsonPrimitiveAdapter : com.commonsware.
 
     final val backing // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.backing|{}backing[0]
         final fun <get-backing>(): kotlinx.serialization.json/JsonPrimitive // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.backing.<get-backing>|<get-backing>(){}[0]
+    final val booleanOrNull // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.booleanOrNull|{}booleanOrNull[0]
+        final fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
+    final val doubleOrNull // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.doubleOrNull|{}doubleOrNull[0]
+        final fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
+    final val isBoolean // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isBoolean|{}isBoolean[0]
+        final fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
+    final val isNull // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isNull|{}isNull[0]
+        final fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isNull.<get-isNull>|<get-isNull>(){}[0]
+    final val isNumber // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isNumber|{}isNumber[0]
+        final fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
+    final val isString // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isString|{}isString[0]
+        final fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.isString.<get-isString>|<get-isString>(){}[0]
+    final val longOrNull // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.longOrNull|{}longOrNull[0]
+        final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
+    final val stringOrNull // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.stringOrNull|{}stringOrNull[0]
+        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
+
+    final fun renderedString(): kotlin/String // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter.renderedString|renderedString(){}[0]
 }
 
 final object com.commonsware.kpointer.kxs/JsonElementFactory : com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.kxs/JsonElementFactory|null[0]

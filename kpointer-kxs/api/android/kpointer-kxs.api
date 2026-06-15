@@ -47,6 +47,15 @@ public final class com/commonsware/kpointer/kxs/JsonPrimitiveAdapter : com/commo
 	public fun <init> (Lkotlinx/serialization/json/JsonPrimitive;)V
 	public synthetic fun getBacking ()Lkotlinx/serialization/json/JsonElement;
 	public fun getBacking ()Lkotlinx/serialization/json/JsonPrimitive;
+	public fun getBooleanOrNull ()Ljava/lang/Boolean;
+	public fun getDoubleOrNull ()Ljava/lang/Double;
+	public fun getLongOrNull ()Ljava/lang/Long;
+	public fun getStringOrNull ()Ljava/lang/String;
+	public fun isBoolean ()Z
+	public fun isNull ()Z
+	public fun isNumber ()Z
+	public fun isString ()Z
+	public fun renderedString ()Ljava/lang/String;
 }
 
 public final class com/commonsware/kpointer/kxs/MutationExtensionsKt {
