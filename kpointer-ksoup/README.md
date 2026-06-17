@@ -47,6 +47,58 @@ doc.elementNodeAt("/foo/bar")     // the native KSoup Element <bar>
 `Ksoup.parse(html)` wraps content in `html/head/body`, so address from the element you want — for example
 `doc.body()?.structAt("/foo")`. `Ksoup.parseXml(xml)` adds no wrapper.
 
+## `=`-prefixed accessors
+
+A path segment beginning with `=` is a reserved synthetic accessor rather than an attribute or child
+tag name. An XML or HTML attribute name can never contain `=` (HTML uses it to separate a name from its
+value), so in well-formed markup these never collide with real content. (Only malformed HTML — a stray
+`=` before an attribute name — could produce such an attribute; if one exactly matches a reserved word
+below, or begins with `=child:`, it is shadowed and unreachable by that exact name.)
+
+A trailing segment from this set resolves to a string primitive derived from the element:
+
+| Segment | KSoup method | Meaning |
+|---------|--------------|---------|
+| `=ownText` | `ownText()` | Direct text nodes only, normalized |
+| `=text` | `text()` | Combined text of the element and descendants, normalized |
+| `=wholeText` | `wholeText()` | Combined text, original whitespace preserved |
+| `=wholeOwnText` | `wholeOwnText()` | Direct text nodes only, original whitespace preserved |
+| `=html` | `html()` | Serialized inner markup (an opaque string, not a re-parsed tree) |
+
+For example, given `<p>Hello <b>there</b> now!</p>`:
+
+```kotlin
+val doc = Ksoup.parseXml("<p>Hello <b>there</b> now!</p>")
+
+doc.primitiveAt("/p/=ownText")?.renderedString()   // "Hello  now!"
+doc.primitiveAt("/p/=text")?.renderedString()       // "Hello there now!"
+
+// Or via the dedicated extensions, which take the path to the element itself:
+doc.ownTextAt("/p")   // "Hello  now!"
+doc.textAt("/p")      // "Hello there now!"
+doc.htmlAt("/p")      // "Hello <b>there</b> now!"
+```
+
+The dedicated extensions are `ownTextAt`, `textAt`, `wholeTextAt`, `wholeOwnTextAt`, and `htmlAt`
+(each with `String` and `KPointer` overloads). They return `null` when the path does not resolve to a
+single element.
+
+### Forcing a child element with `=child:`
+
+By default an attribute wins over a like-named child element. A segment of the form `=child:NAME`
+resolves to the child element(s) named `NAME` instead, ignoring any attribute of that name. It follows
+the same single-vs-repeat rule as a plain name — one match is a struct, two or more is a list.
+
+```kotlin
+// <foo bar="attrval"><bar baz="x"/></foo>
+doc.attributeAt("/foo/bar")              // "attrval"  (attribute wins by default)
+doc.structAt("/foo/=child:bar")          // the <bar> child element
+doc.attributeAt("/foo/=child:bar/baz")   // "x"
+```
+
+These synthetic accessors are resolvable via `get()`/`contains()` and path navigation, but they are
+**not** listed in `keys` or `toMap()` — iteration reflects only real attributes and child tags.
+
 ## Note on shape
 
 Because lists arise only from repeated sibling tags, the shape at a key is data-dependent: `/list/item` is a

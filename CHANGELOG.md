@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kpointer-ksoup` gains a reserved `=`-prefix path-segment syntax. A trailing `=ownText`, `=text`, `=wholeText`,
+  `=wholeOwnText`, or `=html` segment resolves to a string primitive built from the like-named KSoup `Element`
+  method (with matching `ownTextAt`/`textAt`/`wholeTextAt`/`wholeOwnTextAt`/`htmlAt` convenience extensions), and a
+  `=child:NAME` segment forces resolution to a child element over a like-named attribute. The synthetic accessors
+  are resolvable by navigation but are not listed in `keys`/`toMap()`.
 - New `kpointer-ksoup` module: read-only adapter implementations exposing HTML and XML documents parsed by
   [KSoup](https://github.com/fleeksoft/ksoup) as `KpaStruct` trees addressable by JSON Pointer. Elements map to
   structs whose keys are attribute names (excluding KSoup-internal attributes) and distinct child tag names;

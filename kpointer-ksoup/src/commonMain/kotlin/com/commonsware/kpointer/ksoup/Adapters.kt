@@ -79,6 +79,64 @@ public class KsoupAttributeAdapter(public val backing: Attribute) : KpaPrimitive
 }
 
 /**
+ * Adapter exposing a string derived from a KSoup [Element] — for example the result of `ownText()`, `text()`,
+ * `wholeText()`, `wholeOwnText()`, or `html()` — as a [KpaPrimitive].
+ *
+ * The value is always treated as a string: [isString] is `true` and the other type predicates are `false`. The numeric
+ * and boolean accessors always return `null`.
+ *
+ * @param backing The derived string value.
+ */
+public class KsoupTextAdapter(public val backing: String) : KpaPrimitive {
+  /** Always `true`: derived KSoup text and markup are modeled as strings. */
+  override val isString: Boolean
+    get() = true
+
+  /** Always `false`: derived KSoup text and markup are not modeled as booleans. */
+  override val isBoolean: Boolean
+    get() = false
+
+  /** Always `false`: derived KSoup text and markup are not modeled as numbers. */
+  override val isNumber: Boolean
+    get() = false
+
+  /** Always `false`: a derived string is never JSON null. */
+  override val isNull: Boolean
+    get() = false
+
+  /** The backing string value. */
+  override val stringOrNull: String?
+    get() = backing
+
+  /** Always `null`: derived KSoup text and markup are not modeled as booleans. */
+  override val booleanOrNull: Boolean?
+    get() = null
+
+  /** Always `null`: derived KSoup text and markup are not modeled as numbers. */
+  override val doubleOrNull: Double?
+    get() = null
+
+  /** Always `null`: derived KSoup text and markup are not modeled as numbers. */
+  override val longOrNull: Long?
+    get() = null
+
+  /**
+   * Returns the backing string value.
+   *
+   * @return The derived string value.
+   */
+  override fun renderedString(): String = backing
+}
+
+private const val OWN_TEXT = "=ownText"
+private const val TEXT = "=text"
+private const val WHOLE_TEXT = "=wholeText"
+private const val WHOLE_OWN_TEXT = "=wholeOwnText"
+private const val HTML = "=html"
+private val TEXT_ACCESSOR_KEYS = setOf(OWN_TEXT, TEXT, WHOLE_TEXT, WHOLE_OWN_TEXT, HTML)
+private const val CHILD_PREFIX = "=child:"
+
+/**
  * Adapter exposing a KSoup [Element] as a [KpaStruct].
  *
  * The struct's keys are the element's attribute names — KSoup's own iterator already excludes internal attributes
@@ -88,11 +146,37 @@ public class KsoupAttributeAdapter(public val backing: Attribute) : KpaPrimitive
  * resolves to a [KsoupElementListAdapter] over those elements in document order. Text and other non-element nodes are
  * not represented.
  *
+ * In addition to those data keys, [get] and [contains] recognize a reserved set of synthetic `=`-prefixed accessors
+ * that are **not** listed in [keys] or [toMap]: `=ownText`, `=text`, `=wholeText`, `=wholeOwnText`, and `=html` each
+ * resolve to a [KsoupTextAdapter] built from the like-named [Element] method. A key of the form `=child:NAME` resolves
+ * to the child element(s) named `NAME`, ignoring any attribute of the same name — the opposite of the default
+ * attribute-wins tiebreak — and follows the same single-vs-repeat rule (one match resolves to a nested
+ * [KsoupElementAdapter]; two or more resolve to a [KsoupElementListAdapter]).
+ *
  * @param backing The underlying KSoup [Element] (a KSoup `Document` is also an [Element]).
  */
 public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
   // Resolved once on first access: attributes first (so they win on a name clash), then grouped child elements.
   private val entries: Map<String, KpaElement> by lazy { buildEntries() }
+
+  // Children only, grouped by tag, with no attribute merge. Backs =child: disambiguation.
+  private val childEntries: Map<String, KpaElement> by lazy { buildChildEntries() }
+
+  private fun buildChildEntries(): Map<String, KpaElement> {
+    val childrenByTag = LinkedHashMap<String, MutableList<Element>>()
+
+    for (child in backing.children()) {
+      childrenByTag.getOrPut(child.tagName()) { mutableListOf() }.add(child)
+    }
+
+    val result = LinkedHashMap<String, KpaElement>()
+
+    for ((tag, elements) in childrenByTag) {
+      result[tag] = if (elements.size == 1) KsoupElementAdapter(elements[0]) else KsoupElementListAdapter(elements)
+    }
+
+    return result
+  }
 
   private fun buildEntries(): Map<String, KpaElement> {
     val result = LinkedHashMap<String, KpaElement>()
@@ -101,32 +185,44 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
       result[attribute.key] = KsoupAttributeAdapter(attribute)
     }
 
-    val childrenByTag = LinkedHashMap<String, MutableList<Element>>()
-
-    for (child in backing.children()) {
-      childrenByTag.getOrPut(child.tagName()) { mutableListOf() }.add(child)
-    }
-
-    for ((tag, elements) in childrenByTag) {
+    for ((tag, element) in childEntries) {
       if (tag in result) continue
 
-      result[tag] = if (elements.size == 1) KsoupElementAdapter(elements[0]) else KsoupElementListAdapter(elements)
+      result[tag] = element
     }
 
     return result
   }
 
   /**
+   * Resolves [key] to a [KpaElement]. A reserved text accessor (`=ownText`, `=text`, `=wholeText`, `=wholeOwnText`, or
+   * `=html`) yields a [KsoupTextAdapter] built from the like-named [Element] method. Any other key resolves to the
+   * matching attribute or child tag.
+   *
    * @param key The key to look up.
-   * @return The [KpaElement] for that attribute or child tag, or `null` if neither is present.
+   * @return The [KpaElement] for that reserved accessor, attribute, or child tag, or `null` if none is present.
    */
-  override fun get(key: String): KpaElement? = entries[key]
+  override fun get(key: String): KpaElement? =
+    when {
+      key.startsWith(CHILD_PREFIX) -> childEntries[key.removePrefix(CHILD_PREFIX)]
+      key == OWN_TEXT -> KsoupTextAdapter(backing.ownText())
+      key == TEXT -> KsoupTextAdapter(backing.text())
+      key == WHOLE_TEXT -> KsoupTextAdapter(backing.wholeText())
+      key == WHOLE_OWN_TEXT -> KsoupTextAdapter(backing.wholeOwnText())
+      key == HTML -> KsoupTextAdapter(backing.html())
+      else -> entries[key]
+    }
 
   /**
    * @param key The key to test.
-   * @return `true` if [key] names a non-internal attribute or a child tag.
+   * @return `true` if [key] is a `=child:` reference to a present child, a reserved text accessor, a non-internal
+   *   attribute, or a child tag.
    */
-  override fun contains(key: String): Boolean = key in entries
+  override fun contains(key: String): Boolean =
+    when {
+      key.startsWith(CHILD_PREFIX) -> key.removePrefix(CHILD_PREFIX) in childEntries
+      else -> key in TEXT_ACCESSOR_KEYS || key in entries
+    }
 
   /** The attribute names (excluding internal attributes) and distinct child tag names of [backing]. */
   override val keys: Set<String>

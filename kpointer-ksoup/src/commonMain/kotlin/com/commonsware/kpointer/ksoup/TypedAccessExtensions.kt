@@ -119,6 +119,96 @@ public fun Element.attributeAt(pointer: KPointer): String? =
  */
 public fun Element.attributeAt(path: String): String? = attributeAt(KPointer.from(path))
 
+/**
+ * Returns the `ownText()` of the single element at [pointer], or `null` if the path does not resolve to a single
+ * element.
+ *
+ * @param pointer The [KPointer] identifying the element.
+ * @return The element's own text (direct text nodes only), or `null`.
+ */
+public fun Element.ownTextAt(pointer: KPointer): String? = elementNodeAt(pointer)?.ownText()
+
+/**
+ * Parses [path] via [KPointer.from] and returns the `ownText()` of the single element at that path, or `null`.
+ *
+ * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
+ * @return The element's own text (direct text nodes only), or `null`.
+ * @throws IllegalArgumentException if [path] is not a valid pointer string.
+ */
+public fun Element.ownTextAt(path: String): String? = ownTextAt(KPointer.from(path))
+
+/**
+ * Returns the normalized `text()` of the single element at [pointer], or `null` if the path does not resolve to a
+ * single element.
+ *
+ * @param pointer The [KPointer] identifying the element.
+ * @return The element's combined, whitespace-normalized text, or `null`.
+ */
+public fun Element.textAt(pointer: KPointer): String? = elementNodeAt(pointer)?.text()
+
+/**
+ * Parses [path] via [KPointer.from] and returns the normalized `text()` of the single element at that path, or `null`.
+ *
+ * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
+ * @return The element's combined, whitespace-normalized text, or `null`.
+ * @throws IllegalArgumentException if [path] is not a valid pointer string.
+ */
+public fun Element.textAt(path: String): String? = textAt(KPointer.from(path))
+
+/**
+ * Returns the `wholeText()` of the single element at [pointer], or `null` if the path does not resolve to a single
+ * element.
+ *
+ * @param pointer The [KPointer] identifying the element.
+ * @return The element's original, un-normalized combined text, or `null`.
+ */
+public fun Element.wholeTextAt(pointer: KPointer): String? = elementNodeAt(pointer)?.wholeText()
+
+/**
+ * Parses [path] via [KPointer.from] and returns the `wholeText()` of the single element at that path, or `null`.
+ *
+ * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
+ * @return The element's original, un-normalized combined text, or `null`.
+ * @throws IllegalArgumentException if [path] is not a valid pointer string.
+ */
+public fun Element.wholeTextAt(path: String): String? = wholeTextAt(KPointer.from(path))
+
+/**
+ * Returns the `wholeOwnText()` of the single element at [pointer], or `null` if the path does not resolve to a single
+ * element.
+ *
+ * @param pointer The [KPointer] identifying the element.
+ * @return The element's original, un-normalized own text (direct text nodes only), or `null`.
+ */
+public fun Element.wholeOwnTextAt(pointer: KPointer): String? = elementNodeAt(pointer)?.wholeOwnText()
+
+/**
+ * Parses [path] via [KPointer.from] and returns the `wholeOwnText()` of the single element at that path, or `null`.
+ *
+ * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
+ * @return The element's original, un-normalized own text (direct text nodes only), or `null`.
+ * @throws IllegalArgumentException if [path] is not a valid pointer string.
+ */
+public fun Element.wholeOwnTextAt(path: String): String? = wholeOwnTextAt(KPointer.from(path))
+
+/**
+ * Returns the inner `html()` of the single element at [pointer], or `null` if the path does not resolve to a single
+ * element.
+ *
+ * @param pointer The [KPointer] identifying the element.
+ * @return The element's serialized inner markup, or `null`.
+ */
+public fun Element.htmlAt(pointer: KPointer): String? = elementNodeAt(pointer)?.html()
+
+/**
+ * Parses [path] via [KPointer.from] and returns the inner `html()` of the single element at that path, or `null`.
+ *
+ * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
+ * @return The element's serialized inner markup, or `null`.
+ * @throws IllegalArgumentException if [path] is not a valid pointer string.
+ */
+public fun Element.htmlAt(path: String): String? = htmlAt(KPointer.from(path))
+
 // Backs structAt, listAt, primitiveAt. Centralizes the cast and error message.
 private inline fun <reified T : KpaElement> Element.coerceAt(pointer: KPointer, typeName: String): T? {
   val element = elementAt(pointer) ?: return null

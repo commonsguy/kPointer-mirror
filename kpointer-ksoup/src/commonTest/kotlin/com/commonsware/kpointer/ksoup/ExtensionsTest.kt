@@ -32,6 +32,12 @@ val ExtensionsSuite by testSuite {
     }
 
     test("an absent path returns null") { doc.elementAt("/foo/nope") shouldBe null }
+
+    test("a trailing =text segment returns a text primitive") {
+      val pDoc = Ksoup.parseXml("<p>Hello <b>there</b> now!</p>")
+
+      pDoc.elementAt("/p/=text").shouldBeInstanceOf<KsoupTextAdapter>().backing shouldBe pDoc.child(0).text()
+    }
   }
 
   testSuite("contains") {
@@ -61,6 +67,38 @@ val ExtensionsSuite by testSuite {
     test("structAt throws when the value is the wrong type") {
       shouldThrow<IllegalArgumentException> { doc.structAt("/foo/bar/goo") }
     }
+
+    val textDoc = Ksoup.parseXml("<p>Hello <b>there</b> now!</p>")
+
+    test("textAt returns text() of the element") { textDoc.textAt("/p") shouldBe textDoc.elementNodeAt("/p")?.text() }
+
+    test("ownTextAt returns ownText() of the element") {
+      textDoc.ownTextAt("/p") shouldBe textDoc.elementNodeAt("/p")?.ownText()
+    }
+
+    test("wholeTextAt returns wholeText() of the element") {
+      textDoc.wholeTextAt("/p") shouldBe textDoc.elementNodeAt("/p")?.wholeText()
+    }
+
+    test("wholeOwnTextAt returns wholeOwnText() of the element") {
+      textDoc.wholeOwnTextAt("/p") shouldBe textDoc.elementNodeAt("/p")?.wholeOwnText()
+    }
+
+    test("htmlAt returns html() of the element") { textDoc.htmlAt("/p") shouldBe textDoc.elementNodeAt("/p")?.html() }
+
+    test("textAt returns null for an attribute path") {
+      Ksoup.parseXml("<foo bar=\"x\"/>").textAt("/foo/bar") shouldBe null
+    }
+
+    test("textAt returns null for an absent path") { textDoc.textAt("/nope") shouldBe null }
+
+    test("ownTextAt returns null for an absent path") { textDoc.ownTextAt("/nope") shouldBe null }
+
+    test("wholeTextAt returns null for an absent path") { textDoc.wholeTextAt("/nope") shouldBe null }
+
+    test("wholeOwnTextAt returns null for an absent path") { textDoc.wholeOwnTextAt("/nope") shouldBe null }
+
+    test("htmlAt returns null for an absent path") { textDoc.htmlAt("/nope") shouldBe null }
   }
 
   testSuite("native convenience accessors") {

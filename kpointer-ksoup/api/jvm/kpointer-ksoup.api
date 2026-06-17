@@ -31,6 +31,20 @@ public final class com/commonsware/kpointer/ksoup/KsoupElementListAdapter : com/
 	public fun toList ()Ljava/util/List;
 }
 
+public final class com/commonsware/kpointer/ksoup/KsoupTextAdapter : com/commonsware/kpointer/adapter/KpaPrimitive {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getBacking ()Ljava/lang/String;
+	public fun getBooleanOrNull ()Ljava/lang/Boolean;
+	public fun getDoubleOrNull ()Ljava/lang/Double;
+	public fun getLongOrNull ()Ljava/lang/Long;
+	public fun getStringOrNull ()Ljava/lang/String;
+	public fun isBoolean ()Z
+	public fun isNull ()Z
+	public fun isNumber ()Z
+	public fun isString ()Z
+	public fun renderedString ()Ljava/lang/String;
+}
+
 public final class com/commonsware/kpointer/ksoup/PointerExtensionsKt {
 	public static final fun asKpaStruct (Lcom/fleeksoft/ksoup/nodes/Element;)Lcom/commonsware/kpointer/ksoup/KsoupElementAdapter;
 	public static final fun contains-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Z
@@ -43,11 +57,21 @@ public final class com/commonsware/kpointer/ksoup/TypedAccessExtensionsKt {
 	public static final fun attributeAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 	public static final fun elementNodeAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Lcom/fleeksoft/ksoup/nodes/Element;
 	public static final fun elementNodeAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Lcom/fleeksoft/ksoup/nodes/Element;
+	public static final fun htmlAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun htmlAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 	public static final fun listAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaList;
 	public static final fun listAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaList;
+	public static final fun ownTextAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun ownTextAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 	public static final fun primitiveAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public static final fun primitiveAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public static final fun structAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaStruct;
 	public static final fun structAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public static final fun textAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun textAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun wholeOwnTextAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun wholeOwnTextAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun wholeTextAt (Lcom/fleeksoft/ksoup/nodes/Element;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun wholeTextAt-_nR5Q6g (Lcom/fleeksoft/ksoup/nodes/Element;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 }
 
