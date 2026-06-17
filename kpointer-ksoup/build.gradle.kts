@@ -64,6 +64,11 @@ kotlin {
     nodejs()
   }
 
+  wasmJs {
+    browser()
+    nodejs()
+  }
+
   sourceSets {
     commonMain.dependencies {
       api(project(":kpointer-adapter"))
