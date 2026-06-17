@@ -17,6 +17,7 @@ This started as the [cw-json](https://codeberg.org/commonsguy/cw-json) project. 
 | [kpointer-adapter](kpointer-adapter/README.md)     | Generic adapter API for using JSON Pointer with any JSON representation   |
 | [kpointer-kxs](kpointer-kxs/README.md)             | Read and mutate `kotlinx.serialization` JSON structures via JSON Pointers |
 | [kpointer-yamlkt](kpointer-yamlkt/README.md)       | Read and mutate YamlKt `YamlMap` and `YamlList` structures via JSON Pointers |
+| [kpointer-ksoup](kpointer-ksoup/README.md)         | Read KSoup HTML and XML documents (elements and attributes) via JSON Pointers |
 
 ## Migrating from cw-json
 

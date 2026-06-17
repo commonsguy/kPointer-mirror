@@ -18,4 +18,4 @@ gradle.allprojects {
 }
 
 rootProject.name = "kPointer"
-include(":kpointer-adapter", ":kpointer-core", ":kpointer-kxs", ":kpointer-yamlkt")
+include(":kpointer-adapter", ":kpointer-core", ":kpointer-ksoup", ":kpointer-kxs", ":kpointer-yamlkt")

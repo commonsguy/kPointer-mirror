@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- New `kpointer-ksoup` module: read-only adapter implementations exposing HTML and XML documents parsed by
+  [KSoup](https://github.com/fleeksoft/ksoup) as `KpaStruct` trees addressable by JSON Pointer. Elements map to
+  structs whose keys are attribute names (excluding KSoup-internal attributes) and distinct child tag names;
+  attributes win on a name clash; a repeated child tag becomes a `KpaList`. Attribute values are string
+  primitives. Text nodes and mutation are not supported in this release. Targets JVM, Android, iOS, Linux x64,
+  and JS.
+
 ## [0.2.0] - 2026-06-15
 
 ### Added

@@ -42,11 +42,13 @@ dependencies {
     detektPlugins(libs.detekt.rules.libraries)
     dokka(project(":kpointer-adapter"))
     dokka(project(":kpointer-core"))
+    dokka(project(":kpointer-ksoup"))
     dokka(project(":kpointer-kxs"))
     dokka(project(":kpointer-yamlkt"))
     dokkaPlugin(libs.dokka.versioning.plugin)
     kover(project(":kpointer-adapter"))
     kover(project(":kpointer-core"))
+    kover(project(":kpointer-ksoup"))
     kover(project(":kpointer-kxs"))
     kover(project(":kpointer-yamlkt"))
 }

@@ -2,17 +2,18 @@
 agp = "8.13.2"
 android-compileSdk = "36"
 android-minSdk = "24"
-kpointer = "0.2.0"
 detekt = "1.23.8"
 detektifier = "0.1.3"
 dokka = "2.2.0"
 junit-junit4 = "4.13.2"
 kotlin = "2.3.21"
-koverGate = "0.3.0"
-ktfmt-gradle = "0.26.0"
 kotlinx-immutable = "0.4.0"
 kotlinx-serialization = "1.11.0"
 kover = "0.9.8"
+koverGate = "0.3.0"
+kpointer = "0.2.0"
+ksoup = "0.2.6"
+ktfmt-gradle = "0.26.0"
 # Poko 0.21.x requires Gradle 9.+
 poko = "0.22.1"
 testBalloon = "1.0.0-K2.3.20"
@@ -26,6 +27,7 @@ junit-junit4 = { module = "junit:junit", version.ref = "junit-junit4" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-immutable" }
 kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+ksoup = { module = "com.fleeksoft.ksoup:ksoup", version.ref = "ksoup" }
 testBalloon-core = { module = "de.infix.testBalloon:testBalloon-framework-core", version.ref = "testBalloon" }
 testBalloon-kotest = { module = "de.infix.testBalloon:testBalloon-integration-kotest-assertions", version.ref = "testBalloon" }
 yamlkt = { module = "net.mamoe.yamlkt:yamlkt", version.ref = "yamlkt" }
