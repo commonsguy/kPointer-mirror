@@ -209,6 +209,27 @@ public fun Element.htmlAt(pointer: KPointer): String? = elementNodeAt(pointer)?.
  */
 public fun Element.htmlAt(path: String): String? = htmlAt(KPointer.from(path))
 
+/**
+ * Returns the `outerHtml()` of the single element at [pointer], or `null` if the path does not resolve to a single
+ * element.
+ *
+ * Unlike [htmlAt], which returns only the element's inner markup, this includes the element's own opening and closing
+ * tags.
+ *
+ * @param pointer The [KPointer] identifying the element.
+ * @return The element's serialized outer markup, or `null`.
+ */
+public fun Element.outerHtmlAt(pointer: KPointer): String? = elementNodeAt(pointer)?.outerHtml()
+
+/**
+ * Parses [path] via [KPointer.from] and returns the `outerHtml()` of the single element at that path, or `null`.
+ *
+ * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
+ * @return The element's serialized outer markup, or `null`.
+ * @throws IllegalArgumentException if [path] is not a valid pointer string.
+ */
+public fun Element.outerHtmlAt(path: String): String? = outerHtmlAt(KPointer.from(path))
+
 // Backs structAt, listAt, primitiveAt. Centralizes the cast and error message.
 private inline fun <reified T : KpaElement> Element.coerceAt(pointer: KPointer, typeName: String): T? {
   val element = elementAt(pointer) ?: return null

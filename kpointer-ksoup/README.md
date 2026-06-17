@@ -64,6 +64,7 @@ A trailing segment from this set resolves to a string primitive derived from the
 | `=wholeText` | `wholeText()` | Combined text, original whitespace preserved |
 | `=wholeOwnText` | `wholeOwnText()` | Direct text nodes only, original whitespace preserved |
 | `=html` | `html()` | Serialized inner markup (an opaque string, not a re-parsed tree) |
+| `=outerHtml` | `outerHtml()` | Serialized markup including the element's own tags |
 
 For example, given `<p>Hello <b>there</b> now!</p>`:
 
@@ -77,9 +78,10 @@ doc.primitiveAt("/p/=text")?.renderedString()       // "Hello there now!"
 doc.ownTextAt("/p")   // "Hello  now!"
 doc.textAt("/p")      // "Hello there now!"
 doc.htmlAt("/p")      // "Hello <b>there</b> now!"
+doc.outerHtmlAt("/p") // "<p>Hello <b>there</b> now!</p>"
 ```
 
-The dedicated extensions are `ownTextAt`, `textAt`, `wholeTextAt`, `wholeOwnTextAt`, and `htmlAt`
+The dedicated extensions are `ownTextAt`, `textAt`, `wholeTextAt`, `wholeOwnTextAt`, `htmlAt`, and `outerHtmlAt`
 (each with `String` and `KPointer` overloads). They return `null` when the path does not resolve to a
 single element.
 
@@ -99,7 +101,27 @@ doc.attributeAt("/foo/=child:bar/baz")   // "x"
 These synthetic accessors are resolvable via `get()`/`contains()` and path navigation, but they are
 **not** listed in `keys` or `toMap()` — iteration reflects only real attributes and child tags.
 
+### Shape-stable child lists with `=children:`
+
+A plain child key is shape-dependent: `/list/item` is a struct when there is one `item` child but a list
+when there are several (see [Note on shape](#note-on-shape)). A segment of the form `=children:NAME` removes
+that ambiguity: when it resolves, it is **always** a list of the child elements named `NAME`, in document
+order — never a single struct. Like `=child:`, it ignores a like-named attribute, and like every other
+accessor it resolves to `null` when there is no match.
+
+```kotlin
+// <root><item/><item/></root>     -> list of size 2
+// <root><item/></root>            -> list of size 1
+// <root/>                         -> null (no item children)
+doc.listAt("/root/=children:item")
+```
+
+Because it resolves to `null` when absent, `"=children:NAME" in element` is `true` exactly when at least one
+child is named `NAME`. Like the other synthetic accessors, `=children:` keys are **not** listed in `keys` or
+`toMap()`.
+
 ## Note on shape
 
 Because lists arise only from repeated sibling tags, the shape at a key is data-dependent: `/list/item` is a
-struct when there is a single `item` child but a list when there are several.
+struct when there is a single `item` child but a list when there are several. Use `=children:item` when you
+want a list regardless of the child count.

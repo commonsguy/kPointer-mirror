@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kpointer-ksoup` gains an `=outerHtml` synthetic accessor (with a matching `outerHtmlAt` extension) that
+  resolves to the element's serialized markup including its own tags, and a shape-stable `=children:NAME`
+  accessor that resolves to a list of the child elements named `NAME` (or `null` when there are none),
+  ignoring a like-named attribute and never collapsing a single match to a struct. Like the other synthetic
+  accessors, neither is listed in `keys`/`toMap()`.
 - `kpointer-ksoup` gains a reserved `=`-prefix path-segment syntax. A trailing `=ownText`, `=text`, `=wholeText`,
   `=wholeOwnText`, or `=html` segment resolves to a string primitive built from the like-named KSoup `Element`
   method (with matching `ownTextAt`/`textAt`/`wholeTextAt`/`wholeOwnTextAt`/`htmlAt` convenience extensions), and a

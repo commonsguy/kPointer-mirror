@@ -133,8 +133,10 @@ private const val TEXT = "=text"
 private const val WHOLE_TEXT = "=wholeText"
 private const val WHOLE_OWN_TEXT = "=wholeOwnText"
 private const val HTML = "=html"
-private val TEXT_ACCESSOR_KEYS = setOf(OWN_TEXT, TEXT, WHOLE_TEXT, WHOLE_OWN_TEXT, HTML)
+private const val OUTER_HTML = "=outerHtml"
+private val TEXT_ACCESSOR_KEYS = setOf(OWN_TEXT, TEXT, WHOLE_TEXT, WHOLE_OWN_TEXT, HTML, OUTER_HTML)
 private const val CHILD_PREFIX = "=child:"
+private const val CHILDREN_PREFIX = "=children:"
 
 /**
  * Adapter exposing a KSoup [Element] as a [KpaStruct].
@@ -147,11 +149,15 @@ private const val CHILD_PREFIX = "=child:"
  * not represented.
  *
  * In addition to those data keys, [get] and [contains] recognize a reserved set of synthetic `=`-prefixed accessors
- * that are **not** listed in [keys] or [toMap]: `=ownText`, `=text`, `=wholeText`, `=wholeOwnText`, and `=html` each
- * resolve to a [KsoupTextAdapter] built from the like-named [Element] method. A key of the form `=child:NAME` resolves
- * to the child element(s) named `NAME`, ignoring any attribute of the same name — the opposite of the default
+ * that are **not** listed in [keys] or [toMap]: `=ownText`, `=text`, `=wholeText`, `=wholeOwnText`, `=html`, and
+ * `=outerHtml` each resolve to a [KsoupTextAdapter] built from the like-named [Element] method (`=outerHtml` from
+ * `outerHtml()`, the element's serialized markup including its own tags). A key of the form `=child:NAME` resolves to
+ * the child element(s) named `NAME`, ignoring any attribute of the same name — the opposite of the default
  * attribute-wins tiebreak — and follows the same single-vs-repeat rule (one match resolves to a nested
- * [KsoupElementAdapter]; two or more resolve to a [KsoupElementListAdapter]).
+ * [KsoupElementAdapter]; two or more resolve to a [KsoupElementListAdapter]). A key of the form `=children:NAME` also
+ * ignores a like-named attribute but is shape-stable: when it resolves it is always a [KsoupElementListAdapter] (never
+ * a collapsed single struct), and it resolves to `null` when no child is named `NAME` — so [contains] is `true` for a
+ * `=children:` key exactly when at least one such child exists.
  *
  * @param backing The underlying KSoup [Element] (a KSoup `Document` is also an [Element]).
  */
@@ -159,16 +165,24 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
   // Resolved once on first access: attributes first (so they win on a name clash), then grouped child elements.
   private val entries: Map<String, KpaElement> by lazy { buildEntries() }
 
+  // Children grouped by tag in document order, un-collapsed. Single source of truth for child resolution:
+  // backs both the collapsing =child: path and the always-a-list =children: path.
+  private val childrenByTag: Map<String, List<Element>> by lazy { buildChildrenByTag() }
+
   // Children only, grouped by tag, with no attribute merge. Backs =child: disambiguation.
   private val childEntries: Map<String, KpaElement> by lazy { buildChildEntries() }
 
-  private fun buildChildEntries(): Map<String, KpaElement> {
-    val childrenByTag = LinkedHashMap<String, MutableList<Element>>()
+  private fun buildChildrenByTag(): Map<String, List<Element>> {
+    val result = LinkedHashMap<String, MutableList<Element>>()
 
     for (child in backing.children()) {
-      childrenByTag.getOrPut(child.tagName()) { mutableListOf() }.add(child)
+      result.getOrPut(child.tagName()) { mutableListOf() }.add(child)
     }
 
+    return result
+  }
+
+  private fun buildChildEntries(): Map<String, KpaElement> {
     val result = LinkedHashMap<String, KpaElement>()
 
     for ((tag, elements) in childrenByTag) {
@@ -204,12 +218,15 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
    */
   override fun get(key: String): KpaElement? =
     when {
+      key.startsWith(CHILDREN_PREFIX) ->
+        childrenByTag[key.removePrefix(CHILDREN_PREFIX)]?.let { KsoupElementListAdapter(it) }
       key.startsWith(CHILD_PREFIX) -> childEntries[key.removePrefix(CHILD_PREFIX)]
       key == OWN_TEXT -> KsoupTextAdapter(backing.ownText())
       key == TEXT -> KsoupTextAdapter(backing.text())
       key == WHOLE_TEXT -> KsoupTextAdapter(backing.wholeText())
       key == WHOLE_OWN_TEXT -> KsoupTextAdapter(backing.wholeOwnText())
       key == HTML -> KsoupTextAdapter(backing.html())
+      key == OUTER_HTML -> KsoupTextAdapter(backing.outerHtml())
       else -> entries[key]
     }
 
@@ -220,6 +237,7 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
    */
   override fun contains(key: String): Boolean =
     when {
+      key.startsWith(CHILDREN_PREFIX) -> key.removePrefix(CHILDREN_PREFIX) in childrenByTag
       key.startsWith(CHILD_PREFIX) -> key.removePrefix(CHILD_PREFIX) in childEntries
       else -> key in TEXT_ACCESSOR_KEYS || key in entries
     }

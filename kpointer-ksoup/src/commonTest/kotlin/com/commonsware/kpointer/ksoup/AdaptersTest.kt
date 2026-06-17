@@ -89,6 +89,12 @@ val AdaptersSuite by testSuite {
       pAdapter.get("=html").shouldBeInstanceOf<KsoupTextAdapter>().backing shouldBe p.html()
     }
 
+    test("get =outerHtml returns a text primitive with outerHtml()") {
+      pAdapter.get("=outerHtml").shouldBeInstanceOf<KsoupTextAdapter>().backing shouldBe p.outerHtml()
+    }
+
+    test("contains is true for the =outerHtml accessor") { pAdapter.contains("=outerHtml") shouldBe true }
+
     test("contains is true for a reserved text accessor") { pAdapter.contains("=text") shouldBe true }
 
     test("keys excludes the reserved text accessors") { pAdapter.keys shouldBe setOf("b") }
@@ -135,6 +141,33 @@ val AdaptersSuite by testSuite {
     test("contains =child: is false when the child is absent") { clash.contains("=child:nope") shouldBe false }
 
     test("keys excludes =child: entries") { clash.keys shouldBe setOf("bar") }
+  }
+
+  testSuite("=children: shape-stable list") {
+    val clashDoc = Ksoup.parseXml("<foo bar=\"attrval\"><bar baz=\"x\"/></foo>")
+    val clash = KsoupElementAdapter(clashDoc.child(0))
+    val repeatDoc = Ksoup.parseXml("<foo><bar/><bar/></foo>")
+    val repeat = KsoupElementAdapter(repeatDoc.child(0))
+
+    test("=children: returns a single-element list for one match") {
+      clash.get("=children:bar").shouldBeInstanceOf<KsoupElementListAdapter>().size shouldBe 1
+    }
+
+    test("=children: returns an N-element list for repeated matches") {
+      repeat.get("=children:bar").shouldBeInstanceOf<KsoupElementListAdapter>().size shouldBe 2
+    }
+
+    test("=children: returns null for an absent child") { clash.get("=children:nope") shouldBe null }
+
+    test("=children: ignores a like-named attribute") {
+      (clash.get("=children:bar") as KsoupElementListAdapter).get(0).shouldBeInstanceOf<KsoupElementAdapter>()
+    }
+
+    test("contains =children: is true when the child is present") { clash.contains("=children:bar") shouldBe true }
+
+    test("contains =children: is false when the child is absent") { clash.contains("=children:nope") shouldBe false }
+
+    test("keys excludes =children: entries") { clash.keys shouldBe setOf("bar") }
   }
 
   testSuite("repeated child tags") {

@@ -1,5 +1,5 @@
 // Klib ABI Dump
-// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64]
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64, wasmJs]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -97,6 +97,8 @@ final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/htm
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/htmlAt(kotlin/String): kotlin/String? // com.commonsware.kpointer.ksoup/htmlAt|htmlAt@com.fleeksoft.ksoup.nodes.Element(kotlin.String){}[0]
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/listAt(com.commonsware.kpointer/KPointer): com.commonsware.kpointer.adapter/KpaList? // com.commonsware.kpointer.ksoup/listAt|listAt@com.fleeksoft.ksoup.nodes.Element(com.commonsware.kpointer.KPointer){}[0]
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/listAt(kotlin/String): com.commonsware.kpointer.adapter/KpaList? // com.commonsware.kpointer.ksoup/listAt|listAt@com.fleeksoft.ksoup.nodes.Element(kotlin.String){}[0]
+final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/outerHtmlAt(com.commonsware.kpointer/KPointer): kotlin/String? // com.commonsware.kpointer.ksoup/outerHtmlAt|outerHtmlAt@com.fleeksoft.ksoup.nodes.Element(com.commonsware.kpointer.KPointer){}[0]
+final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/outerHtmlAt(kotlin/String): kotlin/String? // com.commonsware.kpointer.ksoup/outerHtmlAt|outerHtmlAt@com.fleeksoft.ksoup.nodes.Element(kotlin.String){}[0]
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/ownTextAt(com.commonsware.kpointer/KPointer): kotlin/String? // com.commonsware.kpointer.ksoup/ownTextAt|ownTextAt@com.fleeksoft.ksoup.nodes.Element(com.commonsware.kpointer.KPointer){}[0]
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/ownTextAt(kotlin/String): kotlin/String? // com.commonsware.kpointer.ksoup/ownTextAt|ownTextAt@com.fleeksoft.ksoup.nodes.Element(kotlin.String){}[0]
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/primitiveAt(com.commonsware.kpointer/KPointer): com.commonsware.kpointer.adapter/KpaPrimitive? // com.commonsware.kpointer.ksoup/primitiveAt|primitiveAt@com.fleeksoft.ksoup.nodes.Element(com.commonsware.kpointer.KPointer){}[0]

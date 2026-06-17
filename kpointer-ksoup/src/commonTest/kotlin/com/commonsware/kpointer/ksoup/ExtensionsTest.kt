@@ -86,6 +86,10 @@ val ExtensionsSuite by testSuite {
 
     test("htmlAt returns html() of the element") { textDoc.htmlAt("/p") shouldBe textDoc.elementNodeAt("/p")?.html() }
 
+    test("outerHtmlAt returns outerHtml() of the element") {
+      textDoc.outerHtmlAt("/p") shouldBe textDoc.elementNodeAt("/p")?.outerHtml()
+    }
+
     test("textAt returns null for an attribute path") {
       Ksoup.parseXml("<foo bar=\"x\"/>").textAt("/foo/bar") shouldBe null
     }
@@ -99,6 +103,8 @@ val ExtensionsSuite by testSuite {
     test("wholeOwnTextAt returns null for an absent path") { textDoc.wholeOwnTextAt("/nope") shouldBe null }
 
     test("htmlAt returns null for an absent path") { textDoc.htmlAt("/nope") shouldBe null }
+
+    test("outerHtmlAt returns null for an absent path") { textDoc.outerHtmlAt("/nope") shouldBe null }
   }
 
   testSuite("native convenience accessors") {
