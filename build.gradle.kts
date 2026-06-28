@@ -15,6 +15,7 @@
 */
 
 import io.gitlab.arturbosch.detekt.Detekt
+import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
 
 plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library) apply false
@@ -26,6 +27,7 @@ plugins {
     alias(libs.plugins.ktfmt) apply false
     alias(libs.plugins.poko) apply false
     alias(libs.plugins.vanniktech.mavenPublish) apply false
+    id("nl.littlerobots.version-catalog-update") version "1.1.0"
 }
 
 subprojects {
@@ -101,6 +103,7 @@ detekt {
     buildUponDefaultConfig = true
     debug = true
 }
+
 val checkAbi by tasks.registering {
     description = "Verify the ABI of every submodule against its committed dump"
     subprojects.forEach { dependsOn("${it.path}:checkKotlinAbi") }
@@ -110,6 +113,7 @@ val updateAbi by tasks.registering {
     description = "Rewrite the committed ABI dump for every submodule"
     subprojects.forEach { dependsOn("${it.path}:updateKotlinAbi") }
 }
+
 val detektAll by tasks.registering(Detekt::class) {
     description = "Run detekt analysis on entire project"
     parallel = true
@@ -145,4 +149,8 @@ val hostTest by tasks.registering {
             }
         }
     }
+}
+
+versionCatalogUpdate {
+    versionSelector(VersionSelectors.PREFER_STABLE)
 }
