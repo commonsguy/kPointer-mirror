@@ -123,7 +123,7 @@ public object SimpleElementFactory : KpaElementFactory {
    * @param map The key-to-value entries the returned struct should expose.
    * @return A new [SimpleStruct].
    */
-  override fun withMap(map: Map<String, KpaElement>): KpaStruct = SimpleStruct(map.toPersistentMap())
+  override fun withMap(map: Map<String, KpaElement>): RebuildableKpaStruct = SimpleStruct(map.toPersistentMap())
 
   /**
    * Builds a new [SimpleList] wrapping a persistent copy of [list].
@@ -131,18 +131,18 @@ public object SimpleElementFactory : KpaElementFactory {
    * @param list The values the returned list should expose.
    * @return A new [SimpleList].
    */
-  override fun withList(list: List<KpaElement>): KpaList = SimpleList(list.toPersistentList())
+  override fun withList(list: List<KpaElement>): RebuildableKpaList = SimpleList(list.toPersistentList())
 }
 
 /**
- * Trivial implementation of [KpaStruct] backed by an [ImmutableMap].
+ * Trivial implementation of [RebuildableKpaStruct] backed by an [ImmutableMap].
  *
  * Intended as a reference implementation for testing or for consumers that do not use a specific JSON library.
  *
  * @param map The key-to-value mapping to expose.
  */
 @Poko
-public class SimpleStruct(private val map: ImmutableMap<String, KpaElement>) : KpaStruct {
+public class SimpleStruct(private val map: ImmutableMap<String, KpaElement>) : RebuildableKpaStruct {
   override fun get(key: String): KpaElement? = map[key]
 
   override fun contains(key: String): Boolean = key in map
@@ -157,14 +157,14 @@ public class SimpleStruct(private val map: ImmutableMap<String, KpaElement>) : K
 }
 
 /**
- * Trivial implementation of [KpaList] backed by an [ImmutableList].
+ * Trivial implementation of [RebuildableKpaList] backed by an [ImmutableList].
  *
  * Intended as a reference implementation for testing or for consumers that do not use a specific JSON library.
  *
  * @param list The values to expose.
  */
 @Poko
-public class SimpleList(private val list: ImmutableList<KpaElement>) : KpaList {
+public class SimpleList(private val list: ImmutableList<KpaElement>) : RebuildableKpaList {
   override fun get(index: Int): KpaElement = list[index]
 
   override val size: Int

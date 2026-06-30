@@ -88,9 +88,9 @@ public interface KpaPrimitive : KpaElement {
 /**
  * Factory of [KpaElement] values for a particular backing representation.
  *
- * Consolidates "wrap a typed value into a [KpaPrimitive]" and "rebuild a [KpaStruct] / [KpaList] from a snapshot"
- * responsibilities for an adapter family. Each adapter family is expected to expose a single factory instance
- * (typically an `object`) that [KpaStruct.factory] and [KpaList.factory] both reference.
+ * Consolidates "wrap a typed value into a [KpaPrimitive]" and "rebuild a [RebuildableKpaStruct] / [RebuildableKpaList]
+ * from a snapshot" responsibilities for an adapter family. Each adapter family is expected to expose a single factory
+ * instance (typically an `object`) that [RebuildableKpaStruct.factory] and [RebuildableKpaList.factory] both reference.
  *
  * The primitive helpers are member extension functions: they are only callable when a [KpaElementFactory] is the
  * dispatch receiver. The mutation DSL achieves that via interface delegation (`: KpaElementFactory by
@@ -119,27 +119,27 @@ public interface KpaElementFactory {
   public val nullPrimitive: KpaPrimitive
 
   /**
-   * Builds a new [KpaStruct] of the factory's adapter family wrapping [map].
+   * Builds a new [RebuildableKpaStruct] of the factory's adapter family wrapping [map].
    *
    * @param map The key-to-value entries the returned struct should expose.
-   * @return A new [KpaStruct] from the factory's adapter family.
+   * @return A new [RebuildableKpaStruct] from the factory's adapter family.
    */
-  public fun withMap(map: Map<String, KpaElement>): KpaStruct
+  public fun withMap(map: Map<String, KpaElement>): RebuildableKpaStruct
 
   /**
-   * Builds a new [KpaList] of the factory's adapter family wrapping [list].
+   * Builds a new [RebuildableKpaList] of the factory's adapter family wrapping [list].
    *
    * @param list The values the returned list should expose.
-   * @return A new [KpaList] from the factory's adapter family.
+   * @return A new [RebuildableKpaList] from the factory's adapter family.
    */
-  public fun withList(list: List<KpaElement>): KpaList
+  public fun withList(list: List<KpaElement>): RebuildableKpaList
 }
 
 /**
  * Read-only view of an object-shaped structure addressable by string keys.
  *
- * Implementations must be able to materialize themselves into a [Map] snapshot and expose a [KpaElementFactory] that
- * knows how to rebuild a fresh instance from that snapshot.
+ * Read-only adapters (e.g. kpointer-ksoup) implement this interface directly. Adapter families that support
+ * mutation implement [RebuildableKpaStruct], which adds the [KpaElementFactory] needed to rebuild after a change.
  */
 public interface KpaStruct : KpaElement {
   /**
@@ -167,12 +167,26 @@ public interface KpaStruct : KpaElement {
    * @return A snapshot map.
    */
   public fun toMap(): Map<String, KpaElement>
+}
 
+/**
+ * A [KpaStruct] that can reconstruct itself after mutation via a [KpaElementFactory].
+ *
+ * Read-only adapters implement plain [KpaStruct]; adapter families that support mutation (e.g. kpointer-kxs,
+ * kpointer-yamlkt) implement this interface. The [mutate] extension is available only on [RebuildableKpaStruct]
+ * receivers, so mutation cannot accidentally be applied to a read-only adapter.
+ */
+public interface RebuildableKpaStruct : KpaStruct {
   /** The factory that knows how to produce primitives and rebuild structs/lists in this adapter family. */
   public val factory: KpaElementFactory
 }
 
-/** Read-only view of a list-shaped structure addressable by integer indices. */
+/**
+ * Read-only view of a list-shaped structure addressable by integer indices.
+ *
+ * Read-only adapters implement this interface directly. Adapter families that support mutation implement
+ * [RebuildableKpaList], which adds the [KpaElementFactory] needed to rebuild after a change.
+ */
 public interface KpaList : KpaElement {
   /**
    * Returns the element at [index]. Throws on out-of-range indices.
@@ -191,7 +205,16 @@ public interface KpaList : KpaElement {
    * @return A snapshot list.
    */
   public fun toList(): List<KpaElement>
+}
 
+/**
+ * A [KpaList] that can reconstruct itself after mutation via a [KpaElementFactory].
+ *
+ * Read-only adapters implement plain [KpaList]; adapter families that support mutation (e.g. kpointer-kxs,
+ * kpointer-yamlkt) implement this interface. The [mutate] extension is available only on [RebuildableKpaList]
+ * receivers, so mutation cannot accidentally be applied to a read-only adapter.
+ */
+public interface RebuildableKpaList : KpaList {
   /** The factory that knows how to produce primitives and rebuild structs/lists in this adapter family. */
   public val factory: KpaElementFactory
 }

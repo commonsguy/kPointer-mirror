@@ -20,10 +20,8 @@ package com.commonsware.kpointer.ksoup
 
 import com.commonsware.kpointer.adapter.AbstractKpaList
 import com.commonsware.kpointer.adapter.KpaElement
-import com.commonsware.kpointer.adapter.KpaElementFactory
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaStruct
-import com.commonsware.kpointer.adapter.SimpleElementFactory
 import com.commonsware.kpointer.adapter.StringKpaPrimitive
 import com.fleeksoft.ksoup.nodes.Attribute
 import com.fleeksoft.ksoup.nodes.Element
@@ -178,10 +176,6 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
 
   /** @return A snapshot of the resolved key-to-value entries. */
   override fun toMap(): Map<String, KpaElement> = entries
-
-  /** Always [SimpleElementFactory]; this module is read-only and never rebuilds via the factory. */
-  override val factory: KpaElementFactory
-    get() = SimpleElementFactory
 }
 
 /**
@@ -196,8 +190,4 @@ public class KsoupElementListAdapter(public val backing: List<Element>) : Abstra
 
   /** @param element The [Element] to wrap. @return A [KsoupElementAdapter] for the element. */
   override fun wrapElement(element: Element): KpaElement = KsoupElementAdapter(element)
-
-  /** Always [SimpleElementFactory]; this module is read-only and never rebuilds via the factory. */
-  override val factory: KpaElementFactory
-    get() = SimpleElementFactory
 }

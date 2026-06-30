@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kpointer-adapter` gains `RebuildableKpaStruct` and `RebuildableKpaList` interfaces, each extending
+  their read-only counterpart (`KpaStruct` / `KpaList`) with a `factory` property. The `mutate {}`
+  DSL extension functions are now defined on these interfaces instead of the base read interfaces,
+  so calling `.mutate {}` on a read-only adapter (e.g. a `KsoupElementAdapter`) is a compile error
+  rather than a silent runtime mistake. `KpaElementFactory.withMap` and `withList` now declare
+  `RebuildableKpaStruct` / `RebuildableKpaList` return types. Adapter families that support mutation
+  (kpointer-kxs, kpointer-yamlkt) implement the `Rebuildable*` interfaces; the read-only ksoup
+  family implements the plain read interfaces.
 - New `kpointer-adapter` shared abstractions for adapter implementors:
   - `BackedKpaElement<B>` interface — extends `KpaElement` and exposes a typed `backing` property,
     giving adapters a single property to implement instead of duplicating backing-element storage.
@@ -41,6 +49,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `KpaStruct` and `KpaList` no longer declare a `factory` property. The factory is now on the new
+  `RebuildableKpaStruct` and `RebuildableKpaList` sub-interfaces (see Added). The internal mutation
+  helpers (`applyToStruct`, `removeFromStruct`, `applyToList`, `removeFromList`) now accept the factory
+  as an explicit parameter threaded from the root, so nested elements no longer need to be rebuildable.
+- `kpointer-kxs`: `JsonObjectAdapter` and `JsonArrayAdapter` now implement `RebuildableKpaStruct` and
+  `RebuildableKpaList` respectively. `JsonElementFactory.withMap` / `withList` return types narrowed
+  accordingly.
+- `kpointer-yamlkt`: `YamlMapAdapter` and `YamlListAdapter` now implement `RebuildableKpaStruct` and
+  `RebuildableKpaList` respectively. `YamlElementFactory.withMap` / `withList` return types narrowed
+  accordingly.
+- `kpointer-ksoup`: `KsoupElementAdapter` and `KsoupElementListAdapter` now implement plain `KpaStruct`
+  and `KpaList`. The dummy `SimpleElementFactory` reference has been removed; calling `.mutate {}` on
+  a ksoup adapter is now a compile error.
 - `kpointer-kxs` adapter classes (`JsonObjectAdapter`, `JsonArrayAdapter`) now extend `AbstractKpaStructMap`
   and `AbstractKpaList` respectively, removing duplicated delegation boilerplate. `toJsonElement()` is now
   a single-expression call to `requireBacking("kxs")`.

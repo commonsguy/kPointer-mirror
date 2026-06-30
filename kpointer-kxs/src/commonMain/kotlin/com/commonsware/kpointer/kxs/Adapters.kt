@@ -26,6 +26,8 @@ import com.commonsware.kpointer.adapter.KpaElementFactory
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaPrimitive
 import com.commonsware.kpointer.adapter.KpaStruct
+import com.commonsware.kpointer.adapter.RebuildableKpaList
+import com.commonsware.kpointer.adapter.RebuildableKpaStruct
 import com.commonsware.kpointer.adapter.get
 import com.commonsware.kpointer.adapter.requireBacking
 import kotlinx.serialization.json.JsonArray
@@ -81,7 +83,7 @@ public object JsonElementFactory : KpaElementFactory {
    * @param map The key-to-value entries the returned struct should expose.
    * @return A new [JsonObjectAdapter].
    */
-  override fun withMap(map: Map<String, KpaElement>): KpaStruct =
+  override fun withMap(map: Map<String, KpaElement>): RebuildableKpaStruct =
     JsonObjectAdapter(JsonObject(map.mapValues { (_, v) -> v.toJsonElement() }))
 
   /**
@@ -90,11 +92,12 @@ public object JsonElementFactory : KpaElementFactory {
    * @param list The values the returned list should expose.
    * @return A new [JsonArrayAdapter].
    */
-  override fun withList(list: List<KpaElement>): KpaList = JsonArrayAdapter(JsonArray(list.map { it.toJsonElement() }))
+  override fun withList(list: List<KpaElement>): RebuildableKpaList =
+    JsonArrayAdapter(JsonArray(list.map { it.toJsonElement() }))
 }
 
 /**
- * Adapter exposing a [JsonObject] as a [KpaStruct].
+ * Adapter exposing a [JsonObject] as a [RebuildableKpaStruct].
  *
  * Extends [AbstractKpaStructMap] which handles key lookup, containment, and enumeration. Navigation and value mapping
  * are performed through the adapter machinery; [backing] is exposed for callers that need the raw [JsonObject].
@@ -102,7 +105,7 @@ public object JsonElementFactory : KpaElementFactory {
  * @param backing The underlying [JsonObject].
  */
 public class JsonObjectAdapter(public override val backing: JsonObject) :
-  AbstractKpaStructMap<JsonElement>(backing), JsonElementAdapter {
+  AbstractKpaStructMap<JsonElement>(backing), JsonElementAdapter, RebuildableKpaStruct {
 
   /** @param element The [JsonElement] value to wrap. @return The element wrapped as a [KpaElement]. */
   override fun wrapElement(element: JsonElement): KpaElement = element.toKpaElement()
@@ -113,7 +116,7 @@ public class JsonObjectAdapter(public override val backing: JsonObject) :
 }
 
 /**
- * Adapter exposing a [JsonArray] as a [KpaList].
+ * Adapter exposing a [JsonArray] as a [RebuildableKpaList].
  *
  * Extends [AbstractKpaList] which handles index access, size, and list enumeration. Navigation is performed through the
  * adapter machinery; [backing] is exposed for callers that need the raw [JsonArray].
@@ -121,7 +124,7 @@ public class JsonObjectAdapter(public override val backing: JsonObject) :
  * @param backing The underlying [JsonArray].
  */
 public class JsonArrayAdapter(public override val backing: JsonArray) :
-  AbstractKpaList<JsonElement>(backing), JsonElementAdapter {
+  AbstractKpaList<JsonElement>(backing), JsonElementAdapter, RebuildableKpaList {
 
   /** @param element The [JsonElement] element to wrap. @return The element wrapped as a [KpaElement]. */
   override fun wrapElement(element: JsonElement): KpaElement = element.toKpaElement()

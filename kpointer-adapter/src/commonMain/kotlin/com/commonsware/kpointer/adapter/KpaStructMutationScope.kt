@@ -31,13 +31,13 @@ import com.commonsware.kpointer.KPointer
  */
 @KpaMutationDsl
 @Suppress("detekt:TooManyFunctions")
-public class KpaStructMutationScope internal constructor(private val original: KpaStruct) :
+public class KpaStructMutationScope internal constructor(private val original: RebuildableKpaStruct) :
   KpaElementFactory by original.factory {
   private var current: KpaStruct = original
 
   private fun set(pointer: KPointer, element: KpaElement) {
     require(!pointer.isRoot) { "cannot apply a mutation to the root pointer" }
-    current = applyToStruct(current, pointer, element)
+    current = applyToStruct(current, pointer, element, original.factory)
   }
 
   /**
@@ -54,7 +54,7 @@ public class KpaStructMutationScope internal constructor(private val original: K
    */
   public fun remove(pointer: KPointer) {
     require(!pointer.isRoot) { "cannot remove the root element" }
-    current = removeFromStruct(current, pointer)
+    current = removeFromStruct(current, pointer, original.factory)
   }
 
   internal fun build(): KpaStruct = original.factory.withMap(current.toMap())
@@ -179,9 +179,9 @@ public class KpaStructMutationScope internal constructor(private val original: K
  *
  * @param block A lambda with [KpaStructMutationScope] as receiver.
  * @return A new [KpaStruct] of the same concrete type as the receiver.
- * @receiver The [KpaStruct] to copy and mutate.
+ * @receiver The [RebuildableKpaStruct] to copy and mutate.
  */
-public fun KpaStruct.mutate(block: KpaStructMutationScope.() -> Unit): KpaStruct {
+public fun RebuildableKpaStruct.mutate(block: KpaStructMutationScope.() -> Unit): KpaStruct {
   val scope = KpaStructMutationScope(this)
   scope.block()
   return scope.build()

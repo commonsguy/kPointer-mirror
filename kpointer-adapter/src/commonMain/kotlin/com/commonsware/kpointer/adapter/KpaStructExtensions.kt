@@ -45,7 +45,12 @@ public operator fun KpaStruct.get(pointer: KPointer): KpaElement? =
     }
   }
 
-internal fun applyToStruct(struct: KpaStruct, pointer: KPointer, element: KpaElement): KpaStruct {
+internal fun applyToStruct(
+  struct: KpaStruct,
+  pointer: KPointer,
+  element: KpaElement,
+  factory: KpaElementFactory,
+): KpaStruct {
   val map = struct.toMap().toMutableMap()
   val (key, remainder) = pointer.pop()
 
@@ -54,17 +59,17 @@ internal fun applyToStruct(struct: KpaStruct, pointer: KPointer, element: KpaEle
   } else {
     map[key] =
       when (val nested = map[key]) {
-        is KpaStruct -> applyToStruct(nested, remainder, element)
-        is KpaList -> applyToList(nested, remainder, element)
+        is KpaStruct -> applyToStruct(nested, remainder, element, factory)
+        is KpaList -> applyToList(nested, remainder, element, factory)
         else ->
           error("cannot navigate into ${if (nested != null) nested::class.simpleName else "absent key"} at key '$key'")
       }
   }
 
-  return struct.factory.withMap(map)
+  return factory.withMap(map)
 }
 
-internal fun removeFromStruct(struct: KpaStruct, pointer: KPointer): KpaStruct {
+internal fun removeFromStruct(struct: KpaStruct, pointer: KPointer, factory: KpaElementFactory): KpaStruct {
   val map = struct.toMap().toMutableMap()
   val (key, remainder) = pointer.pop()
 
@@ -74,12 +79,12 @@ internal fun removeFromStruct(struct: KpaStruct, pointer: KPointer): KpaStruct {
   } else {
     map[key] =
       when (val nested = map[key]) {
-        is KpaStruct -> removeFromStruct(nested, remainder)
-        is KpaList -> removeFromList(nested, remainder)
+        is KpaStruct -> removeFromStruct(nested, remainder, factory)
+        is KpaList -> removeFromList(nested, remainder, factory)
         else ->
           error("cannot navigate into ${if (nested != null) nested::class.simpleName else "absent key"} at key '$key'")
       }
   }
 
-  return struct.factory.withMap(map)
+  return factory.withMap(map)
 }

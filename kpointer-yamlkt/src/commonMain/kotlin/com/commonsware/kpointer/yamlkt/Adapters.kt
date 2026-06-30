@@ -25,6 +25,8 @@ import com.commonsware.kpointer.adapter.KpaElementFactory
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaPrimitive
 import com.commonsware.kpointer.adapter.KpaStruct
+import com.commonsware.kpointer.adapter.RebuildableKpaList
+import com.commonsware.kpointer.adapter.RebuildableKpaStruct
 import com.commonsware.kpointer.adapter.requireBacking
 import net.mamoe.yamlkt.YamlElement
 import net.mamoe.yamlkt.YamlList
@@ -83,7 +85,7 @@ public object YamlElementFactory : KpaElementFactory {
    * @param map The key-to-value entries the returned struct should expose.
    * @return A new [YamlMapAdapter].
    */
-  override fun withMap(map: Map<String, KpaElement>): KpaStruct {
+  override fun withMap(map: Map<String, KpaElement>): RebuildableKpaStruct {
     val entries = LinkedHashMap<YamlElement, YamlElement>(map.size)
 
     for ((key, value) in map) {
@@ -99,21 +101,22 @@ public object YamlElementFactory : KpaElementFactory {
    * @param list The values the returned list should expose.
    * @return A new [YamlListAdapter].
    */
-  override fun withList(list: List<KpaElement>): KpaList = YamlListAdapter(YamlList(list.map { it.toYamlElement() }))
+  override fun withList(list: List<KpaElement>): RebuildableKpaList =
+    YamlListAdapter(YamlList(list.map { it.toYamlElement() }))
 }
 
 /**
- * Adapter exposing a [YamlMap] as a [KpaStruct].
+ * Adapter exposing a [YamlMap] as a [RebuildableKpaStruct].
  *
  * YAML maps may contain non-string (compound) keys; this adapter exposes only entries whose key is a [YamlLiteral].
  * Entries with compound keys remain reachable via the [backing] property.
  *
- * [AbstractKpaStructMap] is not used here because [YamlMap] keys are [YamlElement]s rather than [String]s, so key
- * lookup and enumeration must be implemented directly.
+ * [com.commonsware.kpointer.adapter.AbstractKpaStructMap] is not used here because [YamlMap] keys are [YamlElement]s
+ * rather than [String]s, so key lookup and enumeration must be implemented directly.
  *
  * @param backing The underlying [YamlMap].
  */
-public class YamlMapAdapter(public override val backing: YamlMap) : YamlElementAdapter, KpaStruct {
+public class YamlMapAdapter(public override val backing: YamlMap) : YamlElementAdapter, RebuildableKpaStruct {
   /**
    * @param key The key to look up.
    * @return The [KpaElement] at [key] when a literal-keyed entry matches, or `null` if no literal-keyed entry has that
@@ -167,7 +170,7 @@ public class YamlMapAdapter(public override val backing: YamlMap) : YamlElementA
 }
 
 /**
- * Adapter exposing a [YamlList] as a [KpaList].
+ * Adapter exposing a [YamlList] as a [RebuildableKpaList].
  *
  * Extends [AbstractKpaList] which handles index access, size, and list enumeration. Navigation is performed through the
  * adapter machinery; [backing] is exposed for callers that need the raw [YamlList].
@@ -175,7 +178,7 @@ public class YamlMapAdapter(public override val backing: YamlMap) : YamlElementA
  * @param backing The underlying [YamlList].
  */
 public class YamlListAdapter(public override val backing: YamlList) :
-  AbstractKpaList<YamlElement>(backing), YamlElementAdapter {
+  AbstractKpaList<YamlElement>(backing), YamlElementAdapter, RebuildableKpaList {
 
   /** @param element The [YamlElement] to wrap. @return The element wrapped as a [KpaElement]. */
   override fun wrapElement(element: YamlElement): KpaElement = element.toKpaElement()

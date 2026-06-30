@@ -1,14 +1,12 @@
 package com.commonsware.kpointer.ksoup
 
 import com.commonsware.kpointer.adapter.KpaList
-import com.commonsware.kpointer.adapter.SimpleElementFactory
 import com.fleeksoft.ksoup.Ksoup
 import com.fleeksoft.ksoup.nodes.Attribute
 import com.fleeksoft.ksoup.nodes.Element
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.kotest.matchers.types.shouldBeSameInstanceAs
 
 val AdaptersSuite by testSuite {
   testSuite("KsoupAttributeAdapter") {
@@ -112,8 +110,6 @@ val AdaptersSuite by testSuite {
     }
 
     test("toMap contains the child key") { KsoupElementAdapter(foo).toMap().keys shouldBe setOf("bar") }
-
-    test("factory is SimpleElementFactory") { adapter.factory shouldBeSameInstanceAs SimpleElementFactory }
   }
 
   testSuite("=child: disambiguation") {
@@ -186,10 +182,6 @@ val AdaptersSuite by testSuite {
 
     test("toList returns one struct per repeated child") {
       (adapter.get("item") as KsoupElementListAdapter).toList().size shouldBe 2
-    }
-
-    test("the list factory is SimpleElementFactory") {
-      (adapter.get("item") as KsoupElementListAdapter).factory shouldBeSameInstanceAs SimpleElementFactory
     }
   }
 

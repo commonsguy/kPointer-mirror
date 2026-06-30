@@ -21,9 +21,6 @@ import io.kotest.matchers.shouldBe
 
 private class PassthroughStructMap(map: Map<String, KpaElement>) : AbstractKpaStructMap<KpaElement>(map) {
   override fun wrapElement(element: KpaElement): KpaElement = element
-
-  override val factory: KpaElementFactory
-    get() = SimpleElementFactory
 }
 
 val AbstractKpaStructMapSuite by testSuite {

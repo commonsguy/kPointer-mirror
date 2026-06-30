@@ -58,72 +58,84 @@ val KpaListExtensionsSuite by testSuite {
 
   test("applyToList: append with dash") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b")))
-    val updated = applyToList(list, KPointer.from("/-"), SimplePrimitive("c"))
+    val updated = applyToList(list, KPointer.from("/-"), SimplePrimitive("c"), SimpleElementFactory)
     updated.size shouldBe 3
     (updated[KPointer.from("/2")] as SimplePrimitive).value shouldBe "c"
   }
 
   test("applyToList: direct index assignment") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b")))
-    val updated = applyToList(list, KPointer.from("/1"), SimplePrimitive("x"))
+    val updated = applyToList(list, KPointer.from("/1"), SimplePrimitive("x"), SimpleElementFactory)
     (updated[KPointer.from("/1")] as SimplePrimitive).value shouldBe "x"
   }
 
   test("applyToList: invalid index at root throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalStateException> { applyToList(list, KPointer.from("/notAnInt"), SimplePrimitive("new")) }
+    shouldThrow<IllegalStateException> {
+      applyToList(list, KPointer.from("/notAnInt"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToList: negative index at root throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalStateException> { applyToList(list, KPointer.from("/-5"), SimplePrimitive("new")) }
+    shouldThrow<IllegalStateException> {
+      applyToList(list, KPointer.from("/-5"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToList: dash at intermediate throws") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("x")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    shouldThrow<IllegalArgumentException> { applyToList(list, KPointer.from("/-/0"), SimplePrimitive("new")) }
+    shouldThrow<IllegalArgumentException> {
+      applyToList(list, KPointer.from("/-/0"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToList: invalid index at intermediate throws") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("x")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    shouldThrow<IllegalStateException> { applyToList(list, KPointer.from("/notAnInt/0"), SimplePrimitive("new")) }
+    shouldThrow<IllegalStateException> {
+      applyToList(list, KPointer.from("/notAnInt/0"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToList: negative index at intermediate throws") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("x")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    shouldThrow<IllegalStateException> { applyToList(list, KPointer.from("/-1/0"), SimplePrimitive("new")) }
+    shouldThrow<IllegalStateException> {
+      applyToList(list, KPointer.from("/-1/0"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToList: primitive at intermediate throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalStateException> { applyToList(list, KPointer.from("/0/nested"), SimplePrimitive("new")) }
+    shouldThrow<IllegalStateException> {
+      applyToList(list, KPointer.from("/0/nested"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToList: nested struct update") {
     val struct = SimpleStruct(persistentMapOf("key" to SimplePrimitive("old")))
     val list: KpaList = SimpleList(persistentListOf(struct))
-    val updated = applyToList(list, KPointer.from("/0/key"), SimplePrimitive("new"))
+    val updated = applyToList(list, KPointer.from("/0/key"), SimplePrimitive("new"), SimpleElementFactory)
     (updated[KPointer.from("/0/key")] as SimplePrimitive).value shouldBe "new"
   }
 
   test("applyToList: nested list update") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("a")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    val updated = applyToList(list, KPointer.from("/0/0"), SimplePrimitive("b"))
+    val updated = applyToList(list, KPointer.from("/0/0"), SimplePrimitive("b"), SimpleElementFactory)
     (updated[KPointer.from("/0/0")] as SimplePrimitive).value shouldBe "b"
   }
 
   test("removeFromList: dash at root throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalArgumentException> { removeFromList(list, KPointer.from("/-")) }
+    shouldThrow<IllegalArgumentException> { removeFromList(list, KPointer.from("/-"), SimpleElementFactory) }
   }
 
   test("removeFromList: direct removal at root") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b"), SimplePrimitive("c")))
-    val updated = removeFromList(list, KPointer.from("/1"))
+    val updated = removeFromList(list, KPointer.from("/1"), SimpleElementFactory)
     updated.size shouldBe 2
     (updated[KPointer.from("/0")] as SimplePrimitive).value shouldBe "a"
     (updated[KPointer.from("/1")] as SimplePrimitive).value shouldBe "c"
@@ -131,48 +143,48 @@ val KpaListExtensionsSuite by testSuite {
 
   test("removeFromList: invalid index at root throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/notAnInt")) }
+    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/notAnInt"), SimpleElementFactory) }
   }
 
   test("removeFromList: negative index at root throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/-1")) }
+    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/-1"), SimpleElementFactory) }
   }
 
   test("removeFromList: dash at intermediate throws") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("x")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    shouldThrow<IllegalArgumentException> { removeFromList(list, KPointer.from("/-/0")) }
+    shouldThrow<IllegalArgumentException> { removeFromList(list, KPointer.from("/-/0"), SimpleElementFactory) }
   }
 
   test("removeFromList: invalid index at intermediate throws") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("x")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/notAnInt/0")) }
+    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/notAnInt/0"), SimpleElementFactory) }
   }
 
   test("removeFromList: negative index at intermediate throws") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("x")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/-1/0")) }
+    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/-1/0"), SimpleElementFactory) }
   }
 
   test("removeFromList: primitive at intermediate throws") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/0/nested")) }
+    shouldThrow<IllegalStateException> { removeFromList(list, KPointer.from("/0/nested"), SimpleElementFactory) }
   }
 
   test("removeFromList: nested struct removal") {
     val struct = SimpleStruct(persistentMapOf("keep" to SimplePrimitive("v1"), "remove" to SimplePrimitive("v2")))
     val list: KpaList = SimpleList(persistentListOf(struct))
-    val updated = removeFromList(list, KPointer.from("/0/remove"))
+    val updated = removeFromList(list, KPointer.from("/0/remove"), SimpleElementFactory)
     (updated[KPointer.from("/0/keep")] as SimplePrimitive).value shouldBe "v1"
   }
 
   test("removeFromList: nested list removal") {
     val innerList = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b")))
     val list: KpaList = SimpleList(persistentListOf(innerList))
-    val updated = removeFromList(list, KPointer.from("/0/0"))
+    val updated = removeFromList(list, KPointer.from("/0/0"), SimpleElementFactory)
     val newInnerList = updated[KPointer.from("/0")].shouldBeInstanceOf<KpaList>()
     newInnerList.size shouldBe 1
   }

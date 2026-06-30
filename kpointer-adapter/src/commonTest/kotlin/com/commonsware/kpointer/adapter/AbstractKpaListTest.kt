@@ -21,9 +21,6 @@ import io.kotest.matchers.shouldBe
 
 private class PassthroughList(list: List<KpaElement>) : AbstractKpaList<KpaElement>(list) {
   override fun wrapElement(element: KpaElement): KpaElement = element
-
-  override val factory: KpaElementFactory
-    get() = SimpleElementFactory
 }
 
 val AbstractKpaListSuite by testSuite {

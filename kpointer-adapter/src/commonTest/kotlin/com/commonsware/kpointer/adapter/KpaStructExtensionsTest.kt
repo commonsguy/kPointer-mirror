@@ -52,54 +52,60 @@ val KpaStructExtensionsSuite by testSuite {
 
   test("applyToStruct: primitive in remainder path throws") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("prim" to SimplePrimitive("value")))
-    shouldThrow<IllegalStateException> { applyToStruct(s, KPointer.from("/prim/nested"), SimplePrimitive("new")) }
+    shouldThrow<IllegalStateException> {
+      applyToStruct(s, KPointer.from("/prim/nested"), SimplePrimitive("new"), SimpleElementFactory)
+    }
   }
 
   test("applyToStruct: absent key in remainder path throws") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("nested" to SimpleStruct(persistentMapOf())))
     shouldThrow<IllegalStateException> {
-      applyToStruct(s, KPointer.from("/nested/missing/key"), SimplePrimitive("new"))
+      applyToStruct(s, KPointer.from("/nested/missing/key"), SimplePrimitive("new"), SimpleElementFactory)
     }
   }
 
   test("applyToStruct: direct assignment at root") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("old" to SimplePrimitive("value")))
-    val updated = applyToStruct(s, KPointer.from("/old"), SimplePrimitive("new"))
+    val updated = applyToStruct(s, KPointer.from("/old"), SimplePrimitive("new"), SimpleElementFactory)
     (updated[KPointer.from("/old")] as SimplePrimitive).value shouldBe "new"
   }
 
   test("applyToStruct: nested struct update") {
     val inner = SimpleStruct(persistentMapOf("key" to SimplePrimitive("old")))
     val s: KpaStruct = SimpleStruct(persistentMapOf("nested" to inner))
-    val updated = applyToStruct(s, KPointer.from("/nested/key"), SimplePrimitive("new"))
+    val updated = applyToStruct(s, KPointer.from("/nested/key"), SimplePrimitive("new"), SimpleElementFactory)
     (updated[KPointer.from("/nested/key")] as SimplePrimitive).value shouldBe "new"
   }
 
   test("applyToStruct: nested list update") {
     val list = SimpleList(persistentListOf(SimplePrimitive("a")))
     val s: KpaStruct = SimpleStruct(persistentMapOf("arr" to list))
-    val updated = applyToStruct(s, KPointer.from("/arr/0"), SimplePrimitive("b"))
+    val updated = applyToStruct(s, KPointer.from("/arr/0"), SimplePrimitive("b"), SimpleElementFactory)
     (updated[KPointer.from("/arr/0")] as SimplePrimitive).value shouldBe "b"
   }
 
   test("removeFromStruct: key not found throws") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("key" to SimplePrimitive("value")))
-    shouldThrow<IllegalArgumentException> { removeFromStruct(s, KPointer.from("/missing")) }
+    shouldThrow<IllegalArgumentException> { removeFromStruct(s, KPointer.from("/missing"), SimpleElementFactory) }
   }
 
   test("removeFromStruct: primitive in remainder path throws") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("prim" to SimplePrimitive("value")))
-    shouldThrow<IllegalStateException> { removeFromStruct(s, KPointer.from("/prim/nested")) }
+    shouldThrow<IllegalStateException> {
+      removeFromStruct(s, KPointer.from("/prim/nested"), SimpleElementFactory)
+    }
   }
 
   test("removeFromStruct: absent key in remainder path throws") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("nested" to SimpleStruct(persistentMapOf())))
-    shouldThrow<IllegalArgumentException> { removeFromStruct(s, KPointer.from("/nested/missing")) }
+    shouldThrow<IllegalArgumentException> {
+      removeFromStruct(s, KPointer.from("/nested/missing"), SimpleElementFactory)
+    }
   }
 
   test("removeFromStruct: direct removal at root") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("key1" to SimplePrimitive("v1"), "key2" to SimplePrimitive("v2")))
-    val updated = removeFromStruct(s, KPointer.from("/key1"))
+    val updated = removeFromStruct(s, KPointer.from("/key1"), SimpleElementFactory)
     updated[KPointer.from("/key1")] shouldBe null
     (updated[KPointer.from("/key2")] as SimplePrimitive).value shouldBe "v2"
   }
@@ -107,7 +113,7 @@ val KpaStructExtensionsSuite by testSuite {
   test("removeFromStruct: nested struct removal") {
     val inner = SimpleStruct(persistentMapOf("keep" to SimplePrimitive("v1"), "remove" to SimplePrimitive("v2")))
     val s: KpaStruct = SimpleStruct(persistentMapOf("nested" to inner))
-    val updated = removeFromStruct(s, KPointer.from("/nested/remove"))
+    val updated = removeFromStruct(s, KPointer.from("/nested/remove"), SimpleElementFactory)
     updated[KPointer.from("/nested/remove")] shouldBe null
     (updated[KPointer.from("/nested/keep")] as SimplePrimitive).value shouldBe "v1"
   }
@@ -115,7 +121,7 @@ val KpaStructExtensionsSuite by testSuite {
   test("removeFromStruct: nested list removal") {
     val list = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b")))
     val s: KpaStruct = SimpleStruct(persistentMapOf("arr" to list))
-    val updated = removeFromStruct(s, KPointer.from("/arr/0"))
+    val updated = removeFromStruct(s, KPointer.from("/arr/0"), SimpleElementFactory)
     val newList = updated[KPointer.from("/arr")].shouldBeInstanceOf<KpaList>()
     newList.size shouldBe 1
   }

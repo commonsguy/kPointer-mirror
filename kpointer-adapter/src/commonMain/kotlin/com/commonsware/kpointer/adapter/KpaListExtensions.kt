@@ -46,7 +46,12 @@ public operator fun KpaList.get(pointer: KPointer): KpaElement? {
   }
 }
 
-internal fun applyToList(list: KpaList, pointer: KPointer, element: KpaElement): KpaList {
+internal fun applyToList(
+  list: KpaList,
+  pointer: KPointer,
+  element: KpaElement,
+  factory: KpaElementFactory,
+): KpaList {
   val items = list.toList().toMutableList()
   val (segment, remainder) = pointer.pop()
 
@@ -64,16 +69,16 @@ internal fun applyToList(list: KpaList, pointer: KPointer, element: KpaElement):
 
     items[index] =
       when (val nested = items[index]) {
-        is KpaStruct -> applyToStruct(nested, remainder, element)
-        is KpaList -> applyToList(nested, remainder, element)
+        is KpaStruct -> applyToStruct(nested, remainder, element, factory)
+        is KpaList -> applyToList(nested, remainder, element, factory)
         else -> error("cannot navigate into primitive at segment '$segment'")
       }
   }
 
-  return list.factory.withList(items)
+  return factory.withList(items)
 }
 
-internal fun removeFromList(list: KpaList, pointer: KPointer): KpaList {
+internal fun removeFromList(list: KpaList, pointer: KPointer, factory: KpaElementFactory): KpaList {
   val items = list.toList().toMutableList()
   val (segment, remainder) = pointer.pop()
 
@@ -87,11 +92,11 @@ internal fun removeFromList(list: KpaList, pointer: KPointer): KpaList {
 
     items[index] =
       when (val nested = items[index]) {
-        is KpaStruct -> removeFromStruct(nested, remainder)
-        is KpaList -> removeFromList(nested, remainder)
+        is KpaStruct -> removeFromStruct(nested, remainder, factory)
+        is KpaList -> removeFromList(nested, remainder, factory)
         else -> error("cannot navigate into primitive at segment '$segment'")
       }
   }
 
-  return list.factory.withList(items)
+  return factory.withList(items)
 }
