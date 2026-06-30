@@ -30,6 +30,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `StringKpaPrimitive` — abstract `KpaPrimitive` that fixes all type flags to the string case and
     routes all accessors through a single abstract `content` property; string-only leaf primitives
     collapse from ~40 lines to a two-property subclass.
+- `kpointer-adapter` gains typed read-access extensions for `KpaStruct` and `KpaList`: `stringAt`, `booleanAt`,
+  `longAt`, `doubleAt`, `primitiveAt`, `structAt`, and `listAt`. Each function accepts both a `KPointer` and a
+  `String` path (parsed via `KPointer.from`), and returns the typed value or `null` if the path is absent or the
+  value's shape does not match. These eliminate the casting boilerplate of `(element as? KpaPrimitive)?.stringOrNull`
+  and `(element as? KpaStruct)`, and integrate seamlessly with string-path navigation.
 - `kpointer-ksoup` gains an `=outerHtml` synthetic accessor (with a matching `outerHtmlAt` extension) that
   resolves to the element's serialized markup including its own tags, and a shape-stable `=children:NAME`
   accessor that resolves to a list of the child elements named `NAME` (or `null` when there are none),
@@ -53,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `RebuildableKpaStruct` and `RebuildableKpaList` sub-interfaces (see Added). The internal mutation
   helpers (`applyToStruct`, `removeFromStruct`, `applyToList`, `removeFromList`) now accept the factory
   as an explicit parameter threaded from the root, so nested elements no longer need to be rebuildable.
+- `RebuildableKpaStruct.mutate` and `RebuildableKpaList.mutate` now return the `Rebuildable*` type instead of
+  the base read-only type, enabling method chaining for successive mutations without a cast.
 - `kpointer-kxs`: `JsonObjectAdapter` and `JsonArrayAdapter` now implement `RebuildableKpaStruct` and
   `RebuildableKpaList` respectively. `JsonElementFactory.withMap` / `withList` return types narrowed
   accordingly.
