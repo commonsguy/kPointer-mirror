@@ -91,9 +91,7 @@ val KpaStructExtensionsSuite by testSuite {
 
   test("removeFromStruct: primitive in remainder path throws") {
     val s: KpaStruct = SimpleStruct(persistentMapOf("prim" to SimplePrimitive("value")))
-    shouldThrow<IllegalStateException> {
-      removeFromStruct(s, KPointer.from("/prim/nested"), SimpleElementFactory)
-    }
+    shouldThrow<IllegalStateException> { removeFromStruct(s, KPointer.from("/prim/nested"), SimpleElementFactory) }
   }
 
   test("removeFromStruct: absent key in remainder path throws") {

@@ -51,7 +51,7 @@ internal fun applyToList(
   pointer: KPointer,
   element: KpaElement,
   factory: KpaElementFactory,
-): KpaList {
+): RebuildableKpaList {
   val items = list.toList().toMutableList()
   val (segment, remainder) = pointer.pop()
 
@@ -78,7 +78,7 @@ internal fun applyToList(
   return factory.withList(items)
 }
 
-internal fun removeFromList(list: KpaList, pointer: KPointer, factory: KpaElementFactory): KpaList {
+internal fun removeFromList(list: KpaList, pointer: KPointer, factory: KpaElementFactory): RebuildableKpaList {
   val items = list.toList().toMutableList()
   val (segment, remainder) = pointer.pop()
 

@@ -57,7 +57,7 @@ public class KpaStructMutationScope internal constructor(private val original: R
     current = removeFromStruct(current, pointer, original.factory)
   }
 
-  internal fun build(): KpaStruct = original.factory.withMap(current.toMap())
+  internal fun build(): RebuildableKpaStruct = original.factory.withMap(current.toMap())
 
   // String.to(...) overloads — parse the pointer string, then delegate to KPointer.to(...)
   /**
@@ -181,7 +181,7 @@ public class KpaStructMutationScope internal constructor(private val original: R
  * @return A new [KpaStruct] of the same concrete type as the receiver.
  * @receiver The [RebuildableKpaStruct] to copy and mutate.
  */
-public fun RebuildableKpaStruct.mutate(block: KpaStructMutationScope.() -> Unit): KpaStruct {
+public fun RebuildableKpaStruct.mutate(block: KpaStructMutationScope.() -> Unit): RebuildableKpaStruct {
   val scope = KpaStructMutationScope(this)
   scope.block()
   return scope.build()

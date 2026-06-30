@@ -138,8 +138,8 @@ public interface KpaElementFactory {
 /**
  * Read-only view of an object-shaped structure addressable by string keys.
  *
- * Read-only adapters (e.g. kpointer-ksoup) implement this interface directly. Adapter families that support
- * mutation implement [RebuildableKpaStruct], which adds the [KpaElementFactory] needed to rebuild after a change.
+ * Read-only adapters (e.g. kpointer-ksoup) implement this interface directly. Adapter families that support mutation
+ * implement [RebuildableKpaStruct], which adds the [KpaElementFactory] needed to rebuild after a change.
  */
 public interface KpaStruct : KpaElement {
   /**
