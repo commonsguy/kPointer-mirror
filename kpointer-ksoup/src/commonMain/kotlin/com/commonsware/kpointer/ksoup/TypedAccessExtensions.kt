@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-@file:Suppress("LibraryEntitiesShouldNotBePublic")
+@file:Suppress("LibraryEntitiesShouldNotBePublic", "TooManyFunctions")
 
 package com.commonsware.kpointer.ksoup
 

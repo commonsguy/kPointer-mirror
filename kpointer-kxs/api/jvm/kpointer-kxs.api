@@ -5,18 +5,15 @@ public final class com/commonsware/kpointer/kxs/AdaptersKt {
 	public static final fun toKpaElement (Lkotlinx/serialization/json/JsonElement;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 
-public final class com/commonsware/kpointer/kxs/JsonArrayAdapter : com/commonsware/kpointer/adapter/KpaList, com/commonsware/kpointer/kxs/JsonElementAdapter {
+public final class com/commonsware/kpointer/kxs/JsonArrayAdapter : com/commonsware/kpointer/adapter/AbstractKpaList, com/commonsware/kpointer/kxs/JsonElementAdapter {
 	public fun <init> (Lkotlinx/serialization/json/JsonArray;)V
-	public fun get (I)Lcom/commonsware/kpointer/adapter/KpaElement;
+	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lkotlinx/serialization/json/JsonArray;
-	public synthetic fun getBacking ()Lkotlinx/serialization/json/JsonElement;
 	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
-	public fun getSize ()I
-	public fun toList ()Ljava/util/List;
+	public synthetic fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 
-public abstract interface class com/commonsware/kpointer/kxs/JsonElementAdapter {
-	public abstract fun getBacking ()Lkotlinx/serialization/json/JsonElement;
+public abstract interface class com/commonsware/kpointer/kxs/JsonElementAdapter : com/commonsware/kpointer/adapter/BackedKpaElement {
 }
 
 public final class com/commonsware/kpointer/kxs/JsonElementFactory : com/commonsware/kpointer/adapter/KpaElementFactory {
@@ -32,20 +29,17 @@ public final class com/commonsware/kpointer/kxs/JsonElementFactory : com/commons
 	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
 }
 
-public final class com/commonsware/kpointer/kxs/JsonObjectAdapter : com/commonsware/kpointer/adapter/KpaStruct, com/commonsware/kpointer/kxs/JsonElementAdapter {
+public final class com/commonsware/kpointer/kxs/JsonObjectAdapter : com/commonsware/kpointer/adapter/AbstractKpaStructMap, com/commonsware/kpointer/kxs/JsonElementAdapter {
 	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
-	public fun contains (Ljava/lang/String;)Z
-	public fun get (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaElement;
-	public synthetic fun getBacking ()Lkotlinx/serialization/json/JsonElement;
+	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lkotlinx/serialization/json/JsonObject;
 	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
-	public fun getKeys ()Ljava/util/Set;
-	public fun toMap ()Ljava/util/Map;
+	public synthetic fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 
 public final class com/commonsware/kpointer/kxs/JsonPrimitiveAdapter : com/commonsware/kpointer/adapter/KpaPrimitive, com/commonsware/kpointer/kxs/JsonElementAdapter {
 	public fun <init> (Lkotlinx/serialization/json/JsonPrimitive;)V
-	public synthetic fun getBacking ()Lkotlinx/serialization/json/JsonElement;
+	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lkotlinx/serialization/json/JsonPrimitive;
 	public fun getBooleanOrNull ()Ljava/lang/Boolean;
 	public fun getDoubleOrNull ()Ljava/lang/Double;

@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- New `kpointer-adapter` shared abstractions for adapter implementors:
+  - `BackedKpaElement<B>` interface — extends `KpaElement` and exposes a typed `backing` property,
+    giving adapters a single property to implement instead of duplicating backing-element storage.
+    `requireBacking<B>(libraryName)` is a companion inline extension that unwraps any `KpaElement`
+    to its backing value or throws with a descriptive message; adapter families can use it as the
+    sole body of their `toXxxElement()` conversion extension.
+  - `AbstractKpaList<E>` — abstract `KpaList` that accepts a `List<E>` and delegates `size`,
+    `get`, and `toList` to it; subclasses supply only `wrapElement` and `factory`.
+  - `AbstractKpaStructMap<E>` — abstract `KpaStruct` that accepts a `Map<String, E>` and delegates
+    `get`, `contains`, `keys`, and `toMap` to it; subclasses supply only `wrapElement` and `factory`.
+  - `StringKpaPrimitive` — abstract `KpaPrimitive` that fixes all type flags to the string case and
+    routes all accessors through a single abstract `content` property; string-only leaf primitives
+    collapse from ~40 lines to a two-property subclass.
 - `kpointer-ksoup` gains an `=outerHtml` synthetic accessor (with a matching `outerHtmlAt` extension) that
   resolves to the element's serialized markup including its own tags, and a shape-stable `=children:NAME`
   accessor that resolves to a list of the child elements named `NAME` (or `null` when there are none),
@@ -25,6 +38,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   attributes win on a name clash; a repeated child tag becomes a `KpaList`. Attribute values are string
   primitives. Text nodes and mutation are not supported in this release. Targets JVM, Android, iOS, Linux x64,
   and JS.
+
+### Changed
+
+- `kpointer-kxs` adapter classes (`JsonObjectAdapter`, `JsonArrayAdapter`) now extend `AbstractKpaStructMap`
+  and `AbstractKpaList` respectively, removing duplicated delegation boilerplate. `toJsonElement()` is now
+  a single-expression call to `requireBacking("kxs")`.
+- `kpointer-yamlkt` adapter classes (`YamlListAdapter`) now extend `AbstractKpaList`, removing duplicated
+  delegation boilerplate. `toYamlElement()` is now a single-expression call to `requireBacking("yamlkt")`.
+  `YamlMapAdapter` retains a full implementation because `YamlMap` uses `YamlElement` keys, not `String`.
+- `kpointer-ksoup` string-only primitives (`KsoupAttributeAdapter`, `KsoupTextAdapter`) now extend
+  `StringKpaPrimitive`, collapsing each from ~40 lines to a two-property subclass. `KsoupElementListAdapter`
+  now extends `AbstractKpaList`.
 
 ## [0.2.0] - 2026-06-15
 

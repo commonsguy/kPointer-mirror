@@ -6,38 +6,24 @@
 // - Show declarations: true
 
 // Library unique name: <com.commonsware.kpointer:kpointer-kxs>
-abstract interface com.commonsware.kpointer.kxs/JsonElementAdapter { // com.commonsware.kpointer.kxs/JsonElementAdapter|null[0]
-    abstract val backing // com.commonsware.kpointer.kxs/JsonElementAdapter.backing|{}backing[0]
-        abstract fun <get-backing>(): kotlinx.serialization.json/JsonElement // com.commonsware.kpointer.kxs/JsonElementAdapter.backing.<get-backing>|<get-backing>(){}[0]
-}
+abstract interface com.commonsware.kpointer.kxs/JsonElementAdapter : com.commonsware.kpointer.adapter/BackedKpaElement<kotlinx.serialization.json/JsonElement> // com.commonsware.kpointer.kxs/JsonElementAdapter|null[0]
 
-final class com.commonsware.kpointer.kxs/JsonArrayAdapter : com.commonsware.kpointer.adapter/KpaList, com.commonsware.kpointer.kxs/JsonElementAdapter { // com.commonsware.kpointer.kxs/JsonArrayAdapter|null[0]
+final class com.commonsware.kpointer.kxs/JsonArrayAdapter : com.commonsware.kpointer.adapter/AbstractKpaList<kotlinx.serialization.json/JsonElement>, com.commonsware.kpointer.kxs/JsonElementAdapter { // com.commonsware.kpointer.kxs/JsonArrayAdapter|null[0]
     constructor <init>(kotlinx.serialization.json/JsonArray) // com.commonsware.kpointer.kxs/JsonArrayAdapter.<init>|<init>(kotlinx.serialization.json.JsonArray){}[0]
 
     final val backing // com.commonsware.kpointer.kxs/JsonArrayAdapter.backing|{}backing[0]
         final fun <get-backing>(): kotlinx.serialization.json/JsonArray // com.commonsware.kpointer.kxs/JsonArrayAdapter.backing.<get-backing>|<get-backing>(){}[0]
     final val factory // com.commonsware.kpointer.kxs/JsonArrayAdapter.factory|{}factory[0]
         final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.kxs/JsonArrayAdapter.factory.<get-factory>|<get-factory>(){}[0]
-    final val size // com.commonsware.kpointer.kxs/JsonArrayAdapter.size|{}size[0]
-        final fun <get-size>(): kotlin/Int // com.commonsware.kpointer.kxs/JsonArrayAdapter.size.<get-size>|<get-size>(){}[0]
-
-    final fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.kxs/JsonArrayAdapter.get|get(kotlin.Int){}[0]
-    final fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.kxs/JsonArrayAdapter.toList|toList(){}[0]
 }
 
-final class com.commonsware.kpointer.kxs/JsonObjectAdapter : com.commonsware.kpointer.adapter/KpaStruct, com.commonsware.kpointer.kxs/JsonElementAdapter { // com.commonsware.kpointer.kxs/JsonObjectAdapter|null[0]
+final class com.commonsware.kpointer.kxs/JsonObjectAdapter : com.commonsware.kpointer.adapter/AbstractKpaStructMap<kotlinx.serialization.json/JsonElement>, com.commonsware.kpointer.kxs/JsonElementAdapter { // com.commonsware.kpointer.kxs/JsonObjectAdapter|null[0]
     constructor <init>(kotlinx.serialization.json/JsonObject) // com.commonsware.kpointer.kxs/JsonObjectAdapter.<init>|<init>(kotlinx.serialization.json.JsonObject){}[0]
 
     final val backing // com.commonsware.kpointer.kxs/JsonObjectAdapter.backing|{}backing[0]
         final fun <get-backing>(): kotlinx.serialization.json/JsonObject // com.commonsware.kpointer.kxs/JsonObjectAdapter.backing.<get-backing>|<get-backing>(){}[0]
     final val factory // com.commonsware.kpointer.kxs/JsonObjectAdapter.factory|{}factory[0]
         final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.kxs/JsonObjectAdapter.factory.<get-factory>|<get-factory>(){}[0]
-    final val keys // com.commonsware.kpointer.kxs/JsonObjectAdapter.keys|{}keys[0]
-        final fun <get-keys>(): kotlin.collections/Set<kotlin/String> // com.commonsware.kpointer.kxs/JsonObjectAdapter.keys.<get-keys>|<get-keys>(){}[0]
-
-    final fun contains(kotlin/String): kotlin/Boolean // com.commonsware.kpointer.kxs/JsonObjectAdapter.contains|contains(kotlin.String){}[0]
-    final fun get(kotlin/String): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.kxs/JsonObjectAdapter.get|get(kotlin.String){}[0]
-    final fun toMap(): kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.kxs/JsonObjectAdapter.toMap|toMap(){}[0]
 }
 
 final class com.commonsware.kpointer.kxs/JsonPrimitiveAdapter : com.commonsware.kpointer.adapter/KpaPrimitive, com.commonsware.kpointer.kxs/JsonElementAdapter { // com.commonsware.kpointer.kxs/JsonPrimitiveAdapter|null[0]

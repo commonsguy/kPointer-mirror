@@ -18,11 +18,14 @@
 
 package com.commonsware.kpointer.yamlkt
 
+import com.commonsware.kpointer.adapter.AbstractKpaList
+import com.commonsware.kpointer.adapter.BackedKpaElement
 import com.commonsware.kpointer.adapter.KpaElement
 import com.commonsware.kpointer.adapter.KpaElementFactory
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaPrimitive
 import com.commonsware.kpointer.adapter.KpaStruct
+import com.commonsware.kpointer.adapter.requireBacking
 import net.mamoe.yamlkt.YamlElement
 import net.mamoe.yamlkt.YamlList
 import net.mamoe.yamlkt.YamlLiteral
@@ -39,13 +42,11 @@ private val FALSE_LITERALS: Set<String> = setOf("false", "False", "FALSE")
 /**
  * Common interface for all yamlkt adapters, exposing the underlying [YamlElement].
  *
- * Concrete adapters also implement one of [KpaStruct], [KpaList], or [KpaPrimitive], which makes them subtypes of
- * [KpaElement] via those interfaces.
+ * Extends [BackedKpaElement] so the backing element is accessible through the shared interface and can be unwrapped via
+ * [com.commonsware.kpointer.adapter.requireBacking]. Concrete adapters also implement one of [KpaStruct], [KpaList], or
+ * [KpaPrimitive], which makes them subtypes of [KpaElement] via those interfaces.
  */
-public interface YamlElementAdapter {
-  /** The backing yamlkt element. */
-  public val backing: YamlElement
-}
+public interface YamlElementAdapter : BackedKpaElement<YamlElement>
 
 /**
  * The single [KpaElementFactory] shared by every yamlkt adapter.
@@ -107,6 +108,9 @@ public object YamlElementFactory : KpaElementFactory {
  * YAML maps may contain non-string (compound) keys; this adapter exposes only entries whose key is a [YamlLiteral].
  * Entries with compound keys remain reachable via the [backing] property.
  *
+ * [AbstractKpaStructMap] is not used here because [YamlMap] keys are [YamlElement]s rather than [String]s, so key
+ * lookup and enumeration must be implemented directly.
+ *
  * @param backing The underlying [YamlMap].
  */
 public class YamlMapAdapter(public override val backing: YamlMap) : YamlElementAdapter, KpaStruct {
@@ -165,21 +169,16 @@ public class YamlMapAdapter(public override val backing: YamlMap) : YamlElementA
 /**
  * Adapter exposing a [YamlList] as a [KpaList].
  *
+ * Extends [AbstractKpaList] which handles index access, size, and list enumeration. Navigation is performed through the
+ * adapter machinery; [backing] is exposed for callers that need the raw [YamlList].
+ *
  * @param backing The underlying [YamlList].
  */
-public class YamlListAdapter(public override val backing: YamlList) : YamlElementAdapter, KpaList {
-  /**
-   * @param index The zero-based position to retrieve.
-   * @return The [KpaElement] at [index].
-   */
-  override fun get(index: Int): KpaElement = backing[index].toKpaElement()
+public class YamlListAdapter(public override val backing: YamlList) :
+  AbstractKpaList<YamlElement>(backing), YamlElementAdapter {
 
-  /** The number of elements in the backing [YamlList]. */
-  override val size: Int
-    get() = backing.size
-
-  /** @return The backing [YamlList] contents as a [List] of [KpaElement] values. */
-  override fun toList(): List<KpaElement> = backing.map { it.toKpaElement() }
+  /** @param element The [YamlElement] to wrap. @return The element wrapped as a [KpaElement]. */
+  override fun wrapElement(element: YamlElement): KpaElement = element.toKpaElement()
 
   /** Always [YamlElementFactory]. */
   override val factory: KpaElementFactory
@@ -205,6 +204,7 @@ public class YamlListAdapter(public override val backing: YamlList) : YamlElemen
  * @param backing The underlying [YamlPrimitive].
  */
 public class YamlPrimitiveAdapter(public override val backing: YamlPrimitive) : YamlElementAdapter, KpaPrimitive {
+
   private val literalContent: String?
     get() = (backing as? YamlLiteral)?.content
 
@@ -260,7 +260,11 @@ public class YamlPrimitiveAdapter(public override val backing: YamlPrimitive) : 
   override val longOrNull: Long?
     get() = numericLiteralContent?.toLongOrNull()
 
-  /** The literal content for [YamlLiteral]; `"null"` for [YamlNull]. */
+  /**
+   * Returns the literal content for [YamlLiteral]; `"null"` for [YamlNull].
+   *
+   * @return The rendered string value.
+   */
   override fun renderedString(): String =
     when (backing) {
       is YamlNull -> "null"
@@ -294,11 +298,7 @@ public fun YamlElement.toKpaElement(): KpaElement =
  *
  * @return The backing [YamlElement].
  */
-public fun KpaElement.toYamlElement(): YamlElement =
-  when (this) {
-    is YamlElementAdapter -> backing
-    else -> error("cannot convert non-yamlkt KpaElement to YamlElement: ${this::class.simpleName}")
-  }
+public fun KpaElement.toYamlElement(): YamlElement = requireBacking("yamlkt")
 
 /**
  * Wraps this [YamlMap] in a [YamlMapAdapter].

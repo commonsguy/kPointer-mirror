@@ -18,114 +18,44 @@
 
 package com.commonsware.kpointer.ksoup
 
+import com.commonsware.kpointer.adapter.AbstractKpaList
 import com.commonsware.kpointer.adapter.KpaElement
 import com.commonsware.kpointer.adapter.KpaElementFactory
 import com.commonsware.kpointer.adapter.KpaList
-import com.commonsware.kpointer.adapter.KpaPrimitive
 import com.commonsware.kpointer.adapter.KpaStruct
 import com.commonsware.kpointer.adapter.SimpleElementFactory
+import com.commonsware.kpointer.adapter.StringKpaPrimitive
 import com.fleeksoft.ksoup.nodes.Attribute
 import com.fleeksoft.ksoup.nodes.Element
 
 /**
- * Adapter exposing a KSoup [Attribute] as a [KpaPrimitive].
+ * Adapter exposing a KSoup [Attribute] as a string-only [com.commonsware.kpointer.adapter.KpaPrimitive].
  *
- * An attribute value is always treated as a string: [isString] is `true` and the other type predicates are `false`.
- * KSoup attribute values are never numbers, booleans, or null in the JSON-Pointer sense, so the numeric and boolean
- * accessors always return `null`.
+ * Extends [StringKpaPrimitive]: all type predicates except `isString` are `false`, and all numeric/boolean accessors
+ * return `null`. [stringOrNull] and [renderedString] return the attribute's value. Boolean attributes (those without a
+ * declared value) return `""` per KSoup's contract.
  *
  * @param backing The underlying KSoup [Attribute].
  */
-public class KsoupAttributeAdapter(public val backing: Attribute) : KpaPrimitive {
-  /** Always `true`: KSoup attribute values are modeled as strings. */
-  override val isString: Boolean
-    get() = true
-
-  /** Always `false`: KSoup attribute values are not modeled as booleans. */
-  override val isBoolean: Boolean
-    get() = false
-
-  /** Always `false`: KSoup attribute values are not modeled as numbers. */
-  override val isNumber: Boolean
-    get() = false
-
-  /** Always `false`: a present attribute is never JSON null. */
-  override val isNull: Boolean
-    get() = false
-
+public class KsoupAttributeAdapter(public val backing: Attribute) : StringKpaPrimitive() {
   /** The attribute's value. */
-  override val stringOrNull: String?
+  override val content: String
     get() = backing.value
-
-  /** Always `null`: KSoup attribute values are not modeled as booleans. */
-  override val booleanOrNull: Boolean?
-    get() = null
-
-  /** Always `null`: KSoup attribute values are not modeled as numbers. */
-  override val doubleOrNull: Double?
-    get() = null
-
-  /** Always `null`: KSoup attribute values are not modeled as numbers. */
-  override val longOrNull: Long?
-    get() = null
-
-  /**
-   * Returns the attribute's string value. Boolean attributes (those without a declared value) return `""` per KSoup's
-   * contract.
-   *
-   * @return The attribute value.
-   */
-  override fun renderedString(): String = backing.value
 }
 
 /**
  * Adapter exposing a string derived from a KSoup [Element] — for example the result of `ownText()`, `text()`,
- * `wholeText()`, `wholeOwnText()`, or `html()` — as a [KpaPrimitive].
+ * `wholeText()`, `wholeOwnText()`, or `html()` — as a string-only [com.commonsware.kpointer.adapter.KpaPrimitive].
  *
- * The value is always treated as a string: [isString] is `true` and the other type predicates are `false`. The numeric
- * and boolean accessors always return `null`.
+ * Extends [StringKpaPrimitive]: all type predicates except `isString` are `false`, and all numeric/boolean accessors
+ * return `null`. [stringOrNull] and [renderedString] return [backing].
  *
  * @param backing The derived string value.
  */
-public class KsoupTextAdapter(public val backing: String) : KpaPrimitive {
-  /** Always `true`: derived KSoup text and markup are modeled as strings. */
-  override val isString: Boolean
-    get() = true
-
-  /** Always `false`: derived KSoup text and markup are not modeled as booleans. */
-  override val isBoolean: Boolean
-    get() = false
-
-  /** Always `false`: derived KSoup text and markup are not modeled as numbers. */
-  override val isNumber: Boolean
-    get() = false
-
-  /** Always `false`: a derived string is never JSON null. */
-  override val isNull: Boolean
-    get() = false
-
+public class KsoupTextAdapter(public val backing: String) : StringKpaPrimitive() {
   /** The backing string value. */
-  override val stringOrNull: String?
+  override val content: String
     get() = backing
-
-  /** Always `null`: derived KSoup text and markup are not modeled as booleans. */
-  override val booleanOrNull: Boolean?
-    get() = null
-
-  /** Always `null`: derived KSoup text and markup are not modeled as numbers. */
-  override val doubleOrNull: Double?
-    get() = null
-
-  /** Always `null`: derived KSoup text and markup are not modeled as numbers. */
-  override val longOrNull: Long?
-    get() = null
-
-  /**
-   * Returns the backing string value.
-   *
-   * @return The derived string value.
-   */
-  override fun renderedString(): String = backing
 }
 
 private const val OWN_TEXT = "=ownText"
@@ -209,9 +139,9 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
   }
 
   /**
-   * Resolves [key] to a [KpaElement]. A reserved text accessor (`=ownText`, `=text`, `=wholeText`, `=wholeOwnText`, or
-   * `=html`) yields a [KsoupTextAdapter] built from the like-named [Element] method. Any other key resolves to the
-   * matching attribute or child tag.
+   * Resolves [key] to a [KpaElement]. A reserved text accessor (`=ownText`, `=text`, `=wholeText`, `=wholeOwnText`,
+   * `=html`, or `=outerHtml`) yields a [KsoupTextAdapter] built from the like-named [Element] method. Any other key
+   * resolves to the matching attribute or child tag.
    *
    * @param key The key to look up.
    * @return The [KpaElement] for that reserved accessor, attribute, or child tag, or `null` if none is present.
@@ -257,24 +187,15 @@ public class KsoupElementAdapter(public val backing: Element) : KpaStruct {
 /**
  * Adapter exposing a group of KSoup [Element]s that share a tag name as a [KpaList].
  *
- * Produced by [KsoupElementAdapter] when a child tag occurs two or more times. Each element is exposed as a
- * [KsoupElementAdapter].
+ * Extends [AbstractKpaList] which handles index access, size, and list enumeration. Produced by [KsoupElementAdapter]
+ * when a child tag occurs two or more times. Each element is exposed as a [KsoupElementAdapter].
  *
  * @param backing The underlying KSoup [Element]s in document order.
  */
-public class KsoupElementListAdapter(public val backing: List<Element>) : KpaList {
-  /**
-   * @param index The zero-based position to retrieve.
-   * @return The element at [index] as a [KsoupElementAdapter].
-   */
-  override fun get(index: Int): KpaElement = KsoupElementAdapter(backing[index])
+public class KsoupElementListAdapter(public val backing: List<Element>) : AbstractKpaList<Element>(backing) {
 
-  /** The number of elements in [backing]. */
-  override val size: Int
-    get() = backing.size
-
-  /** @return Each backing element wrapped as a [KsoupElementAdapter]. */
-  override fun toList(): List<KpaElement> = backing.map { KsoupElementAdapter(it) }
+  /** @param element The [Element] to wrap. @return A [KsoupElementAdapter] for the element. */
+  override fun wrapElement(element: Element): KpaElement = KsoupElementAdapter(element)
 
   /** Always [SimpleElementFactory]; this module is read-only and never rebuilds via the factory. */
   override val factory: KpaElementFactory

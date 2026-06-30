@@ -6,23 +6,16 @@
 // - Show declarations: true
 
 // Library unique name: <com.commonsware.kpointer:kpointer-yamlkt>
-abstract interface com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlElementAdapter|null[0]
-    abstract val backing // com.commonsware.kpointer.yamlkt/YamlElementAdapter.backing|{}backing[0]
-        abstract fun <get-backing>(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlElementAdapter.backing.<get-backing>|<get-backing>(){}[0]
-}
+abstract interface com.commonsware.kpointer.yamlkt/YamlElementAdapter : com.commonsware.kpointer.adapter/BackedKpaElement<net.mamoe.yamlkt/YamlElement> // com.commonsware.kpointer.yamlkt/YamlElementAdapter|null[0]
 
-final class com.commonsware.kpointer.yamlkt/YamlListAdapter : com.commonsware.kpointer.adapter/KpaList, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlListAdapter|null[0]
+final class com.commonsware.kpointer.yamlkt/YamlListAdapter : com.commonsware.kpointer.adapter/AbstractKpaList<net.mamoe.yamlkt/YamlElement>, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlListAdapter|null[0]
     constructor <init>(net.mamoe.yamlkt/YamlList) // com.commonsware.kpointer.yamlkt/YamlListAdapter.<init>|<init>(net.mamoe.yamlkt.YamlList){}[0]
 
     final val backing // com.commonsware.kpointer.yamlkt/YamlListAdapter.backing|{}backing[0]
         final fun <get-backing>(): net.mamoe.yamlkt/YamlList // com.commonsware.kpointer.yamlkt/YamlListAdapter.backing.<get-backing>|<get-backing>(){}[0]
     final val factory // com.commonsware.kpointer.yamlkt/YamlListAdapter.factory|{}factory[0]
         final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.yamlkt/YamlListAdapter.factory.<get-factory>|<get-factory>(){}[0]
-    final val size // com.commonsware.kpointer.yamlkt/YamlListAdapter.size|{}size[0]
-        final fun <get-size>(): kotlin/Int // com.commonsware.kpointer.yamlkt/YamlListAdapter.size.<get-size>|<get-size>(){}[0]
 
-    final fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.yamlkt/YamlListAdapter.get|get(kotlin.Int){}[0]
-    final fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.yamlkt/YamlListAdapter.toList|toList(){}[0]
     final fun toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlListAdapter.toYamlElement|toYamlElement(){}[0]
 }
 

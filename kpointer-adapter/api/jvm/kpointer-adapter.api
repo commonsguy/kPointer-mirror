@@ -1,3 +1,26 @@
+public abstract class com/commonsware/kpointer/adapter/AbstractKpaList : com/commonsware/kpointer/adapter/KpaList {
+	public fun <init> (Ljava/util/List;)V
+	public fun get (I)Lcom/commonsware/kpointer/adapter/KpaElement;
+	protected final fun getBackingList ()Ljava/util/List;
+	public fun getSize ()I
+	public fun toList ()Ljava/util/List;
+	protected abstract fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
+}
+
+public abstract class com/commonsware/kpointer/adapter/AbstractKpaStructMap : com/commonsware/kpointer/adapter/KpaStruct {
+	public fun <init> (Ljava/util/Map;)V
+	public fun contains (Ljava/lang/String;)Z
+	public fun get (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaElement;
+	protected final fun getBackingMap ()Ljava/util/Map;
+	public fun getKeys ()Ljava/util/Set;
+	public fun toMap ()Ljava/util/Map;
+	protected abstract fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
+}
+
+public abstract interface class com/commonsware/kpointer/adapter/BackedKpaElement : com/commonsware/kpointer/adapter/KpaElement {
+	public abstract fun getBacking ()Ljava/lang/Object;
+}
+
 public abstract interface class com/commonsware/kpointer/adapter/KpaElement {
 }
 
@@ -170,5 +193,19 @@ public final class com/commonsware/kpointer/adapter/SimpleStruct : com/commonswa
 	public fun hashCode ()I
 	public fun toMap ()Ljava/util/Map;
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/commonsware/kpointer/adapter/StringKpaPrimitive : com/commonsware/kpointer/adapter/KpaPrimitive {
+	public fun <init> ()V
+	public final fun getBooleanOrNull ()Ljava/lang/Boolean;
+	protected abstract fun getContent ()Ljava/lang/String;
+	public final fun getDoubleOrNull ()Ljava/lang/Double;
+	public final fun getLongOrNull ()Ljava/lang/Long;
+	public final fun getStringOrNull ()Ljava/lang/String;
+	public final fun isBoolean ()Z
+	public final fun isNull ()Z
+	public final fun isNumber ()Z
+	public final fun isString ()Z
+	public final fun renderedString ()Ljava/lang/String;
 }
 

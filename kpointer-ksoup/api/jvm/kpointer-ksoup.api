@@ -1,15 +1,6 @@
-public final class com/commonsware/kpointer/ksoup/KsoupAttributeAdapter : com/commonsware/kpointer/adapter/KpaPrimitive {
+public final class com/commonsware/kpointer/ksoup/KsoupAttributeAdapter : com/commonsware/kpointer/adapter/StringKpaPrimitive {
 	public fun <init> (Lcom/fleeksoft/ksoup/nodes/Attribute;)V
 	public final fun getBacking ()Lcom/fleeksoft/ksoup/nodes/Attribute;
-	public fun getBooleanOrNull ()Ljava/lang/Boolean;
-	public fun getDoubleOrNull ()Ljava/lang/Double;
-	public fun getLongOrNull ()Ljava/lang/Long;
-	public fun getStringOrNull ()Ljava/lang/String;
-	public fun isBoolean ()Z
-	public fun isNull ()Z
-	public fun isNumber ()Z
-	public fun isString ()Z
-	public fun renderedString ()Ljava/lang/String;
 }
 
 public final class com/commonsware/kpointer/ksoup/KsoupElementAdapter : com/commonsware/kpointer/adapter/KpaStruct {
@@ -22,27 +13,16 @@ public final class com/commonsware/kpointer/ksoup/KsoupElementAdapter : com/comm
 	public fun toMap ()Ljava/util/Map;
 }
 
-public final class com/commonsware/kpointer/ksoup/KsoupElementListAdapter : com/commonsware/kpointer/adapter/KpaList {
+public final class com/commonsware/kpointer/ksoup/KsoupElementListAdapter : com/commonsware/kpointer/adapter/AbstractKpaList {
 	public fun <init> (Ljava/util/List;)V
-	public fun get (I)Lcom/commonsware/kpointer/adapter/KpaElement;
 	public final fun getBacking ()Ljava/util/List;
 	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
-	public fun getSize ()I
-	public fun toList ()Ljava/util/List;
+	public synthetic fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 
-public final class com/commonsware/kpointer/ksoup/KsoupTextAdapter : com/commonsware/kpointer/adapter/KpaPrimitive {
+public final class com/commonsware/kpointer/ksoup/KsoupTextAdapter : com/commonsware/kpointer/adapter/StringKpaPrimitive {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun getBacking ()Ljava/lang/String;
-	public fun getBooleanOrNull ()Ljava/lang/Boolean;
-	public fun getDoubleOrNull ()Ljava/lang/Double;
-	public fun getLongOrNull ()Ljava/lang/Long;
-	public fun getStringOrNull ()Ljava/lang/String;
-	public fun isBoolean ()Z
-	public fun isNull ()Z
-	public fun isNumber ()Z
-	public fun isString ()Z
-	public fun renderedString ()Ljava/lang/String;
 }
 
 public final class com/commonsware/kpointer/ksoup/PointerExtensionsKt {

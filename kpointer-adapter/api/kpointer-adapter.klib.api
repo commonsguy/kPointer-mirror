@@ -10,6 +10,11 @@ open annotation class com.commonsware.kpointer.adapter/KpaMutationDsl : kotlin/A
     constructor <init>() // com.commonsware.kpointer.adapter/KpaMutationDsl.<init>|<init>(){}[0]
 }
 
+abstract interface <#A: out kotlin/Any> com.commonsware.kpointer.adapter/BackedKpaElement : com.commonsware.kpointer.adapter/KpaElement { // com.commonsware.kpointer.adapter/BackedKpaElement|null[0]
+    abstract val backing // com.commonsware.kpointer.adapter/BackedKpaElement.backing|{}backing[0]
+        abstract fun <get-backing>(): #A // com.commonsware.kpointer.adapter/BackedKpaElement.backing.<get-backing>|<get-backing>(){}[0]
+}
+
 abstract interface com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.adapter/KpaElementFactory|null[0]
     abstract val nullPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.nullPrimitive|{}nullPrimitive[0]
         abstract fun <get-nullPrimitive>(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.adapter/KpaElementFactory.nullPrimitive.<get-nullPrimitive>|<get-nullPrimitive>(){}[0]
@@ -67,6 +72,58 @@ abstract interface com.commonsware.kpointer.adapter/KpaStruct : com.commonsware.
 }
 
 sealed interface com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/KpaElement|null[0]
+
+abstract class <#A: kotlin/Any?> com.commonsware.kpointer.adapter/AbstractKpaList : com.commonsware.kpointer.adapter/KpaList { // com.commonsware.kpointer.adapter/AbstractKpaList|null[0]
+    constructor <init>(kotlin.collections/List<#A>) // com.commonsware.kpointer.adapter/AbstractKpaList.<init>|<init>(kotlin.collections.List<1:0>){}[0]
+
+    final val backingList // com.commonsware.kpointer.adapter/AbstractKpaList.backingList|{}backingList[0]
+        final fun <get-backingList>(): kotlin.collections/List<#A> // com.commonsware.kpointer.adapter/AbstractKpaList.backingList.<get-backingList>|<get-backingList>(){}[0]
+    open val size // com.commonsware.kpointer.adapter/AbstractKpaList.size|{}size[0]
+        open fun <get-size>(): kotlin/Int // com.commonsware.kpointer.adapter/AbstractKpaList.size.<get-size>|<get-size>(){}[0]
+
+    abstract fun wrapElement(#A): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/AbstractKpaList.wrapElement|wrapElement(1:0){}[0]
+    open fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/AbstractKpaList.get|get(kotlin.Int){}[0]
+    open fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/AbstractKpaList.toList|toList(){}[0]
+}
+
+abstract class <#A: kotlin/Any?> com.commonsware.kpointer.adapter/AbstractKpaStructMap : com.commonsware.kpointer.adapter/KpaStruct { // com.commonsware.kpointer.adapter/AbstractKpaStructMap|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, #A>) // com.commonsware.kpointer.adapter/AbstractKpaStructMap.<init>|<init>(kotlin.collections.Map<kotlin.String,1:0>){}[0]
+
+    final val backingMap // com.commonsware.kpointer.adapter/AbstractKpaStructMap.backingMap|{}backingMap[0]
+        final fun <get-backingMap>(): kotlin.collections/Map<kotlin/String, #A> // com.commonsware.kpointer.adapter/AbstractKpaStructMap.backingMap.<get-backingMap>|<get-backingMap>(){}[0]
+    open val keys // com.commonsware.kpointer.adapter/AbstractKpaStructMap.keys|{}keys[0]
+        open fun <get-keys>(): kotlin.collections/Set<kotlin/String> // com.commonsware.kpointer.adapter/AbstractKpaStructMap.keys.<get-keys>|<get-keys>(){}[0]
+
+    abstract fun wrapElement(#A): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.adapter/AbstractKpaStructMap.wrapElement|wrapElement(1:0){}[0]
+    open fun contains(kotlin/String): kotlin/Boolean // com.commonsware.kpointer.adapter/AbstractKpaStructMap.contains|contains(kotlin.String){}[0]
+    open fun get(kotlin/String): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.adapter/AbstractKpaStructMap.get|get(kotlin.String){}[0]
+    open fun toMap(): kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.adapter/AbstractKpaStructMap.toMap|toMap(){}[0]
+}
+
+abstract class com.commonsware.kpointer.adapter/StringKpaPrimitive : com.commonsware.kpointer.adapter/KpaPrimitive { // com.commonsware.kpointer.adapter/StringKpaPrimitive|null[0]
+    constructor <init>() // com.commonsware.kpointer.adapter/StringKpaPrimitive.<init>|<init>(){}[0]
+
+    abstract val content // com.commonsware.kpointer.adapter/StringKpaPrimitive.content|{}content[0]
+        abstract fun <get-content>(): kotlin/String // com.commonsware.kpointer.adapter/StringKpaPrimitive.content.<get-content>|<get-content>(){}[0]
+    final val booleanOrNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.booleanOrNull|{}booleanOrNull[0]
+        final fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.adapter/StringKpaPrimitive.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
+    final val doubleOrNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.doubleOrNull|{}doubleOrNull[0]
+        final fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.adapter/StringKpaPrimitive.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
+    final val isBoolean // com.commonsware.kpointer.adapter/StringKpaPrimitive.isBoolean|{}isBoolean[0]
+        final fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.adapter/StringKpaPrimitive.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
+    final val isNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.isNull|{}isNull[0]
+        final fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.adapter/StringKpaPrimitive.isNull.<get-isNull>|<get-isNull>(){}[0]
+    final val isNumber // com.commonsware.kpointer.adapter/StringKpaPrimitive.isNumber|{}isNumber[0]
+        final fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.adapter/StringKpaPrimitive.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
+    final val isString // com.commonsware.kpointer.adapter/StringKpaPrimitive.isString|{}isString[0]
+        final fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.adapter/StringKpaPrimitive.isString.<get-isString>|<get-isString>(){}[0]
+    final val longOrNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.longOrNull|{}longOrNull[0]
+        final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.adapter/StringKpaPrimitive.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
+    final val stringOrNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.stringOrNull|{}stringOrNull[0]
+        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.adapter/StringKpaPrimitive.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
+
+    final fun renderedString(): kotlin/String // com.commonsware.kpointer.adapter/StringKpaPrimitive.renderedString|renderedString(){}[0]
+}
 
 final class com.commonsware.kpointer.adapter/KpaListMutationScope : com.commonsware.kpointer.adapter/KpaElementFactory { // com.commonsware.kpointer.adapter/KpaListMutationScope|null[0]
     final val nullPrimitive // com.commonsware.kpointer.adapter/KpaListMutationScope.nullPrimitive|{}nullPrimitive[0]
@@ -209,3 +266,4 @@ final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.ad
 final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.adapter/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaListMutationScope, kotlin/Unit>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.adapter/mutate|mutate@com.commonsware.kpointer.adapter.KpaList(kotlin.Function1<com.commonsware.kpointer.adapter.KpaListMutationScope,kotlin.Unit>){}[0]
 final fun (com.commonsware.kpointer.adapter/KpaStruct).com.commonsware.kpointer.adapter/get(com.commonsware.kpointer/KPointer): com.commonsware.kpointer.adapter/KpaElement? // com.commonsware.kpointer.adapter/get|get@com.commonsware.kpointer.adapter.KpaStruct(com.commonsware.kpointer.KPointer){}[0]
 final fun (com.commonsware.kpointer.adapter/KpaStruct).com.commonsware.kpointer.adapter/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaStructMutationScope, kotlin/Unit>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.adapter/mutate|mutate@com.commonsware.kpointer.adapter.KpaStruct(kotlin.Function1<com.commonsware.kpointer.adapter.KpaStructMutationScope,kotlin.Unit>){}[0]
+final inline fun <#A: reified kotlin/Any> (com.commonsware.kpointer.adapter/KpaElement).com.commonsware.kpointer.adapter/requireBacking(kotlin/String): #A // com.commonsware.kpointer.adapter/requireBacking|requireBacking@com.commonsware.kpointer.adapter.KpaElement(kotlin.String){0§<kotlin.Any>}[0]

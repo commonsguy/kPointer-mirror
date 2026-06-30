@@ -6,29 +6,11 @@
 // - Show declarations: true
 
 // Library unique name: <com.commonsware.kpointer:kpointer-ksoup>
-final class com.commonsware.kpointer.ksoup/KsoupAttributeAdapter : com.commonsware.kpointer.adapter/KpaPrimitive { // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter|null[0]
+final class com.commonsware.kpointer.ksoup/KsoupAttributeAdapter : com.commonsware.kpointer.adapter/StringKpaPrimitive { // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter|null[0]
     constructor <init>(com.fleeksoft.ksoup.nodes/Attribute) // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.<init>|<init>(com.fleeksoft.ksoup.nodes.Attribute){}[0]
 
     final val backing // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.backing|{}backing[0]
         final fun <get-backing>(): com.fleeksoft.ksoup.nodes/Attribute // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.backing.<get-backing>|<get-backing>(){}[0]
-    final val booleanOrNull // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.booleanOrNull|{}booleanOrNull[0]
-        final fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
-    final val doubleOrNull // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.doubleOrNull|{}doubleOrNull[0]
-        final fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
-    final val isBoolean // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isBoolean|{}isBoolean[0]
-        final fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
-    final val isNull // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isNull|{}isNull[0]
-        final fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isNull.<get-isNull>|<get-isNull>(){}[0]
-    final val isNumber // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isNumber|{}isNumber[0]
-        final fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
-    final val isString // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isString|{}isString[0]
-        final fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.isString.<get-isString>|<get-isString>(){}[0]
-    final val longOrNull // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.longOrNull|{}longOrNull[0]
-        final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
-    final val stringOrNull // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.stringOrNull|{}stringOrNull[0]
-        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
-
-    final fun renderedString(): kotlin/String // com.commonsware.kpointer.ksoup/KsoupAttributeAdapter.renderedString|renderedString(){}[0]
 }
 
 final class com.commonsware.kpointer.ksoup/KsoupElementAdapter : com.commonsware.kpointer.adapter/KpaStruct { // com.commonsware.kpointer.ksoup/KsoupElementAdapter|null[0]
@@ -46,43 +28,20 @@ final class com.commonsware.kpointer.ksoup/KsoupElementAdapter : com.commonsware
     final fun toMap(): kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.ksoup/KsoupElementAdapter.toMap|toMap(){}[0]
 }
 
-final class com.commonsware.kpointer.ksoup/KsoupElementListAdapter : com.commonsware.kpointer.adapter/KpaList { // com.commonsware.kpointer.ksoup/KsoupElementListAdapter|null[0]
+final class com.commonsware.kpointer.ksoup/KsoupElementListAdapter : com.commonsware.kpointer.adapter/AbstractKpaList<com.fleeksoft.ksoup.nodes/Element> { // com.commonsware.kpointer.ksoup/KsoupElementListAdapter|null[0]
     constructor <init>(kotlin.collections/List<com.fleeksoft.ksoup.nodes/Element>) // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.<init>|<init>(kotlin.collections.List<com.fleeksoft.ksoup.nodes.Element>){}[0]
 
     final val backing // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.backing|{}backing[0]
         final fun <get-backing>(): kotlin.collections/List<com.fleeksoft.ksoup.nodes/Element> // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.backing.<get-backing>|<get-backing>(){}[0]
     final val factory // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.factory|{}factory[0]
         final fun <get-factory>(): com.commonsware.kpointer.adapter/KpaElementFactory // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.factory.<get-factory>|<get-factory>(){}[0]
-    final val size // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.size|{}size[0]
-        final fun <get-size>(): kotlin/Int // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.size.<get-size>|<get-size>(){}[0]
-
-    final fun get(kotlin/Int): com.commonsware.kpointer.adapter/KpaElement // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.get|get(kotlin.Int){}[0]
-    final fun toList(): kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement> // com.commonsware.kpointer.ksoup/KsoupElementListAdapter.toList|toList(){}[0]
 }
 
-final class com.commonsware.kpointer.ksoup/KsoupTextAdapter : com.commonsware.kpointer.adapter/KpaPrimitive { // com.commonsware.kpointer.ksoup/KsoupTextAdapter|null[0]
+final class com.commonsware.kpointer.ksoup/KsoupTextAdapter : com.commonsware.kpointer.adapter/StringKpaPrimitive { // com.commonsware.kpointer.ksoup/KsoupTextAdapter|null[0]
     constructor <init>(kotlin/String) // com.commonsware.kpointer.ksoup/KsoupTextAdapter.<init>|<init>(kotlin.String){}[0]
 
     final val backing // com.commonsware.kpointer.ksoup/KsoupTextAdapter.backing|{}backing[0]
         final fun <get-backing>(): kotlin/String // com.commonsware.kpointer.ksoup/KsoupTextAdapter.backing.<get-backing>|<get-backing>(){}[0]
-    final val booleanOrNull // com.commonsware.kpointer.ksoup/KsoupTextAdapter.booleanOrNull|{}booleanOrNull[0]
-        final fun <get-booleanOrNull>(): kotlin/Boolean? // com.commonsware.kpointer.ksoup/KsoupTextAdapter.booleanOrNull.<get-booleanOrNull>|<get-booleanOrNull>(){}[0]
-    final val doubleOrNull // com.commonsware.kpointer.ksoup/KsoupTextAdapter.doubleOrNull|{}doubleOrNull[0]
-        final fun <get-doubleOrNull>(): kotlin/Double? // com.commonsware.kpointer.ksoup/KsoupTextAdapter.doubleOrNull.<get-doubleOrNull>|<get-doubleOrNull>(){}[0]
-    final val isBoolean // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isBoolean|{}isBoolean[0]
-        final fun <get-isBoolean>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isBoolean.<get-isBoolean>|<get-isBoolean>(){}[0]
-    final val isNull // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isNull|{}isNull[0]
-        final fun <get-isNull>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isNull.<get-isNull>|<get-isNull>(){}[0]
-    final val isNumber // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isNumber|{}isNumber[0]
-        final fun <get-isNumber>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isNumber.<get-isNumber>|<get-isNumber>(){}[0]
-    final val isString // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isString|{}isString[0]
-        final fun <get-isString>(): kotlin/Boolean // com.commonsware.kpointer.ksoup/KsoupTextAdapter.isString.<get-isString>|<get-isString>(){}[0]
-    final val longOrNull // com.commonsware.kpointer.ksoup/KsoupTextAdapter.longOrNull|{}longOrNull[0]
-        final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.ksoup/KsoupTextAdapter.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
-    final val stringOrNull // com.commonsware.kpointer.ksoup/KsoupTextAdapter.stringOrNull|{}stringOrNull[0]
-        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.ksoup/KsoupTextAdapter.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
-
-    final fun renderedString(): kotlin/String // com.commonsware.kpointer.ksoup/KsoupTextAdapter.renderedString|renderedString(){}[0]
 }
 
 final fun (com.fleeksoft.ksoup.nodes/Element).com.commonsware.kpointer.ksoup/asKpaStruct(): com.commonsware.kpointer.ksoup/KsoupElementAdapter // com.commonsware.kpointer.ksoup/asKpaStruct|asKpaStruct@com.fleeksoft.ksoup.nodes.Element(){}[0]

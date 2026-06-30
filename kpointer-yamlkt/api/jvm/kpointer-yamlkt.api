@@ -25,8 +25,7 @@ public final class com/commonsware/kpointer/yamlkt/TypedAccessExtensionsKt {
 	public static final fun primitiveAt-_nR5Q6g (Lnet/mamoe/yamlkt/YamlElement;Lkotlinx/collections/immutable/ImmutableList;)Lnet/mamoe/yamlkt/YamlPrimitive;
 }
 
-public abstract interface class com/commonsware/kpointer/yamlkt/YamlElementAdapter {
-	public abstract fun getBacking ()Lnet/mamoe/yamlkt/YamlElement;
+public abstract interface class com/commonsware/kpointer/yamlkt/YamlElementAdapter : com/commonsware/kpointer/adapter/BackedKpaElement {
 }
 
 public final class com/commonsware/kpointer/yamlkt/YamlElementFactory : com/commonsware/kpointer/adapter/KpaElementFactory {
@@ -42,22 +41,20 @@ public final class com/commonsware/kpointer/yamlkt/YamlElementFactory : com/comm
 	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
 }
 
-public final class com/commonsware/kpointer/yamlkt/YamlListAdapter : com/commonsware/kpointer/adapter/KpaList, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
+public final class com/commonsware/kpointer/yamlkt/YamlListAdapter : com/commonsware/kpointer/adapter/AbstractKpaList, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
 	public fun <init> (Lnet/mamoe/yamlkt/YamlList;)V
-	public fun get (I)Lcom/commonsware/kpointer/adapter/KpaElement;
-	public synthetic fun getBacking ()Lnet/mamoe/yamlkt/YamlElement;
+	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lnet/mamoe/yamlkt/YamlList;
 	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
-	public fun getSize ()I
-	public fun toList ()Ljava/util/List;
 	public final fun toYamlElement ()Lnet/mamoe/yamlkt/YamlElement;
+	public synthetic fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 
 public final class com/commonsware/kpointer/yamlkt/YamlMapAdapter : com/commonsware/kpointer/adapter/KpaStruct, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
 	public fun <init> (Lnet/mamoe/yamlkt/YamlMap;)V
 	public fun contains (Ljava/lang/String;)Z
 	public fun get (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaElement;
-	public synthetic fun getBacking ()Lnet/mamoe/yamlkt/YamlElement;
+	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lnet/mamoe/yamlkt/YamlMap;
 	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
 	public fun getKeys ()Ljava/util/Set;
@@ -67,7 +64,7 @@ public final class com/commonsware/kpointer/yamlkt/YamlMapAdapter : com/commonsw
 
 public final class com/commonsware/kpointer/yamlkt/YamlPrimitiveAdapter : com/commonsware/kpointer/adapter/KpaPrimitive, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
 	public fun <init> (Lnet/mamoe/yamlkt/YamlPrimitive;)V
-	public synthetic fun getBacking ()Lnet/mamoe/yamlkt/YamlElement;
+	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lnet/mamoe/yamlkt/YamlPrimitive;
 	public fun getBooleanOrNull ()Ljava/lang/Boolean;
 	public fun getDoubleOrNull ()Ljava/lang/Double;
