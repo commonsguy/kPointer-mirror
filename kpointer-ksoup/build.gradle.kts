@@ -71,25 +71,27 @@ kotlin {
 
   sourceSets {
     commonMain.dependencies {
-      api(project(":kpointer-adapter"))
-      api(libs.ksoup)
-    }
+   api(project(":kpointer-adapter"))
+   api(libs.ksoup)
+  }
 
     commonTest.dependencies {
-      implementation(libs.testBalloon.core)
-      implementation(libs.testBalloon.kotest)
-    }
+   implementation(libs.testBalloon.core)
+   implementation(libs.testBalloon.kotest)
+  }
 
     named("androidHostTest") {
       dependencies {
-        implementation(libs.testBalloon.core)
-        implementation(libs.junit.junit4)
-      }
+   implementation(libs.junit.junit4)
+   implementation(libs.testBalloon.core)
+  }
     }
   }
 }
 
-dependencies { dokkaPlugin(libs.dokka.versioning.plugin) }
+dependencies {
+ dokkaPlugin(libs.dokka.versioning.plugin)
+}
 
 dokka {
   moduleName.set("kpointer-ksoup")

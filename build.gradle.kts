@@ -26,17 +26,24 @@ plugins {
     alias(libs.plugins.kover)
     alias(libs.plugins.ktfmt) apply false
     alias(libs.plugins.poko) apply false
+    alias(libs.plugins.sort.dependencies)
     alias(libs.plugins.vanniktech.mavenPublish) apply false
     id("nl.littlerobots.version-catalog-update") version "1.1.0"
 }
 
 subprojects {
     apply(plugin = "com.ncorti.ktfmt.gradle")
+    apply(plugin = "com.squareup.sort-dependencies")
     apply(plugin = "io.gitlab.arturbosch.detekt")
 
     configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
         googleStyle()
         maxWidth.set(120)
+    }
+
+    configure<com.squareup.sort.SortDependenciesExtension> {
+        insertBlankLines.set(true)
+        check(true)
     }
 }
 
@@ -149,6 +156,11 @@ val hostTest by tasks.registering {
             }
         }
     }
+}
+
+sortDependencies {
+    insertBlankLines = true
+    check(true)
 }
 
 versionCatalogUpdate {
