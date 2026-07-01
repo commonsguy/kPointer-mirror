@@ -18,54 +18,58 @@ import io.gitlab.arturbosch.detekt.Detekt
 import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
 
 plugins {
-    alias(libs.plugins.android.kotlin.multiplatform.library) apply false
-    alias(libs.plugins.kotlinMultiplatform) apply false
-    alias(libs.plugins.detekt)
-    alias(libs.plugins.detektifier)
-    alias(libs.plugins.dokka)
-    alias(libs.plugins.kover)
-    alias(libs.plugins.ktfmt) apply false
-    alias(libs.plugins.poko) apply false
-    alias(libs.plugins.sort.dependencies)
-    alias(libs.plugins.vanniktech.mavenPublish) apply false
-    id("nl.littlerobots.version-catalog-update") version "1.1.0"
+  alias(libs.plugins.android.kotlin.multiplatform.library) apply false
+  alias(libs.plugins.kotlinMultiplatform) apply false
+  alias(libs.plugins.detekt)
+  alias(libs.plugins.detektifier)
+  alias(libs.plugins.dokka)
+  alias(libs.plugins.kover)
+  alias(libs.plugins.koverGate)
+  alias(libs.plugins.ktfmt)
+  alias(libs.plugins.poko) apply false
+  alias(libs.plugins.sort.dependencies)
+  alias(libs.plugins.vanniktech.mavenPublish) apply false
+  id("nl.littlerobots.version-catalog-update") version "1.1.0"
+}
+
+configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
+  googleStyle()
+  maxWidth.set(120)
 }
 
 subprojects {
-    apply(plugin = "com.ncorti.ktfmt.gradle")
-    apply(plugin = "com.squareup.sort-dependencies")
-    apply(plugin = "io.gitlab.arturbosch.detekt")
+  apply(plugin = "com.ncorti.ktfmt.gradle")
+  apply(plugin = "com.squareup.sort-dependencies")
+  apply(plugin = "io.gitlab.arturbosch.detekt")
 
-    configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
-        googleStyle()
-        maxWidth.set(120)
-    }
+  configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
+    googleStyle()
+    maxWidth.set(120)
+  }
 
-    configure<com.squareup.sort.SortDependenciesExtension> {
-        insertBlankLines.set(true)
-        check(true)
-    }
+  configure<com.squareup.sort.SortDependenciesExtension> {
+    insertBlankLines.set(true)
+    check(true)
+  }
 }
 
 dependencies {
-    detektPlugins(libs.detekt.rules.libraries)
-    dokka(project(":kpointer-adapter"))
-    dokka(project(":kpointer-core"))
-    dokka(project(":kpointer-ksoup"))
-    dokka(project(":kpointer-kxs"))
-    dokka(project(":kpointer-yamlkt"))
-    dokkaPlugin(libs.dokka.versioning.plugin)
-    kover(project(":kpointer-adapter"))
-    kover(project(":kpointer-core"))
-    kover(project(":kpointer-ksoup"))
-    kover(project(":kpointer-kxs"))
-    kover(project(":kpointer-yamlkt"))
+  detektPlugins(libs.detekt.rules.libraries)
+  dokka(project(":kpointer-adapter"))
+  dokka(project(":kpointer-core"))
+  dokka(project(":kpointer-ksoup"))
+  dokka(project(":kpointer-kxs"))
+  dokka(project(":kpointer-yamlkt"))
+  dokkaPlugin(libs.dokka.versioning.plugin)
+  kover(project(":kpointer-adapter"))
+  kover(project(":kpointer-core"))
+  kover(project(":kpointer-ksoup"))
+  kover(project(":kpointer-kxs"))
+  kover(project(":kpointer-yamlkt"))
 }
 
-val docVersionDir = rootProject.layout.projectDirectory
-  .dir("documentation/version/${libs.versions.kpointer.get()}")
-val docArchiveDir = rootProject.layout.projectDirectory
-  .dir("documentation/archive/${libs.versions.kpointer.get()}")
+val docVersionDir = rootProject.layout.projectDirectory.dir("documentation/version/${libs.versions.kpointer.get()}")
+val docArchiveDir = rootProject.layout.projectDirectory.dir("documentation/archive/${libs.versions.kpointer.get()}")
 
 dokka {
   pluginsConfiguration {
@@ -80,89 +84,86 @@ tasks.named("dokkaGeneratePublicationHtml", org.jetbrains.dokka.gradle.tasks.Dok
   outputDirectory.set(docVersionDir)
 }
 
-val publishDokkaArchive by tasks.registering(Copy::class) {
-  description = "Copy the freshly generated Dokka publication into the committed archive directory"
-  dependsOn("dokkaGeneratePublicationHtml")
-  from(docVersionDir)
-  into(docArchiveDir)
-}
+val publishDokkaArchive by
+  tasks.registering(Copy::class) {
+    description = "Copy the freshly generated Dokka publication into the committed archive directory"
+    dependsOn("dokkaGeneratePublicationHtml")
+    from(docVersionDir)
+    into(docArchiveDir)
+  }
 
 kover {
-    reports {
-        total {
-            xml
-            html
-        }
-
-        verify {
-            rule {
-                bound {
-                    minValue = 100
-                }
-            }
-        }
+  reports {
+    total {
+      xml
+      html
     }
+
+    verify { rule { bound { minValue = 100 } } }
+  }
 }
 
 detekt {
-    toolVersion = "1.23.8"
-    config.setFrom("config/detekt/detekt.yml")
-    buildUponDefaultConfig = true
-    debug = true
+  toolVersion = "1.23.8"
+  config.setFrom("config/detekt/detekt.yml")
+  buildUponDefaultConfig = true
+  debug = true
 }
 
 val checkAbi by tasks.registering {
-    description = "Verify the ABI of every submodule against its committed dump"
-    subprojects.forEach { dependsOn("${it.path}:checkKotlinAbi") }
+  description = "Verify the ABI of every submodule against its committed dump"
+  subprojects.forEach { dependsOn("${it.path}:checkKotlinAbi") }
 }
 
 val updateAbi by tasks.registering {
-    description = "Rewrite the committed ABI dump for every submodule"
-    subprojects.forEach { dependsOn("${it.path}:updateKotlinAbi") }
+  description = "Rewrite the committed ABI dump for every submodule"
+  subprojects.forEach { dependsOn("${it.path}:updateKotlinAbi") }
 }
 
-val detektAll by tasks.registering(Detekt::class) {
+val detektAll by
+  tasks.registering(Detekt::class) {
     description = "Run detekt analysis on entire project"
     parallel = true
     buildUponDefaultConfig = true
     config.setFrom("config/detekt/detekt.yml")
     setSource(files(projectDir))
     include("**/*.kt", "**/*.kts")
-    exclude(
-        "resources/",
-        "**/build/**",
-        "**/androidDebug/**",
-        "**/commonTest/**",
-        "**/build.gradle.kts",
-    )
-}
+    exclude("resources/", "**/build/**", "**/androidDebug/**", "**/commonTest/**", "**/build.gradle.kts")
+  }
 
 val hostTest by tasks.registering {
-    description = "Runs all non-browser tests across all submodules"
-    val targetNames = listOf(
-        "iosSimulatorArm64Test",
-        "iosX64Test",
-        "jsNodeTest",
-        "jvmTest",
-        "linuxX64Test",
-        "testAndroidHostTest",
-        "wasmJsNodeTest",
+  description = "Runs all non-browser tests across all submodules"
+  val targetNames =
+    listOf(
+      "iosSimulatorArm64Test",
+      "iosX64Test",
+      "jsNodeTest",
+      "jvmTest",
+      "linuxX64Test",
+      "testAndroidHostTest",
+      "wasmJsNodeTest",
     )
 
-    subprojects.forEach { sub ->
-        targetNames.forEach { name ->
-            if (name in sub.tasks.names) {
-                dependsOn("${sub.path}:$name")
-            }
-        }
+  subprojects.forEach { sub ->
+    targetNames.forEach { name ->
+      if (name in sub.tasks.names) {
+        dependsOn("${sub.path}:$name")
+      }
     }
+  }
 }
 
 sortDependencies {
-    insertBlankLines = true
-    check(true)
+  insertBlankLines = true
+  check(true)
 }
 
-versionCatalogUpdate {
-    versionSelector(VersionSelectors.PREFER_STABLE)
+tasks.check { dependsOn("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport") }
+
+tasks.register("cleanup") {
+  description = "Perform mechanical reformatting, then check the project"
+  dependsOn("ktfmtFormat", "sortDependencies")
+  finalizedBy("check")
 }
+
+versionCatalogUpdate { versionSelector(VersionSelectors.PREFER_STABLE) }

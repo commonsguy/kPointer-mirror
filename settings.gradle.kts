@@ -1,21 +1,20 @@
 pluginManagement {
-    repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
+  repositories {
+    google()
+    mavenCentral()
+    gradlePluginPortal()
+  }
 }
 
 dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-    }
+  repositories {
+    google()
+    mavenCentral()
+  }
 }
 
-gradle.allprojects {
-    extra["konan.data.dir"] = settingsDir.resolve(".konan").absolutePath
-}
+gradle.allprojects { extra["konan.data.dir"] = settingsDir.resolve(".konan").absolutePath }
 
 rootProject.name = "kPointer"
+
 include(":kpointer-adapter", ":kpointer-core", ":kpointer-ksoup", ":kpointer-kxs", ":kpointer-yamlkt")
