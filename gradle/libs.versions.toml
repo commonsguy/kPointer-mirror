@@ -36,6 +36,7 @@ android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 detektifier = { id = "com.commonsware.detektifier", version.ref = "detektifier" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt-gradle" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }

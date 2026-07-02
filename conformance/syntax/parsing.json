@@ -1,0 +1,216 @@
+[
+  {
+    "name": "root-from-rfc6901",
+    "description": "Empty string is the root pointer in RFC 6901 format.",
+    "input": "",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "",
+      "fragment": "#",
+      "dotNotation": ".",
+      "depth": 0,
+      "isRoot": true
+    }
+  },
+  {
+    "name": "simple-key-from-rfc6901",
+    "description": "Single-segment RFC 6901 pointer.",
+    "input": "/foo",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/foo",
+      "fragment": "#/foo",
+      "dotNotation": "foo",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "two-segments-from-rfc6901",
+    "description": "Two-segment RFC 6901 pointer.",
+    "input": "/foo/bar",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/foo/bar",
+      "fragment": "#/foo/bar",
+      "dotNotation": "foo.bar",
+      "depth": 2,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "tilde-zero-escape",
+    "description": "~0 decodes to literal tilde in the segment.",
+    "input": "/a~0b",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/a~0b",
+      "fragment": "#/a~0b",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "tilde-one-escape",
+    "description": "~1 decodes to literal slash in the segment.",
+    "input": "/a~1b",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/a~1b",
+      "fragment": "#/a~1b",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "root-from-fragment",
+    "description": "Fragment '#' with no path is the root pointer.",
+    "input": "#",
+    "encoding": "fragment",
+    "expect": {
+      "type": "success",
+      "rfc6901": "",
+      "fragment": "#",
+      "dotNotation": ".",
+      "depth": 0,
+      "isRoot": true
+    }
+  },
+  {
+    "name": "simple-key-from-fragment",
+    "description": "Fragment with a single unencoded segment.",
+    "input": "#/foo",
+    "encoding": "fragment",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/foo",
+      "fragment": "#/foo",
+      "dotNotation": "foo",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "percent-encoded-fragment",
+    "description": "Fragment segment with percent-encoded UTF-8 bytes.",
+    "input": "#/f%C3%B6%C3%B6",
+    "encoding": "fragment",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/föö",
+      "fragment": "#/f%C3%B6%C3%B6",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "root-from-dot-notation",
+    "description": "A bare dot string is the root pointer in dot notation.",
+    "input": ".",
+    "encoding": "dotNotation",
+    "expect": {
+      "type": "success",
+      "rfc6901": "",
+      "fragment": "#",
+      "dotNotation": ".",
+      "depth": 0,
+      "isRoot": true
+    }
+  },
+  {
+    "name": "simple-key-from-dot-notation",
+    "description": "A single identifier is a one-segment pointer in dot notation.",
+    "input": "foo",
+    "encoding": "dotNotation",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/foo",
+      "fragment": "#/foo",
+      "dotNotation": "foo",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "two-segments-from-dot-notation",
+    "description": "Dot-separated identifiers become a two-segment pointer.",
+    "input": "foo.bar",
+    "encoding": "dotNotation",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/foo/bar",
+      "fragment": "#/foo/bar",
+      "dotNotation": "foo.bar",
+      "depth": 2,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "auto-dispatch-rfc6901",
+    "description": "Auto-dispatch chooses RFC 6901 when input starts with '/'.",
+    "input": "/x",
+    "encoding": "auto",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/x",
+      "fragment": "#/x",
+      "dotNotation": "x",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "auto-dispatch-fragment",
+    "description": "Auto-dispatch chooses fragment when input starts with '#'.",
+    "input": "#/x",
+    "encoding": "auto",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/x",
+      "fragment": "#/x",
+      "dotNotation": "x",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "auto-dispatch-dot-notation",
+    "description": "Auto-dispatch falls back to dot notation for anything else.",
+    "input": "x",
+    "encoding": "auto",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/x",
+      "fragment": "#/x",
+      "dotNotation": "x",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "error-rfc6901-no-leading-slash",
+    "description": "RFC 6901 strings must start with '/' (or be empty).",
+    "input": "no-leading-slash",
+    "encoding": "rfc6901",
+    "expect": { "type": "error" }
+  },
+  {
+    "name": "error-fragment-no-hash",
+    "description": "Fragment strings must start with '#'.",
+    "input": "/foo",
+    "encoding": "fragment",
+    "expect": { "type": "error" }
+  },
+  {
+    "name": "error-dot-notation-empty-segment",
+    "description": "Trailing dot in dot notation produces an empty segment and must be rejected.",
+    "input": "foo.",
+    "encoding": "dotNotation",
+    "expect": { "type": "error" }
+  }
+]

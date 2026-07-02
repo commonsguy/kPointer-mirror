@@ -1,0 +1,58 @@
+[
+  {
+    "name": "same-pointer",
+    "description": "The relative pointer from a pointer to itself is '0'.",
+    "from": "/a/b",
+    "to": "/a/b",
+    "expectedRelative": "0"
+  },
+  {
+    "name": "sibling-key",
+    "description": "Navigate from one sibling to another at the same depth.",
+    "from": "/a/b",
+    "to": "/a/c",
+    "expectedRelative": "1/c"
+  },
+  {
+    "name": "to-parent",
+    "description": "Navigate from a child to its parent.",
+    "from": "/a/b",
+    "to": "/a",
+    "expectedRelative": "1"
+  },
+  {
+    "name": "to-child",
+    "description": "Navigate from a parent to one of its children.",
+    "from": "/a",
+    "to": "/a/b",
+    "expectedRelative": "0/b"
+  },
+  {
+    "name": "root-to-root",
+    "description": "The relative pointer from root to root is '0'.",
+    "from": "",
+    "to": "",
+    "expectedRelative": "0"
+  },
+  {
+    "name": "root-to-child",
+    "description": "Navigate from root to a top-level key.",
+    "from": "",
+    "to": "/foo",
+    "expectedRelative": "0/foo"
+  },
+  {
+    "name": "cousin",
+    "description": "Navigate between two pointers that share only the root.",
+    "from": "/a/b",
+    "to": "/c/d",
+    "expectedRelative": "2/c/d"
+  },
+  {
+    "name": "deep-common-prefix",
+    "description": "Navigate between siblings deep in a shared subtree.",
+    "from": "/a/b/c/x",
+    "to": "/a/b/c/y",
+    "expectedRelative": "1/y"
+  }
+]

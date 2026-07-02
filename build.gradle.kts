@@ -19,6 +19,7 @@ import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
 
 plugins {
   alias(libs.plugins.android.kotlin.multiplatform.library) apply false
+  alias(libs.plugins.kotlin.serialization) apply false
   alias(libs.plugins.kotlinMultiplatform) apply false
   alias(libs.plugins.detekt)
   alias(libs.plugins.detektifier)
@@ -56,12 +57,14 @@ subprojects {
 dependencies {
   detektPlugins(libs.detekt.rules.libraries)
   dokka(project(":kpointer-adapter"))
+  dokka(project(":kpointer-conformance"))
   dokka(project(":kpointer-core"))
   dokka(project(":kpointer-ksoup"))
   dokka(project(":kpointer-kxs"))
   dokka(project(":kpointer-yamlkt"))
   dokkaPlugin(libs.dokka.versioning.plugin)
   kover(project(":kpointer-adapter"))
+  kover(project(":kpointer-conformance"))
   kover(project(":kpointer-core"))
   kover(project(":kpointer-ksoup"))
   kover(project(":kpointer-kxs"))
