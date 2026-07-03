@@ -20,27 +20,17 @@ import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaStruct
+import com.commonsware.kpointer.adapter.canonicalErrorKind
 import com.commonsware.kpointer.adapter.get
 import kotlinx.serialization.json.Json
 
-/**
- * Runs [AlgorithmResolveFixture]s and reports whether each fixture passes or fails.
- *
- * The runner builds a [com.commonsware.kpointer.adapter.KpaElement] tree from the fixture document using
- * [com.commonsware.kpointer.adapter.SimpleElementFactory], resolves the pointer, and compares the result against the
- * expected [AlgorithmResolveExpect].
- */
-public object AlgorithmResolveConformanceRunner {
+/** Runs [AlgorithmResolveFixture]s and reports whether each fixture passes or fails. */
+internal object AlgorithmResolveConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
 
-  /**
-   * Runs a single [AlgorithmResolveFixture] and returns the outcome.
-   *
-   * @param fixture The fixture to execute.
-   * @return [ConformanceResult.Passed] when the result matches; [ConformanceResult.Failed] otherwise.
-   */
+  /** Runs a single [AlgorithmResolveFixture] and returns the outcome. */
   @Suppress("detekt:TooGenericExceptionCaught")
-  public fun runFixture(fixture: AlgorithmResolveFixture): ConformanceResult {
+  fun runFixture(fixture: AlgorithmResolveFixture): ConformanceResult {
     val root = fixture.document.toKpaElement()
     val pointer = KPointer.from(fixture.pointer)
     val result =
@@ -84,11 +74,6 @@ public object AlgorithmResolveConformanceRunner {
     }
   }
 
-  /**
-   * Decodes a JSON string into a list of [AlgorithmResolveFixture]s.
-   *
-   * @param json The raw JSON text of a fixture file.
-   * @return The decoded fixtures.
-   */
-  public fun parseFixtures(json: String): List<AlgorithmResolveFixture> = fixtureJson.decodeFromString(json)
+  /** Decodes a JSON string into a list of [AlgorithmResolveFixture]s. */
+  fun parseFixtures(json: String): List<AlgorithmResolveFixture> = fixtureJson.decodeFromString(json)
 }

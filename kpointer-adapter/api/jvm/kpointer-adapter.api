@@ -21,6 +21,10 @@ public abstract interface class com/commonsware/kpointer/adapter/BackedKpaElemen
 	public abstract fun getBacking ()Ljava/lang/Object;
 }
 
+public final class com/commonsware/kpointer/adapter/CanonicalErrorKindKt {
+	public static final fun canonicalErrorKind (Lcom/commonsware/kpointer/adapter/KpaAccessError;)Ljava/lang/String;
+}
+
 public abstract interface class com/commonsware/kpointer/adapter/KpaAccessError {
 }
 

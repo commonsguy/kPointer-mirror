@@ -14,8 +14,6 @@
  limitations under the License.
 */
 
-@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
-
 package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.adapter.KpaElement
@@ -23,7 +21,6 @@ import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaPrimitive
 import com.commonsware.kpointer.adapter.KpaStruct
 import com.commonsware.kpointer.adapter.SimpleElementFactory
-import dev.drewhamilton.poko.Poko
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -37,67 +34,33 @@ import kotlinx.serialization.Serializable
  * [KpaElement] is structurally equal to this element.
  */
 @Serializable
-public sealed interface SimpleDocElement {
-  /**
-   * A string leaf value.
-   *
-   * @param value The string content.
-   */
-  @Poko @Serializable @SerialName("string") public class StringElement(public val value: String) : SimpleDocElement
+internal sealed interface SimpleDocElement {
+  /** A string leaf value. */
+  @Serializable @SerialName("string") data class StringElement(val value: String) : SimpleDocElement
 
-  /**
-   * A boolean leaf value.
-   *
-   * @param value The boolean content.
-   */
-  @Poko @Serializable @SerialName("boolean") public class BooleanElement(public val value: Boolean) : SimpleDocElement
+  /** A boolean leaf value. */
+  @Serializable @SerialName("boolean") data class BooleanElement(val value: Boolean) : SimpleDocElement
 
-  /**
-   * An integer (long) leaf value.
-   *
-   * @param value The long content.
-   */
-  @Poko @Serializable @SerialName("long") public class LongElement(public val value: Long) : SimpleDocElement
+  /** An integer (long) leaf value. */
+  @Serializable @SerialName("long") data class LongElement(val value: Long) : SimpleDocElement
 
-  /**
-   * A floating-point (double) leaf value.
-   *
-   * Use only when the value has a fractional component; use [LongElement] for integers to avoid round-trip ambiguity.
-   *
-   * @param value The double content.
-   */
-  @Poko @Serializable @SerialName("double") public class DoubleElement(public val value: Double) : SimpleDocElement
+  /** A floating-point (double) leaf value. */
+  @Serializable @SerialName("double") data class DoubleElement(val value: Double) : SimpleDocElement
 
   /** A JSON null leaf value. */
-  @Serializable @SerialName("null") public object NullElement : SimpleDocElement
+  @Serializable @SerialName("null") object NullElement : SimpleDocElement
 
-  /**
-   * An object (map) node.
-   *
-   * @param fields The key-to-element mapping.
-   */
-  @Poko
+  /** An object (map) node. */
   @Serializable
   @SerialName("struct")
-  public class StructElement(public val fields: Map<String, SimpleDocElement>) : SimpleDocElement
+  data class StructElement(val fields: Map<String, SimpleDocElement>) : SimpleDocElement
 
-  /**
-   * An array (list) node.
-   *
-   * @param elements The ordered list of elements.
-   */
-  @Poko
-  @Serializable
-  @SerialName("list")
-  public class ListElement(public val elements: List<SimpleDocElement>) : SimpleDocElement
+  /** An array (list) node. */
+  @Serializable @SerialName("list") data class ListElement(val elements: List<SimpleDocElement>) : SimpleDocElement
 }
 
-/**
- * Converts this [SimpleDocElement] into a [KpaElement] backed by [SimpleElementFactory].
- *
- * @return The corresponding [KpaElement].
- */
-public fun SimpleDocElement.toKpaElement(): KpaElement =
+/** Converts this [SimpleDocElement] into a [KpaElement] backed by [SimpleElementFactory]. */
+internal fun SimpleDocElement.toKpaElement(): KpaElement =
   with(SimpleElementFactory) {
     when (this@toKpaElement) {
       is SimpleDocElement.StringElement -> value.toPrimitive()
@@ -110,16 +73,8 @@ public fun SimpleDocElement.toKpaElement(): KpaElement =
     }
   }
 
-/**
- * Returns `true` if [element] is structurally equal to this [SimpleDocElement].
- *
- * Primitives are compared by type and value. Structs require identical key sets with recursively equal values. Lists
- * require identical lengths with recursively equal elements.
- *
- * @param element The [KpaElement] to test.
- * @return `true` when [element] matches this document element.
- */
-public fun SimpleDocElement.matches(element: KpaElement): Boolean =
+/** Returns `true` if [element] is structurally equal to this [SimpleDocElement]. */
+internal fun SimpleDocElement.matches(element: KpaElement): Boolean =
   when (this) {
     is SimpleDocElement.StringElement -> (element as? KpaPrimitive)?.stringOrNull == value
     is SimpleDocElement.BooleanElement -> (element as? KpaPrimitive)?.booleanOrNull == value
@@ -128,10 +83,12 @@ public fun SimpleDocElement.matches(element: KpaElement): Boolean =
     is SimpleDocElement.NullElement -> (element as? KpaPrimitive)?.isNull == true
     is SimpleDocElement.StructElement -> {
       val struct = element as? KpaStruct ?: return false
+
       struct.keys == fields.keys && struct.toMap().all { (k, v) -> fields.getValue(k).matches(v) }
     }
     is SimpleDocElement.ListElement -> {
       val list = element as? KpaList ?: return false
+
       list.size == elements.size && elements.indices.all { i -> elements[i].matches(list[i]) }
     }
   }

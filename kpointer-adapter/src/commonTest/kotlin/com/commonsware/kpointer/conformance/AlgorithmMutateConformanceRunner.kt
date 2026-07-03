@@ -19,27 +19,17 @@ package com.commonsware.kpointer.conformance
 import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.RebuildableKpaStruct
+import com.commonsware.kpointer.adapter.canonicalErrorKind
 import com.commonsware.kpointer.adapter.mutate
 import kotlinx.serialization.json.Json
 
-/**
- * Runs [AlgorithmMutateFixture]s and reports whether each fixture passes or fails.
- *
- * The runner builds a [RebuildableKpaStruct] from the fixture document using
- * [com.commonsware.kpointer.adapter.SimpleElementFactory], applies each mutation in sequence, and compares the final
- * document against the expected [AlgorithmMutateExpect].
- */
-public object AlgorithmMutateConformanceRunner {
+/** Runs [AlgorithmMutateFixture]s and reports whether each fixture passes or fails. */
+internal object AlgorithmMutateConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
 
-  /**
-   * Runs a single [AlgorithmMutateFixture] and returns the outcome.
-   *
-   * @param fixture The fixture to execute.
-   * @return [ConformanceResult.Passed] when the mutated document matches; [ConformanceResult.Failed] otherwise.
-   */
+  /** Runs a single [AlgorithmMutateFixture] and returns the outcome. */
   @Suppress("detekt:ReturnCount", "detekt:TooGenericExceptionCaught")
-  public fun runFixture(fixture: AlgorithmMutateFixture): ConformanceResult {
+  fun runFixture(fixture: AlgorithmMutateFixture): ConformanceResult {
     val root = fixture.document.toKpaElement()
     val initial =
       root as? RebuildableKpaStruct
@@ -84,11 +74,6 @@ public object AlgorithmMutateConformanceRunner {
     }
   }
 
-  /**
-   * Decodes a JSON string into a list of [AlgorithmMutateFixture]s.
-   *
-   * @param json The raw JSON text of a fixture file.
-   * @return The decoded fixtures.
-   */
-  public fun parseFixtures(json: String): List<AlgorithmMutateFixture> = fixtureJson.decodeFromString(json)
+  /** Decodes a JSON string into a list of [AlgorithmMutateFixture]s. */
+  fun parseFixtures(json: String): List<AlgorithmMutateFixture> = fixtureJson.decodeFromString(json)
 }

@@ -20,28 +20,28 @@ import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.matchers.types.shouldBeInstanceOf
 
 val ErrorKindRunnerTestSuite by testSuite {
-  fun fixtureWith(errorKind: String?): SyntaxParseFixture =
-    SyntaxParseFixture(
-      name = "missing-leading-slash",
-      input = "nope",
-      encoding = SyntaxEncoding.RFC6901,
-      expect = SyntaxParseExpect.Error(errorKind),
+  fun fixtureWith(errorKind: String?): AlgorithmResolveFixture =
+    AlgorithmResolveFixture(
+      name = "resolve-through-primitive",
+      document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
+      pointer = "/a/nested",
+      expect = AlgorithmResolveExpect.Error(errorKind),
     )
 
   test("matching errorKind passes") {
-    val result = SyntaxParseConformanceRunner.runFixture(fixtureWith("pointer-missing-leading-slash"))
+    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith("resolve-through-primitive"))
 
     result.shouldBeInstanceOf<ConformanceResult.Passed>()
   }
 
   test("mismatched errorKind fails") {
-    val result = SyntaxParseConformanceRunner.runFixture(fixtureWith("relative-hash-on-root"))
+    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith("mutate-root"))
 
     result.shouldBeInstanceOf<ConformanceResult.Failed>()
   }
 
   test("null errorKind accepts any failure") {
-    val result = SyntaxParseConformanceRunner.runFixture(fixtureWith(null))
+    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith(null))
 
     result.shouldBeInstanceOf<ConformanceResult.Passed>()
   }
