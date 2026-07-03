@@ -23,8 +23,8 @@ package com.commonsware.kpointer
  *
  * Extends [IllegalArgumentException] so that callers that catch `IllegalArgumentException` continue to work unchanged.
  * Each subtype corresponds to one distinct, documented failure reason. This is the Kotlin *materialization* of the
- * conformance error vocabulary; the canonical `errorKind` strings themselves live in the `kpointer-conformance` module,
- * not here.
+ * conformance error vocabulary; the mapping from these subtypes to the canonical `errorKind` strings lives in
+ * [canonicalErrorKind].
  *
  * @param message A human-readable description of the failure.
  */

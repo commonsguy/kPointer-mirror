@@ -1,3 +1,19 @@
+public final class com/commonsware/kpointer/CanonicalErrorKindKt {
+	public static final fun canonicalErrorKind (Lcom/commonsware/kpointer/KPointerException;)Ljava/lang/String;
+}
+
+public final class com/commonsware/kpointer/DotEmptySegment : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/FragmentMalformedPercentEncoding : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/FragmentMissingHash : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
 public final class com/commonsware/kpointer/KPointer {
 	public static final field Companion Lcom/commonsware/kpointer/KPointer$Companion;
 	public static final synthetic fun box-impl (Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/KPointer;
@@ -28,6 +44,38 @@ public final class com/commonsware/kpointer/KPointer$Companion {
 	public final fun fromFragment-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
 	public final fun fromKPointer-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
 	public final fun getROOT-kxH9J6A ()Lkotlinx/collections/immutable/ImmutableList;
+}
+
+public abstract class com/commonsware/kpointer/KPointerException : java/lang/IllegalArgumentException {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/commonsware/kpointer/PointerMissingLeadingSlash : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/RelativeAdjustNonInteger : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/RelativeAdjustOnRoot : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/RelativeHashOnRoot : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/RelativeLevelsExceedDepth : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/RelativeMalformedSyntax : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/RelativeNegativeIndex : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
 }
 
 public abstract interface class com/commonsware/kpointer/RelativePointerResult {

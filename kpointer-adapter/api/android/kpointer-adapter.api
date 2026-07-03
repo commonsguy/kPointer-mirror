@@ -21,6 +21,9 @@ public abstract interface class com/commonsware/kpointer/adapter/BackedKpaElemen
 	public abstract fun getBacking ()Ljava/lang/Object;
 }
 
+public abstract interface class com/commonsware/kpointer/adapter/KpaAccessError {
+}
+
 public abstract interface class com/commonsware/kpointer/adapter/KpaElement {
 }
 
@@ -32,13 +35,12 @@ public abstract interface class com/commonsware/kpointer/adapter/KpaElementFacto
 	public abstract fun toPrimitive (J)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public abstract fun toPrimitive (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public abstract fun toPrimitive (Z)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
-	public abstract fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/KpaList;
-	public abstract fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public abstract fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/RebuildableKpaList;
+	public abstract fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;
 }
 
 public abstract interface class com/commonsware/kpointer/adapter/KpaList : com/commonsware/kpointer/adapter/KpaElement {
 	public abstract fun get (I)Lcom/commonsware/kpointer/adapter/KpaElement;
-	public abstract fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
 	public abstract fun getSize ()I
 	public abstract fun toList ()Ljava/util/List;
 }
@@ -73,12 +75,12 @@ public final class com/commonsware/kpointer/adapter/KpaListMutationScope : com/c
 	public fun toPrimitive (J)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Z)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
-	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/KpaList;
-	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/RebuildableKpaList;
+	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;
 }
 
 public final class com/commonsware/kpointer/adapter/KpaListMutationScopeKt {
-	public static final fun mutate (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlin/jvm/functions/Function1;)Lcom/commonsware/kpointer/adapter/KpaList;
+	public static final fun mutate (Lcom/commonsware/kpointer/adapter/RebuildableKpaList;Lkotlin/jvm/functions/Function1;)Lcom/commonsware/kpointer/adapter/RebuildableKpaList;
 }
 
 public abstract interface annotation class com/commonsware/kpointer/adapter/KpaMutationDsl : java/lang/annotation/Annotation {
@@ -99,7 +101,6 @@ public abstract interface class com/commonsware/kpointer/adapter/KpaPrimitive : 
 public abstract interface class com/commonsware/kpointer/adapter/KpaStruct : com/commonsware/kpointer/adapter/KpaElement {
 	public abstract fun contains (Ljava/lang/String;)Z
 	public abstract fun get (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaElement;
-	public abstract fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
 	public abstract fun getKeys ()Ljava/util/Set;
 	public abstract fun toMap ()Ljava/util/Map;
 }
@@ -134,12 +135,52 @@ public final class com/commonsware/kpointer/adapter/KpaStructMutationScope : com
 	public fun toPrimitive (J)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Z)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
-	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/KpaList;
-	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/RebuildableKpaList;
+	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;
 }
 
 public final class com/commonsware/kpointer/adapter/KpaStructMutationScopeKt {
-	public static final fun mutate (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlin/jvm/functions/Function1;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public static final fun mutate (Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;Lkotlin/jvm/functions/Function1;)Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;
+}
+
+public final class com/commonsware/kpointer/adapter/MutateAppendTokenMisused : java/lang/IllegalArgumentException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/adapter/MutateListIndexNotInteger : java/lang/IllegalStateException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/adapter/MutateListIndexOutOfRange : java/lang/IndexOutOfBoundsException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/adapter/MutateRemoveAbsent : java/lang/IllegalArgumentException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/adapter/MutateRoot : java/lang/IllegalArgumentException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/adapter/MutateThroughNonContainer : java/lang/IllegalStateException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public abstract interface class com/commonsware/kpointer/adapter/RebuildableKpaList : com/commonsware/kpointer/adapter/KpaList {
+	public abstract fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
+}
+
+public abstract interface class com/commonsware/kpointer/adapter/RebuildableKpaStruct : com/commonsware/kpointer/adapter/KpaStruct {
+	public abstract fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
+}
+
+public final class com/commonsware/kpointer/adapter/ResolveListIndexNotInteger : java/lang/IllegalStateException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/adapter/ResolveThroughPrimitive : java/lang/IllegalStateException, com/commonsware/kpointer/adapter/KpaAccessError {
+	public fun <init> (Ljava/lang/String;)V
 }
 
 public final class com/commonsware/kpointer/adapter/SimpleElementFactory : com/commonsware/kpointer/adapter/KpaElementFactory {
@@ -151,11 +192,11 @@ public final class com/commonsware/kpointer/adapter/SimpleElementFactory : com/c
 	public fun toPrimitive (J)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Z)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
-	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/KpaList;
-	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/RebuildableKpaList;
+	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;
 }
 
-public final class com/commonsware/kpointer/adapter/SimpleList : com/commonsware/kpointer/adapter/KpaList {
+public final class com/commonsware/kpointer/adapter/SimpleList : com/commonsware/kpointer/adapter/RebuildableKpaList {
 	public fun <init> (Lkotlinx/collections/immutable/ImmutableList;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun get (I)Lcom/commonsware/kpointer/adapter/KpaElement;
@@ -183,7 +224,7 @@ public final class com/commonsware/kpointer/adapter/SimplePrimitive : com/common
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/commonsware/kpointer/adapter/SimpleStruct : com/commonsware/kpointer/adapter/KpaStruct {
+public final class com/commonsware/kpointer/adapter/SimpleStruct : com/commonsware/kpointer/adapter/RebuildableKpaStruct {
 	public fun <init> (Lkotlinx/collections/immutable/ImmutableMap;)V
 	public fun contains (Ljava/lang/String;)Z
 	public fun equals (Ljava/lang/Object;)Z
@@ -207,5 +248,36 @@ public abstract class com/commonsware/kpointer/adapter/StringKpaPrimitive : com/
 	public final fun isNumber ()Z
 	public final fun isString ()Z
 	public final fun renderedString ()Ljava/lang/String;
+}
+
+public final class com/commonsware/kpointer/adapter/TypedAccessExtensionsKt {
+	public static final fun booleanAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Ljava/lang/Boolean;
+	public static final fun booleanAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Ljava/lang/Boolean;
+	public static final fun booleanAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/Boolean;
+	public static final fun booleanAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/Boolean;
+	public static final fun doubleAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Ljava/lang/Double;
+	public static final fun doubleAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Ljava/lang/Double;
+	public static final fun doubleAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/Double;
+	public static final fun doubleAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/Double;
+	public static final fun listAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaList;
+	public static final fun listAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaList;
+	public static final fun listAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaList;
+	public static final fun listAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaList;
+	public static final fun longAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Ljava/lang/Long;
+	public static final fun longAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Ljava/lang/Long;
+	public static final fun longAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/Long;
+	public static final fun longAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/Long;
+	public static final fun primitiveAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
+	public static final fun primitiveAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
+	public static final fun primitiveAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
+	public static final fun primitiveAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
+	public static final fun stringAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun stringAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun stringAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun stringAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun structAt (Lcom/commonsware/kpointer/adapter/KpaList;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public static final fun structAt (Lcom/commonsware/kpointer/adapter/KpaStruct;Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public static final fun structAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaList;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public static final fun structAt-_nR5Q6g (Lcom/commonsware/kpointer/adapter/KpaStruct;Lkotlinx/collections/immutable/ImmutableList;)Lcom/commonsware/kpointer/adapter/KpaStruct;
 }
 

@@ -37,11 +37,11 @@ public final class com/commonsware/kpointer/yamlkt/YamlElementFactory : com/comm
 	public fun toPrimitive (J)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
 	public fun toPrimitive (Z)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
-	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/KpaList;
-	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/KpaStruct;
+	public fun withList (Ljava/util/List;)Lcom/commonsware/kpointer/adapter/RebuildableKpaList;
+	public fun withMap (Ljava/util/Map;)Lcom/commonsware/kpointer/adapter/RebuildableKpaStruct;
 }
 
-public final class com/commonsware/kpointer/yamlkt/YamlListAdapter : com/commonsware/kpointer/adapter/AbstractKpaList, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
+public final class com/commonsware/kpointer/yamlkt/YamlListAdapter : com/commonsware/kpointer/adapter/AbstractKpaList, com/commonsware/kpointer/adapter/RebuildableKpaList, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
 	public fun <init> (Lnet/mamoe/yamlkt/YamlList;)V
 	public synthetic fun getBacking ()Ljava/lang/Object;
 	public fun getBacking ()Lnet/mamoe/yamlkt/YamlList;
@@ -50,7 +50,7 @@ public final class com/commonsware/kpointer/yamlkt/YamlListAdapter : com/commons
 	public synthetic fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 
-public final class com/commonsware/kpointer/yamlkt/YamlMapAdapter : com/commonsware/kpointer/adapter/KpaStruct, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
+public final class com/commonsware/kpointer/yamlkt/YamlMapAdapter : com/commonsware/kpointer/adapter/RebuildableKpaStruct, com/commonsware/kpointer/yamlkt/YamlElementAdapter {
 	public fun <init> (Lnet/mamoe/yamlkt/YamlMap;)V
 	public fun contains (Ljava/lang/String;)Z
 	public fun get (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaElement;

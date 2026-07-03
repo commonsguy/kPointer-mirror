@@ -41,6 +41,46 @@ sealed interface com.commonsware.kpointer/RelativePointerResult { // com.commons
     }
 }
 
+final class com.commonsware.kpointer/DotEmptySegment : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/DotEmptySegment|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/DotEmptySegment.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/FragmentMalformedPercentEncoding : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/FragmentMalformedPercentEncoding|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/FragmentMalformedPercentEncoding.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/FragmentMissingHash : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/FragmentMissingHash|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/FragmentMissingHash.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/PointerMissingLeadingSlash : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/PointerMissingLeadingSlash|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/PointerMissingLeadingSlash.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/RelativeAdjustNonInteger : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/RelativeAdjustNonInteger|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativeAdjustNonInteger.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/RelativeAdjustOnRoot : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/RelativeAdjustOnRoot|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativeAdjustOnRoot.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/RelativeHashOnRoot : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/RelativeHashOnRoot|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativeHashOnRoot.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/RelativeLevelsExceedDepth : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/RelativeLevelsExceedDepth|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativeLevelsExceedDepth.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/RelativeMalformedSyntax : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/RelativeMalformedSyntax|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativeMalformedSyntax.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/RelativeNegativeIndex : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/RelativeNegativeIndex|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/RelativeNegativeIndex.<init>|<init>(kotlin.String){}[0]
+}
+
 final value class com.commonsware.kpointer/KPointer { // com.commonsware.kpointer/KPointer|null[0]
     final val depth // com.commonsware.kpointer/KPointer.depth|{}depth[0]
         final fun <get-depth>(): kotlin/Int // com.commonsware.kpointer/KPointer.depth.<get-depth>|<get-depth>(){}[0]
@@ -71,3 +111,7 @@ final value class com.commonsware.kpointer/KPointer { // com.commonsware.kpointe
         final fun fromKPointer(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromKPointer|fromKPointer(kotlin.String){}[0]
     }
 }
+
+sealed class com.commonsware.kpointer/KPointerException : kotlin/IllegalArgumentException // com.commonsware.kpointer/KPointerException|null[0]
+
+final fun (com.commonsware.kpointer/KPointerException).com.commonsware.kpointer/canonicalErrorKind(): kotlin/String // com.commonsware.kpointer/canonicalErrorKind|canonicalErrorKind@com.commonsware.kpointer.KPointerException(){}[0]

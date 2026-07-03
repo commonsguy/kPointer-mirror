@@ -16,17 +16,6 @@
 
 package com.commonsware.kpointer.conformance
 
-import com.commonsware.kpointer.DotEmptySegment
-import com.commonsware.kpointer.FragmentMalformedPercentEncoding
-import com.commonsware.kpointer.FragmentMissingHash
-import com.commonsware.kpointer.KPointerException
-import com.commonsware.kpointer.PointerMissingLeadingSlash
-import com.commonsware.kpointer.RelativeAdjustNonInteger
-import com.commonsware.kpointer.RelativeAdjustOnRoot
-import com.commonsware.kpointer.RelativeHashOnRoot
-import com.commonsware.kpointer.RelativeLevelsExceedDepth
-import com.commonsware.kpointer.RelativeMalformedSyntax
-import com.commonsware.kpointer.RelativeNegativeIndex
 import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.MutateAppendTokenMisused
 import com.commonsware.kpointer.adapter.MutateListIndexNotInteger
@@ -38,34 +27,14 @@ import com.commonsware.kpointer.adapter.ResolveListIndexNotInteger
 import com.commonsware.kpointer.adapter.ResolveThroughPrimitive
 
 /**
- * Maps a core parse/relative failure to its canonical conformance `errorKind` string.
- *
- * This is the single place the Kotlin exception types are translated into the language-neutral vocabulary the fixtures
- * assert. `RelativeMalformedSyntax` intentionally collapses every syntactic relative-pointer failure into one kind.
- *
- * @return The canonical `errorKind` string for this exception.
- * @receiver The core exception raised while parsing a pointer string or applying a relative pointer.
- */
-internal fun KPointerException.canonicalErrorKind(): String =
-  when (this) {
-    is PointerMissingLeadingSlash -> "pointer-missing-leading-slash"
-    is FragmentMissingHash -> "fragment-missing-hash"
-    is FragmentMalformedPercentEncoding -> "fragment-malformed-percent-encoding"
-    is DotEmptySegment -> "dot-empty-segment"
-    is RelativeMalformedSyntax -> "relative-malformed-syntax"
-    is RelativeLevelsExceedDepth -> "relative-levels-exceed-depth"
-    is RelativeAdjustOnRoot -> "relative-adjust-on-root"
-    is RelativeAdjustNonInteger -> "relative-adjust-non-integer"
-    is RelativeNegativeIndex -> "relative-negative-index"
-    is RelativeHashOnRoot -> "relative-hash-on-root"
-  }
-
-/**
  * Maps an adapter resolve/mutate failure to its canonical conformance `errorKind` string.
  *
  * `MutateListIndexNotInteger` and `MutateListIndexOutOfRange` intentionally map to the same kind
  * (`mutate-invalid-list-index`); the two exception types exist only to preserve their distinct standard-library
  * supertypes.
+ *
+ * The companion mapping for core parse/relative failures, `KPointerException.canonicalErrorKind()`, now lives in the
+ * `kpointer-core` module and is imported where needed.
  *
  * @return The canonical `errorKind` string for this failure.
  * @receiver The adapter failure raised while resolving or mutating a document.

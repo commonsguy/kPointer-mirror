@@ -8,7 +8,6 @@ public final class com/commonsware/kpointer/ksoup/KsoupElementAdapter : com/comm
 	public fun contains (Ljava/lang/String;)Z
 	public fun get (Ljava/lang/String;)Lcom/commonsware/kpointer/adapter/KpaElement;
 	public final fun getBacking ()Lcom/fleeksoft/ksoup/nodes/Element;
-	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
 	public fun getKeys ()Ljava/util/Set;
 	public fun toMap ()Ljava/util/Map;
 }
@@ -16,7 +15,6 @@ public final class com/commonsware/kpointer/ksoup/KsoupElementAdapter : com/comm
 public final class com/commonsware/kpointer/ksoup/KsoupElementListAdapter : com/commonsware/kpointer/adapter/AbstractKpaList {
 	public fun <init> (Ljava/util/List;)V
 	public final fun getBacking ()Ljava/util/List;
-	public fun getFactory ()Lcom/commonsware/kpointer/adapter/KpaElementFactory;
 	public synthetic fun wrapElement (Ljava/lang/Object;)Lcom/commonsware/kpointer/adapter/KpaElement;
 }
 

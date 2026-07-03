@@ -8,7 +8,7 @@
 // Library unique name: <com.commonsware.kpointer:kpointer-yamlkt>
 abstract interface com.commonsware.kpointer.yamlkt/YamlElementAdapter : com.commonsware.kpointer.adapter/BackedKpaElement<net.mamoe.yamlkt/YamlElement> // com.commonsware.kpointer.yamlkt/YamlElementAdapter|null[0]
 
-final class com.commonsware.kpointer.yamlkt/YamlListAdapter : com.commonsware.kpointer.adapter/AbstractKpaList<net.mamoe.yamlkt/YamlElement>, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlListAdapter|null[0]
+final class com.commonsware.kpointer.yamlkt/YamlListAdapter : com.commonsware.kpointer.adapter/AbstractKpaList<net.mamoe.yamlkt/YamlElement>, com.commonsware.kpointer.adapter/RebuildableKpaList, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlListAdapter|null[0]
     constructor <init>(net.mamoe.yamlkt/YamlList) // com.commonsware.kpointer.yamlkt/YamlListAdapter.<init>|<init>(net.mamoe.yamlkt.YamlList){}[0]
 
     final val backing // com.commonsware.kpointer.yamlkt/YamlListAdapter.backing|{}backing[0]
@@ -19,7 +19,7 @@ final class com.commonsware.kpointer.yamlkt/YamlListAdapter : com.commonsware.kp
     final fun toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/YamlListAdapter.toYamlElement|toYamlElement(){}[0]
 }
 
-final class com.commonsware.kpointer.yamlkt/YamlMapAdapter : com.commonsware.kpointer.adapter/KpaStruct, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlMapAdapter|null[0]
+final class com.commonsware.kpointer.yamlkt/YamlMapAdapter : com.commonsware.kpointer.adapter/RebuildableKpaStruct, com.commonsware.kpointer.yamlkt/YamlElementAdapter { // com.commonsware.kpointer.yamlkt/YamlMapAdapter|null[0]
     constructor <init>(net.mamoe.yamlkt/YamlMap) // com.commonsware.kpointer.yamlkt/YamlMapAdapter.<init>|<init>(net.mamoe.yamlkt.YamlMap){}[0]
 
     final val backing // com.commonsware.kpointer.yamlkt/YamlMapAdapter.backing|{}backing[0]
@@ -71,8 +71,8 @@ final object com.commonsware.kpointer.yamlkt/YamlElementFactory : com.commonswar
     final fun (kotlin/Int).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Int(){}[0]
     final fun (kotlin/Long).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.Long(){}[0]
     final fun (kotlin/String).toPrimitive(): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.yamlkt/YamlElementFactory.toPrimitive|toPrimitive@kotlin.String(){}[0]
-    final fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaList // com.commonsware.kpointer.yamlkt/YamlElementFactory.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
-    final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/KpaStruct // com.commonsware.kpointer.yamlkt/YamlElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    final fun withList(kotlin.collections/List<com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/RebuildableKpaList // com.commonsware.kpointer.yamlkt/YamlElementFactory.withList|withList(kotlin.collections.List<com.commonsware.kpointer.adapter.KpaElement>){}[0]
+    final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/RebuildableKpaStruct // com.commonsware.kpointer.yamlkt/YamlElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
 }
 
 final fun (com.commonsware.kpointer.adapter/KpaElement).com.commonsware.kpointer.yamlkt/toYamlElement(): net.mamoe.yamlkt/YamlElement // com.commonsware.kpointer.yamlkt/toYamlElement|toYamlElement@com.commonsware.kpointer.adapter.KpaElement(){}[0]

@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kpointer-core` now drives its own tests from the portable `conformance/syntax/*` fixtures
+  (parsing, relative-apply, relative-compute) against its public `KPointer` API, so a green 100%
+  koverGate on `kpointer-core` is a proxy for "every core branch is exercised by a portable
+  fixture." The mapping from `KPointerException` subtypes to canonical `errorKind` strings is now
+  public `kpointer-core` API as `canonicalErrorKind()`, reused by the conformance runners.
 - Typed error taxonomy for conformance: a sealed `KPointerException` family (parse/relative) in
   `kpointer-core` and a sealed `KpaAccessError` family (resolve/mutate) in `kpointer-adapter`, each
   subtype extending the standard-library exception it replaces so existing `catch` sites are

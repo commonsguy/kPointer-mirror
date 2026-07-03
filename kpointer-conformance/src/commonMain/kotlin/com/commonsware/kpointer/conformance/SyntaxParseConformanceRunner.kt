@@ -18,6 +18,7 @@ package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.KPointerException
+import com.commonsware.kpointer.canonicalErrorKind
 import kotlinx.serialization.json.Json
 
 /**

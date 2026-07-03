@@ -5,6 +5,11 @@ aim to be compatible with kPointer. Each fixture file is a JSON array of test ca
 conformance runner in any language can deserialize these fixtures and verify its own
 implementation without reading any Kotlin source.
 
+The kPointer reference implementation dogfoods these fixtures: the `kpointer-core` module drives
+its own test suite from `syntax/parsing`, `syntax/relative-apply`, and `syntax/relative-compute`,
+so a 100% coverage gate on `kpointer-core` doubles as evidence that these fixtures exercise every
+core code path.
+
 ## Directory layout
 
 ```
