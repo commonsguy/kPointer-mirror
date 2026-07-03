@@ -275,6 +275,321 @@ val RunnerFailureSuite by testSuite {
     SimpleDocElement.ListElement(emptyList()).matches(kpa) shouldBe false
   }
 
+  test("syntaxParse: error when error expected") {
+    val fixture =
+      SyntaxParseFixture(
+        name = "test",
+        input = "no-leading-slash",
+        encoding = SyntaxEncoding.RFC6901,
+        expect = SyntaxParseExpect.Error(errorKind = null),
+      )
+
+    SyntaxParseConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("syntaxParse: success when error expected") {
+    val fixture =
+      SyntaxParseFixture(
+        name = "test",
+        input = "/a",
+        encoding = SyntaxEncoding.RFC6901,
+        expect = SyntaxParseExpect.Error(errorKind = "parse-malformed-syntax"),
+      )
+
+    SyntaxParseConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  test("syntaxParse: dotNotation throws fires getOrElse") {
+    val fixture =
+      SyntaxParseFixture(
+        name = "test",
+        input = "/a.b",
+        encoding = SyntaxEncoding.RFC6901,
+        expect =
+          SyntaxParseExpect.Success(
+            rfc6901 = "/a.b",
+            fragment = "#/a.b",
+            dotNotation = "expected-dot",
+            depth = 1,
+            isRoot = false,
+          ),
+      )
+
+    SyntaxParseConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  // ─── AlgorithmMutateConformanceRunner (additional) ──────────────────────────
+
+  test("algorithmMutate: success when error expected") {
+    val doc = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x")))
+    val fixture =
+      AlgorithmMutateFixture(
+        name = "test",
+        document = doc,
+        mutations = emptyList(),
+        expect = AlgorithmMutateExpect.Error(errorKind = "mutate-remove-absent"),
+      )
+
+    AlgorithmMutateConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  test("algorithmMutate: error when error expected passes") {
+    val fixture =
+      AlgorithmMutateFixture(
+        name = "test",
+        document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
+        mutations = listOf(AlgorithmMutation.Remove("/missing")),
+        expect = AlgorithmMutateExpect.Error(errorKind = "mutate-remove-absent"),
+      )
+
+    AlgorithmMutateConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  // ─── AlgorithmResolveConformanceRunner (additional) ─────────────────────────
+
+  test("algorithmResolve: list root resolves element") {
+    val fixture =
+      AlgorithmResolveFixture(
+        name = "test",
+        document = SimpleDocElement.ListElement(listOf(SimpleDocElement.StringElement("x"))),
+        pointer = "/0",
+        expect = AlgorithmResolveExpect.Element(SimpleDocElement.StringElement("x")),
+      )
+
+    AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("algorithmResolve: absent when element expected") {
+    val fixture =
+      AlgorithmResolveFixture(
+        name = "test",
+        document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
+        pointer = "/missing",
+        expect = AlgorithmResolveExpect.Element(SimpleDocElement.StringElement("x")),
+      )
+
+    val failed = AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+    failed.actual shouldBe "null (absent)"
+  }
+
+  test("algorithmResolve: error when error expected passes") {
+    val fixture =
+      AlgorithmResolveFixture(
+        name = "test",
+        document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
+        pointer = "/a/nested",
+        expect = AlgorithmResolveExpect.Error(errorKind = "resolve-through-primitive"),
+      )
+
+    AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("algorithmResolve: success when error expected") {
+    val fixture =
+      AlgorithmResolveFixture(
+        name = "test",
+        document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
+        pointer = "/a",
+        expect = AlgorithmResolveExpect.Error(errorKind = "resolve-through-primitive"),
+      )
+
+    AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  // ─── RelativeApplyConformanceRunner (additional) ─────────────────────────────
+
+  test("relativeApply: error when error expected passes") {
+    val fixture =
+      RelativeApplyFixture(
+        name = "test",
+        base = "/a",
+        relative = "x",
+        expect = RelativeApplyResult.Error(errorKind = "relative-malformed-syntax"),
+      )
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("relativeApply: success when error expected") {
+    val fixture =
+      RelativeApplyFixture(
+        name = "test",
+        base = "/a",
+        relative = "0",
+        expect = RelativeApplyResult.Error(errorKind = "relative-malformed-syntax"),
+      )
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  test("relativeApply: index match passes") {
+    val fixture =
+      RelativeApplyFixture(name = "test", base = "/a/0", relative = "0#", expect = RelativeApplyResult.Index(0))
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("relativeApply: key match passes") {
+    val fixture =
+      RelativeApplyFixture(name = "test", base = "/a", relative = "0#", expect = RelativeApplyResult.Key("a"))
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("relativeApply: wrong result type for pointer expected") {
+    val fixture =
+      RelativeApplyFixture(name = "test", base = "/a/0", relative = "0#", expect = RelativeApplyResult.Pointer("/a/0"))
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  // ─── SimpleDocElement.matches() non-primitive arm ───────────────────────────
+
+  test("simpleDocElement: StringElement matches false for non-primitive") {
+    val kpa = SimpleDocElement.StructElement(emptyMap()).toKpaElement()
+
+    SimpleDocElement.StringElement("x").matches(kpa) shouldBe false
+  }
+
+  test("simpleDocElement: BooleanElement matches false for non-primitive") {
+    val kpa = SimpleDocElement.StructElement(emptyMap()).toKpaElement()
+
+    SimpleDocElement.BooleanElement(true).matches(kpa) shouldBe false
+  }
+
+  test("simpleDocElement: LongElement matches false for non-primitive") {
+    val kpa = SimpleDocElement.StructElement(emptyMap()).toKpaElement()
+
+    SimpleDocElement.LongElement(1L).matches(kpa) shouldBe false
+  }
+
+  test("simpleDocElement: DoubleElement matches false for non-primitive") {
+    val kpa = SimpleDocElement.StructElement(emptyMap()).toKpaElement()
+
+    SimpleDocElement.DoubleElement(1.0).matches(kpa) shouldBe false
+  }
+
+  test("simpleDocElement: NullElement matches false for non-primitive") {
+    val kpa = SimpleDocElement.StructElement(emptyMap()).toKpaElement()
+
+    SimpleDocElement.NullElement.matches(kpa) shouldBe false
+  }
+
+  // ─── RelativeApplyConformanceRunner (non-KPointerException error) ────────────
+
+  test("relativeApply: non-KPointerException error yields no error kind") {
+    val fixture =
+      RelativeApplyFixture(
+        name = "test",
+        base = "/a",
+        relative = "99999999999999999999",
+        expect = RelativeApplyResult.Error(errorKind = null),
+      )
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  test("relativeApply: wrong result type for index expected") {
+    val fixture =
+      RelativeApplyFixture(name = "test", base = "/a", relative = "0", expect = RelativeApplyResult.Index(0))
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  test("relativeApply: wrong result type for key expected") {
+    val fixture =
+      RelativeApplyFixture(name = "test", base = "/a/0", relative = "0#", expect = RelativeApplyResult.Key("a"))
+
+    RelativeApplyConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  // ─── AlgorithmResolveConformanceRunner (primitive root) ──────────────────────
+
+  test("algorithmResolve: primitive root fails with non-container error") {
+    val fixture =
+      AlgorithmResolveFixture(
+        name = "test",
+        document = SimpleDocElement.StringElement("x"),
+        pointer = "/a",
+        expect = AlgorithmResolveExpect.Absent,
+      )
+
+    AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
+  }
+
+  test("algorithmResolve: primitive root with error expectation has no kpa error kind") {
+    val fixture =
+      AlgorithmResolveFixture(
+        name = "test",
+        document = SimpleDocElement.StringElement("x"),
+        pointer = "/a",
+        expect = AlgorithmResolveExpect.Error(errorKind = null),
+      )
+
+    AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  // ─── AlgorithmMutateConformanceRunner (non-KpaAccessError error) ─────────────
+
+  test("algorithmMutate: pointer parse error has no kpa error kind") {
+    val fixture =
+      AlgorithmMutateFixture(
+        name = "test",
+        document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
+        mutations = listOf(AlgorithmMutation.Set("..foo", SimpleDocElement.StringElement("y"))),
+        expect = AlgorithmMutateExpect.Error(errorKind = null),
+      )
+
+    AlgorithmMutateConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
+  }
+
+  // ─── SimpleDocElement.matches() true and mismatch arms ──────────────────────
+
+  test("simpleDocElement: LongElement matches true") {
+    val kpa = SimpleDocElement.LongElement(5L).toKpaElement()
+
+    SimpleDocElement.LongElement(5L).matches(kpa) shouldBe true
+  }
+
+  test("simpleDocElement: LongElement matches false for non-long primitive") {
+    val kpa = SimpleDocElement.StringElement("x").toKpaElement()
+
+    SimpleDocElement.LongElement(1L).matches(kpa) shouldBe false
+  }
+
+  test("simpleDocElement: StructElement matches true with nested fields") {
+    val doc =
+      SimpleDocElement.StructElement(
+        mapOf("a" to SimpleDocElement.StringElement("x"), "b" to SimpleDocElement.LongElement(1L))
+      )
+    val kpa = doc.toKpaElement()
+
+    doc.matches(kpa) shouldBe true
+  }
+
+  test("simpleDocElement: StructElement matches false for differing key sets") {
+    val kpa = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))).toKpaElement()
+
+    SimpleDocElement.StructElement(
+        mapOf("a" to SimpleDocElement.StringElement("x"), "b" to SimpleDocElement.StringElement("y"))
+      )
+      .matches(kpa) shouldBe false
+  }
+
+  test("simpleDocElement: ListElement matches true") {
+    val doc = SimpleDocElement.ListElement(listOf(SimpleDocElement.StringElement("x")))
+    val kpa = doc.toKpaElement()
+
+    doc.matches(kpa) shouldBe true
+  }
+
+  test("simpleDocElement: ListElement matches false for differing sizes") {
+    val kpa = SimpleDocElement.ListElement(listOf(SimpleDocElement.StringElement("x"))).toKpaElement()
+
+    SimpleDocElement.ListElement(listOf(SimpleDocElement.StringElement("x"), SimpleDocElement.StringElement("y")))
+      .matches(kpa) shouldBe false
+  }
+
   // ─── checkErrorKind ─────────────────────────────────────────────────────────
 
   test("checkErrorKind: null actual with non-null expected") {

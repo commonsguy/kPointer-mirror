@@ -128,7 +128,7 @@ public fun SimpleDocElement.matches(element: KpaElement): Boolean =
     is SimpleDocElement.NullElement -> (element as? KpaPrimitive)?.isNull == true
     is SimpleDocElement.StructElement -> {
       val struct = element as? KpaStruct ?: return false
-      struct.keys == fields.keys && fields.all { (k, v) -> struct[k]?.let { v.matches(it) } == true }
+      struct.keys == fields.keys && struct.toMap().all { (k, v) -> fields.getValue(k).matches(v) }
     }
     is SimpleDocElement.ListElement -> {
       val list = element as? KpaList ?: return false

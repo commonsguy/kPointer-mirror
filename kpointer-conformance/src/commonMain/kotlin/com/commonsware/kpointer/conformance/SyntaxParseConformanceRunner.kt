@@ -44,10 +44,9 @@ public object SyntaxParseConformanceRunner {
           SyntaxEncoding.DOT_NOTATION -> KPointer.fromDotNotation(fixture.input)
           SyntaxEncoding.AUTO -> KPointer.from(fixture.input)
         }
-      } catch (e: IllegalArgumentException) {
+      } catch (e: KPointerException) {
         return when (fixture.expect) {
-          is SyntaxParseExpect.Error ->
-            checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KPointerException)?.canonicalErrorKind())
+          is SyntaxParseExpect.Error -> checkErrorKind(fixture.name, fixture.expect.errorKind, e.canonicalErrorKind())
           is SyntaxParseExpect.Success ->
             ConformanceResult.Failed(
               name = fixture.name,

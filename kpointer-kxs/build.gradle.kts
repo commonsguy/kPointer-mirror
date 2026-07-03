@@ -152,12 +152,8 @@ mavenPublishing {
 }
 
 koverGate {
-  // LINE: 100% achieved (all 51 lines covered)
-  // BRANCH: 97.1% (33/34) - The uncovered branch is the null path of the `?.` null-coalescing operator on
-  // line 46, which cannot be reached because `asKpaList()[pointer]` never returns null per the KpaList API.
-  // INSTRUCTION: 99.3% (432/435) - Three instructions in the unreachable null-path get compiled but never executed.
   minLineCoverage = 100
-  minBranchCoverage = 97
+  minBranchCoverage = 98
   minInstructionCoverage = 99
   minMethodCoverage = 100
   minClassCoverage = 100

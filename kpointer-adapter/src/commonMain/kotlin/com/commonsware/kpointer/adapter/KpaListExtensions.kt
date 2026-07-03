@@ -90,7 +90,7 @@ private fun listIndex(segment: String, items: List<KpaElement>): Int {
   val index =
     segment.toIntOrNull()?.takeIf { it >= 0 } ?: throw MutateListIndexNotInteger("invalid array index: $segment")
 
-  if (index !in items.indices) {
+  if (index >= items.size) {
     throw MutateListIndexOutOfRange("array index out of range: $index in list of size ${items.size}")
   }
 

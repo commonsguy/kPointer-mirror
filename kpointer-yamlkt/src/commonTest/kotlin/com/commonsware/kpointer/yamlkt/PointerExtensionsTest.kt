@@ -110,6 +110,9 @@ val PointerExtensionsSuite by testSuite {
     test("contains true for present list index") { sampleList.contains(KPointer.from("/1")) shouldBe true }
     test("contains false for out-of-bounds list index") { sampleList.contains(KPointer.from("/99")) shouldBe false }
     test("contains supports the in operator") { (KPointer.from("/name") in sampleMap) shouldBe true }
+    test("contains false when list access throws for non-integer segment") {
+      (KPointer.from("/notAnInt") in sampleList) shouldBe false
+    }
   }
 
   testSuite("YamlElement.elementAt(String)") {

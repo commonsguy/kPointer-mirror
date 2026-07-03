@@ -99,6 +99,9 @@ val PointerExtensionsSuite by testSuite {
     test("contains true for present array index") { sampleArray.contains(KPointer.from("/1")) shouldBe true }
     test("contains false for out-of-bounds array index") { sampleArray.contains(KPointer.from("/99")) shouldBe false }
     test("contains supports the in operator") { (KPointer.from("/name") in sampleObject) shouldBe true }
+    test("contains false when array access throws for non-integer segment") {
+      (KPointer.from("/notAnInt") in sampleArray) shouldBe false
+    }
   }
 
   testSuite("JsonElement.elementAt") {

@@ -18,7 +18,6 @@ package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.adapter.KpaAccessError
-import com.commonsware.kpointer.adapter.KpaStruct
 import com.commonsware.kpointer.adapter.RebuildableKpaStruct
 import com.commonsware.kpointer.adapter.mutate
 import kotlinx.serialization.json.Json
@@ -47,26 +46,18 @@ public object AlgorithmMutateConformanceRunner {
         ?: return ConformanceResult.Failed(
           name = fixture.name,
           expected = "RebuildableKpaStruct document root",
-          actual = root::class.simpleName ?: "unknown",
+          actual = "${root::class}",
         )
 
-    var current: KpaStruct = initial
+    var current: RebuildableKpaStruct = initial
 
     for (mutation in fixture.mutations) {
-      val rebuildable =
-        current as? RebuildableKpaStruct
-          ?: return ConformanceResult.Failed(
-            name = fixture.name,
-            expected = "RebuildableKpaStruct after mutation",
-            actual = current::class.simpleName ?: "unknown",
-          )
-
       current =
         try {
           when (mutation) {
             is AlgorithmMutation.Set ->
-              rebuildable.mutate { KPointer.from(mutation.pointer) to mutation.value.toKpaElement() }
-            is AlgorithmMutation.Remove -> rebuildable.mutate { remove(mutation.pointer) }
+              current.mutate { KPointer.from(mutation.pointer) to mutation.value.toKpaElement() }
+            is AlgorithmMutation.Remove -> current.mutate { remove(mutation.pointer) }
           }
         } catch (e: RuntimeException) {
           return when (fixture.expect) {
