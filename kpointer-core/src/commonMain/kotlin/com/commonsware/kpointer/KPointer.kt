@@ -436,9 +436,12 @@ private data class ParsedRelativePointer(
   val isKey: Boolean,
 )
 
+private val Char.isAsciiDigit: Boolean
+  get() = this in '0'..'9'
+
 private fun parseRelativePointerPrefix(rel: String): Pair<Int, Int> {
   var i = 0
-  while (i < rel.length && rel[i].isDigit()) i++
+  while (i < rel.length && rel[i].isAsciiDigit) i++
   val levelStr = rel.substring(0, i)
 
   if (levelStr.length > 1) {
@@ -458,11 +461,11 @@ private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<Int, In
   if (rel[i] == '+' || rel[i] == '-') {
     val sign = if (rel[i] == '+') 1 else -1
     i++
-    requireOrThrow(i < rel.length && rel[i].isDigit()) {
+    requireOrThrow(i < rel.length && rel[i].isAsciiDigit) {
       RelativeMalformedSyntax("Expected digits after index adjustment sign in relative pointer: '$rel'")
     }
     val adjStart = i
-    while (i < rel.length && rel[i].isDigit()) i++
+    while (i < rel.length && rel[i].isAsciiDigit) i++
     val adjStr = rel.substring(adjStart, i)
 
     if (adjStr.length > 1) {
@@ -479,7 +482,7 @@ private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<Int, In
 
 private fun parseRelativePointer(rel: String): ParsedRelativePointer {
   requireOrThrow(rel.isNotEmpty()) { RelativeMalformedSyntax("Relative JSON Pointer must not be empty") }
-  requireOrThrow(rel[0].isDigit()) {
+  requireOrThrow(rel[0].isAsciiDigit) {
     RelativeMalformedSyntax("Relative JSON Pointer must start with a non-negative integer, got: '$rel'")
   }
 
