@@ -32,9 +32,9 @@ val KpaListExtensionsSuite by testSuite {
     shouldThrow<IllegalStateException> { list[KPointer.from("/-1")] }
   }
 
-  test("out of range index throws") {
+  test("out of range index returns null (absent)") {
     val list: KpaList = SimpleList(persistentListOf(SimplePrimitive("a")))
-    shouldThrow<IndexOutOfBoundsException> { list[KPointer.from("/1337")] }
+    list[KPointer.from("/1337")] shouldBe null
   }
 
   test("nested struct inside list") {

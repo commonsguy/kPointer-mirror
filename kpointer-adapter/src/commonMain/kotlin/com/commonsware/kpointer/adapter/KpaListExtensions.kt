@@ -21,12 +21,17 @@ package com.commonsware.kpointer.adapter
 import com.commonsware.kpointer.KPointer
 
 /**
- * Returns the [KpaElement] at the path identified by [pointer], or `null` if a segment is not a valid index.
+ * Returns the [KpaElement] at the path identified by [pointer], or `null` if the index is out of range — an absent
+ * element, consistent with [KpaStruct.get] returning `null` for an absent key.
  *
  * Returns the receiver if [pointer] is the root pointer.
  *
+ * Throws [IllegalStateException] if a segment addressing this list is not a non-negative integer, or if an intermediate
+ * segment lands on a [KpaPrimitive].
+ *
  * @param pointer The [KPointer] identifying the value to retrieve.
- * @return The [KpaElement] at the specified path, or `this` if [pointer] is the root pointer.
+ * @return The [KpaElement] at the specified path, `this` if [pointer] is the root pointer, or `null` if the index is out
+ *   of range.
  * @receiver The [KpaList] to traverse.
  */
 public operator fun KpaList.get(pointer: KPointer): KpaElement? {
@@ -34,6 +39,8 @@ public operator fun KpaList.get(pointer: KPointer): KpaElement? {
 
   val (base, remainder) = pointer.pop()
   val index = base.toIntOrNull()?.takeIf { it >= 0 } ?: error("invalid array index $base found in pointer $pointer")
+
+  if (index >= size) return null
 
   return if (pointer.depth == 1) {
     this[index]

@@ -149,8 +149,8 @@ val TypedAccessExtensionsSuite by testSuite {
 
     test("stringAt returns string value from list") { list.stringAt(KPointer.from("/0")) shouldBe "a" }
 
-    test("stringAt throws for out-of-range index") {
-      shouldThrow<IndexOutOfBoundsException> { list.stringAt(KPointer.from("/99")) }
+    test("stringAt returns null for out-of-range index (absent)") {
+      list.stringAt(KPointer.from("/99")) shouldBe null
     }
 
     test("booleanAt returns boolean value from list") { list.booleanAt(KPointer.from("/1")) shouldBe true }
@@ -249,8 +249,8 @@ val TypedAccessExtensionsSuite by testSuite {
       shouldThrow<IllegalArgumentException> { list.stringAt("..invalid") }
     }
 
-    test("out-of-range index throws for string path") {
-      shouldThrow<IndexOutOfBoundsException> { list.stringAt("/99") }
+    test("out-of-range index returns null for string path (absent)") {
+      list.stringAt("/99") shouldBe null
     }
   }
 
