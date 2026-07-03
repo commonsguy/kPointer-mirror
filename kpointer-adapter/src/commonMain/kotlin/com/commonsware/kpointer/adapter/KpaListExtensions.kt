@@ -30,26 +30,27 @@ import com.commonsware.kpointer.KPointer
  * segment lands on a [KpaPrimitive].
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
- * @return The [KpaElement] at the specified path, `this` if [pointer] is the root pointer, or `null` if the index is out
- *   of range.
+ * @return The [KpaElement] at the specified path, `this` if [pointer] is the root pointer, or `null` if the index is
+ *   out of range.
  * @receiver The [KpaList] to traverse.
  */
 public operator fun KpaList.get(pointer: KPointer): KpaElement? {
   if (pointer.isRoot) return this
 
   val (base, remainder) = pointer.pop()
-  val index = base.toIntOrNull()?.takeIf { it >= 0 } ?: error("invalid array index $base found in pointer $pointer")
+  val index =
+    base.toIntOrNull()?.takeIf { it >= 0 }
+      ?: throw ResolveListIndexNotInteger("invalid array index $base found in pointer $pointer")
 
-  if (index >= size) return null
-
-  return if (pointer.depth == 1) {
-    this[index]
-  } else {
-    when (val nested = this[index]) {
-      is KpaStruct -> nested[remainder]
-      is KpaList -> nested[remainder]
-      else -> error("cannot reference $pointer into a primitive")
-    }
+  return when {
+    index >= size -> null
+    pointer.depth == 1 -> this[index]
+    else ->
+      when (val nested = this[index]) {
+        is KpaStruct -> nested[remainder]
+        is KpaList -> nested[remainder]
+        else -> throw ResolveThroughPrimitive("cannot reference $pointer into a primitive")
+      }
   }
 }
 
@@ -66,42 +67,56 @@ internal fun applyToList(
     when {
       segment == "-" -> items.add(element)
       else -> {
-        val index = segment.toIntOrNull()?.takeIf { it >= 0 } ?: error("invalid array index: $segment")
+        val index = listIndex(segment, items)
         items[index] = element
       }
     }
   } else {
-    require(segment != "-") { "'-' is not valid at an intermediate position in pointer" }
-    val index = segment.toIntOrNull()?.takeIf { it >= 0 } ?: error("invalid array index: $segment")
+    if (segment == "-") throw MutateAppendTokenMisused("'-' is not valid at an intermediate position in pointer")
+    val index = listIndex(segment, items)
 
     items[index] =
       when (val nested = items[index]) {
         is KpaStruct -> applyToStruct(nested, remainder, element, factory)
         is KpaList -> applyToList(nested, remainder, element, factory)
-        else -> error("cannot navigate into primitive at segment '$segment'")
+        else -> throw MutateThroughNonContainer("cannot navigate into primitive at segment '$segment'")
       }
   }
 
   return factory.withList(items)
 }
 
+private fun listIndex(segment: String, items: List<KpaElement>): Int {
+  val index =
+    segment.toIntOrNull()?.takeIf { it >= 0 } ?: throw MutateListIndexNotInteger("invalid array index: $segment")
+
+  if (index !in items.indices) {
+    throw MutateListIndexOutOfRange("array index out of range: $index in list of size ${items.size}")
+  }
+
+  return index
+}
+
 internal fun removeFromList(list: KpaList, pointer: KPointer, factory: KpaElementFactory): RebuildableKpaList {
   val items = list.toList().toMutableList()
   val (segment, remainder) = pointer.pop()
 
+  if (segment == "-")
+    throw MutateAppendTokenMisused(
+      if (remainder.isRoot) "'-' is not valid for removal"
+      else "'-' is not valid at an intermediate position in pointer"
+    )
+
+  val index = listIndex(segment, items)
+
   if (remainder.isRoot) {
-    require(segment != "-") { "'-' is not valid for removal" }
-    val index = segment.toIntOrNull()?.takeIf { it >= 0 } ?: error("invalid array index: $segment")
     items.removeAt(index)
   } else {
-    require(segment != "-") { "'-' is not valid at an intermediate position in pointer" }
-    val index = segment.toIntOrNull()?.takeIf { it >= 0 } ?: error("invalid array index: $segment")
-
     items[index] =
       when (val nested = items[index]) {
         is KpaStruct -> removeFromStruct(nested, remainder, factory)
         is KpaList -> removeFromList(nested, remainder, factory)
-        else -> error("cannot navigate into primitive at segment '$segment'")
+        else -> throw MutateThroughNonContainer("cannot navigate into primitive at segment '$segment'")
       }
   }
 

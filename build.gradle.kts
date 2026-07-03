@@ -131,7 +131,7 @@ val detektAll by
     config.setFrom("config/detekt/detekt.yml")
     setSource(files(projectDir))
     include("**/*.kt", "**/*.kts")
-    exclude("resources/", "**/build/**", "**/androidDebug/**", "**/commonTest/**", "**/build.gradle.kts")
+    exclude("resources/", "**/build/**", "**/androidDebug/**", "**/commonTest/**", "**/build.gradle.kts", "**/docs/**")
   }
 
 val hostTest by tasks.registering {

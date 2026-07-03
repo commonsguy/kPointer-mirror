@@ -141,7 +141,7 @@
       "fields": { "foo": { "type": "string", "value": "bar" } }
     },
     "pointer": "/foo/nested",
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "resolve-through-primitive" }
   },
   {
     "name": "resolve-tilde-encoded-key",
@@ -155,5 +155,19 @@
     },
     "pointer": "/a~0b",
     "expect": { "type": "element", "element": { "type": "string", "value": "tilde" } }
+  },
+  {
+    "name": "resolve-list-index-not-integer",
+    "description": "A non-integer segment addressing a list is an error.",
+    "document": { "type": "list", "elements": [{ "type": "string", "value": "a" }] },
+    "pointer": "/foo",
+    "expect": { "type": "error", "errorKind": "resolve-list-index-not-integer" }
+  },
+  {
+    "name": "resolve-list-index-out-of-range-absent",
+    "description": "An out-of-range list index resolves to absent (Direction B), not an error.",
+    "document": { "type": "list", "elements": [{ "type": "string", "value": "a" }] },
+    "pointer": "/9",
+    "expect": { "type": "absent" }
   }
 ]

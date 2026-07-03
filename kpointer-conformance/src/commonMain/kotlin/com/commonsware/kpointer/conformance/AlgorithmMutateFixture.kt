@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import dev.drewhamilton.poko.Poko
@@ -23,9 +25,9 @@ import kotlinx.serialization.Serializable
 /**
  * A single algorithm-layer conformance fixture for pointer-based mutation.
  *
- * The runner constructs a [com.commonsware.kpointer.adapter.RebuildableKpaStruct] from [document]
- * using [SimpleElementFactory][com.commonsware.kpointer.adapter.SimpleElementFactory], applies each
- * [AlgorithmMutation] in [mutations] in order, and compares the result to [expect].
+ * The runner constructs a [com.commonsware.kpointer.adapter.RebuildableKpaStruct] from [document] using
+ * [SimpleElementFactory][com.commonsware.kpointer.adapter.SimpleElementFactory], applies each [AlgorithmMutation] in
+ * [mutations] in order, and compares the result to [expect].
  *
  * @param name Unique fixture identifier.
  * @param description Optional human-readable description.
@@ -78,6 +80,13 @@ public sealed interface AlgorithmMutateExpect {
   @SerialName("document")
   public class Document(public val document: SimpleDocElement) : AlgorithmMutateExpect
 
-  /** At least one mutation is expected to throw (e.g. invalid pointer or missing key). */
-  @Serializable @SerialName("error") public object Error : AlgorithmMutateExpect
+  /**
+   * At least one mutation is expected to fail (e.g. invalid pointer or missing key).
+   *
+   * @param errorKind The canonical `errorKind` the failure must match, or `null` to accept any failure.
+   */
+  @Poko
+  @Serializable
+  @SerialName("error")
+  public class Error(public val errorKind: String? = null) : AlgorithmMutateExpect
 }

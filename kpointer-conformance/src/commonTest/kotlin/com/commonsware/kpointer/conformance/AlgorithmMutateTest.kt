@@ -8,9 +8,8 @@ package com.commonsware.kpointer.conformance
 import de.infix.testBalloon.framework.core.testSuite
 
 internal fun loadAlgorithmMutateFixtures(): List<AlgorithmMutateFixture> =
-  ConformanceFixtures.algorithm["mutate"]?.let {
-    AlgorithmMutateConformanceRunner.parseFixtures(it)
-  } ?: error("algorithm/mutate conformance fixtures not found")
+  ConformanceFixtures.algorithm["mutate"]?.let { AlgorithmMutateConformanceRunner.parseFixtures(it) }
+    ?: error("algorithm/mutate conformance fixtures not found")
 
 val AlgorithmMutateConformanceSuite by testSuite {
   loadAlgorithmMutateFixtures().forEach { fx ->
@@ -18,9 +17,7 @@ val AlgorithmMutateConformanceSuite by testSuite {
       when (val result = AlgorithmMutateConformanceRunner.runFixture(fx)) {
         is ConformanceResult.Passed -> Unit
         is ConformanceResult.Failed ->
-          throw AssertionError(
-            "Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}"
-          )
+          throw AssertionError("Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}")
       }
     }
   }

@@ -40,7 +40,7 @@ public operator fun KpaStruct.get(pointer: KPointer): KpaElement? =
       when (val nested = get(base)) {
         is KpaStruct -> nested[remainder]
         is KpaList -> nested[remainder]
-        else -> error("cannot reference $pointer into a primitive")
+        else -> throw ResolveThroughPrimitive("cannot reference $pointer into a primitive")
       }
     }
   }
@@ -62,7 +62,9 @@ internal fun applyToStruct(
         is KpaStruct -> applyToStruct(nested, remainder, element, factory)
         is KpaList -> applyToList(nested, remainder, element, factory)
         else ->
-          error("cannot navigate into ${if (nested != null) nested::class.simpleName else "absent key"} at key '$key'")
+          throw MutateThroughNonContainer(
+            "cannot navigate into ${if (nested != null) nested::class.simpleName else "absent key"} at key '$key'"
+          )
       }
   }
 
@@ -74,7 +76,7 @@ internal fun removeFromStruct(struct: KpaStruct, pointer: KPointer, factory: Kpa
   val (key, remainder) = pointer.pop()
 
   if (remainder.isRoot) {
-    require(key in map) { "key '$key' not found in object" }
+    if (key !in map) throw MutateRemoveAbsent("key '$key' not found in object")
     map.remove(key)
   } else {
     map[key] =
@@ -82,7 +84,9 @@ internal fun removeFromStruct(struct: KpaStruct, pointer: KPointer, factory: Kpa
         is KpaStruct -> removeFromStruct(nested, remainder, factory)
         is KpaList -> removeFromList(nested, remainder, factory)
         else ->
-          error("cannot navigate into ${if (nested != null) nested::class.simpleName else "absent key"} at key '$key'")
+          throw MutateThroughNonContainer(
+            "cannot navigate into ${if (nested != null) nested::class.simpleName else "absent key"} at key '$key'"
+          )
       }
   }
 

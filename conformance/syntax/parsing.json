@@ -197,20 +197,27 @@
     "description": "RFC 6901 strings must start with '/' (or be empty).",
     "input": "no-leading-slash",
     "encoding": "rfc6901",
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "pointer-missing-leading-slash" }
   },
   {
     "name": "error-fragment-no-hash",
     "description": "Fragment strings must start with '#'.",
     "input": "/foo",
     "encoding": "fragment",
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "fragment-missing-hash" }
   },
   {
     "name": "error-dot-notation-empty-segment",
     "description": "Trailing dot in dot notation produces an empty segment and must be rejected.",
     "input": "foo.",
     "encoding": "dotNotation",
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "dot-empty-segment" }
+  },
+  {
+    "name": "error-fragment-malformed-percent-encoding",
+    "description": "A truncated or invalid %XX sequence in a fragment is rejected.",
+    "input": "#%zz",
+    "encoding": "fragment",
+    "expect": { "type": "error", "errorKind": "fragment-malformed-percent-encoding" }
   }
 ]

@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import dev.drewhamilton.poko.Poko
@@ -24,8 +26,8 @@ import kotlinx.serialization.Serializable
  * A single algorithm-layer conformance fixture for pointer resolution.
  *
  * The runner constructs a [com.commonsware.kpointer.adapter.KpaElement] tree from [document] using
- * [SimpleElementFactory][com.commonsware.kpointer.adapter.SimpleElementFactory], resolves [pointer]
- * against it, and compares the result to [expect].
+ * [SimpleElementFactory][com.commonsware.kpointer.adapter.SimpleElementFactory], resolves [pointer] against it, and
+ * compares the result to [expect].
  *
  * @param name Unique fixture identifier.
  * @param description Optional human-readable description.
@@ -60,6 +62,13 @@ public sealed interface AlgorithmResolveExpect {
   /** Resolution returned `null` (the key is absent from the document). */
   @Serializable @SerialName("absent") public object Absent : AlgorithmResolveExpect
 
-  /** Resolution is expected to throw (e.g. navigating through a primitive). */
-  @Serializable @SerialName("error") public object Error : AlgorithmResolveExpect
+  /**
+   * Resolution is expected to fail (e.g. navigating through a primitive).
+   *
+   * @param errorKind The canonical `errorKind` the failure must match, or `null` to accept any failure.
+   */
+  @Poko
+  @Serializable
+  @SerialName("error")
+  public class Error(public val errorKind: String? = null) : AlgorithmResolveExpect
 }

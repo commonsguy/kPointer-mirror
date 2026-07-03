@@ -17,6 +17,7 @@
 package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaStruct
 import com.commonsware.kpointer.adapter.get
@@ -25,9 +26,9 @@ import kotlinx.serialization.json.Json
 /**
  * Runs [AlgorithmResolveFixture]s and reports whether each fixture passes or fails.
  *
- * The runner builds a [com.commonsware.kpointer.adapter.KpaElement] tree from the fixture document
- * using [com.commonsware.kpointer.adapter.SimpleElementFactory], resolves the pointer, and compares
- * the result against the expected [AlgorithmResolveExpect].
+ * The runner builds a [com.commonsware.kpointer.adapter.KpaElement] tree from the fixture document using
+ * [com.commonsware.kpointer.adapter.SimpleElementFactory], resolves the pointer, and compares the result against the
+ * expected [AlgorithmResolveExpect].
  */
 public object AlgorithmResolveConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
@@ -51,7 +52,8 @@ public object AlgorithmResolveConformanceRunner {
         }
       } catch (e: RuntimeException) {
         return when (fixture.expect) {
-          is AlgorithmResolveExpect.Error -> ConformanceResult.Passed(fixture.name)
+          is AlgorithmResolveExpect.Error ->
+            checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KpaAccessError)?.canonicalErrorKind())
           else ->
             ConformanceResult.Failed(
               name = fixture.name,
@@ -62,21 +64,12 @@ public object AlgorithmResolveConformanceRunner {
       }
 
     return when (val expect = fixture.expect) {
-      is AlgorithmResolveExpect.Error ->
-        ConformanceResult.Failed(
-          name = fixture.name,
-          expected = "<error>",
-          actual = result?.toString() ?: "null",
-        )
+      is AlgorithmResolveExpect.Error -> checkErrorKind(fixture.name, expect.errorKind, null)
       is AlgorithmResolveExpect.Absent ->
         if (result == null) {
           ConformanceResult.Passed(fixture.name)
         } else {
-          ConformanceResult.Failed(
-            name = fixture.name,
-            expected = "null (absent)",
-            actual = result.toString(),
-          )
+          ConformanceResult.Failed(name = fixture.name, expected = "null (absent)", actual = result.toString())
         }
       is AlgorithmResolveExpect.Element ->
         if (result != null && expect.element.matches(result)) {
@@ -97,6 +90,5 @@ public object AlgorithmResolveConformanceRunner {
    * @param json The raw JSON text of a fixture file.
    * @return The decoded fixtures.
    */
-  public fun parseFixtures(json: String): List<AlgorithmResolveFixture> =
-    fixtureJson.decodeFromString(json)
+  public fun parseFixtures(json: String): List<AlgorithmResolveFixture> = fixtureJson.decodeFromString(json)
 }

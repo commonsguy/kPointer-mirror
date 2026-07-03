@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import dev.drewhamilton.poko.Poko
@@ -22,11 +24,11 @@ import kotlinx.serialization.Serializable
 /**
  * A single conformance fixture for the relative-pointer compute operation (`KPointer.minus(KPointer)`).
  *
- * The runner parses [from] and [to] as RFC 6901 pointers, computes `from - to`, and compares the
- * result with [expectedRelative].
+ * The runner parses [from] and [to] as RFC 6901 pointers, computes `from - to`, and compares the result with
+ * [expectedRelative].
  *
- * The computed relative pointer satisfies the invariant
- * `(KPointer.fromKPointer(from) + expectedRelative) == RelativePointerResult.Pointer(KPointer.fromKPointer(to))`.
+ * The computed relative pointer satisfies the invariant `(KPointer.fromKPointer(from) + expectedRelative) ==
+ * RelativePointerResult.Pointer(KPointer.fromKPointer(to))`.
  *
  * @param name Unique fixture identifier.
  * @param description Optional human-readable description.

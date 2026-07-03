@@ -17,14 +17,14 @@
 package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.KPointerException
 import kotlinx.serialization.json.Json
 
 /**
  * Runs [SyntaxParseFixture]s and reports whether each fixture passes or fails.
  *
- * Each fixture is self-contained: the runner parses the input string using the specified
- * [SyntaxEncoding], then verifies the resulting [KPointer]'s serialized forms and properties
- * against the expected values.
+ * Each fixture is self-contained: the runner parses the input string using the specified [SyntaxEncoding], then
+ * verifies the resulting [KPointer]'s serialized forms and properties against the expected values.
  */
 public object SyntaxParseConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
@@ -33,8 +33,7 @@ public object SyntaxParseConformanceRunner {
    * Runs a single [SyntaxParseFixture] and returns the outcome.
    *
    * @param fixture The fixture to execute.
-   * @return [ConformanceResult.Passed] when all checked properties match; [ConformanceResult.Failed]
-   *   otherwise.
+   * @return [ConformanceResult.Passed] when all checked properties match; [ConformanceResult.Failed] otherwise.
    */
   public fun runFixture(fixture: SyntaxParseFixture): ConformanceResult {
     val pointer =
@@ -47,7 +46,8 @@ public object SyntaxParseConformanceRunner {
         }
       } catch (e: IllegalArgumentException) {
         return when (fixture.expect) {
-          is SyntaxParseExpect.Error -> ConformanceResult.Passed(fixture.name)
+          is SyntaxParseExpect.Error ->
+            checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KPointerException)?.canonicalErrorKind())
           is SyntaxParseExpect.Success ->
             ConformanceResult.Failed(
               name = fixture.name,
@@ -58,49 +58,45 @@ public object SyntaxParseConformanceRunner {
       }
 
     return when (val expect = fixture.expect) {
-      is SyntaxParseExpect.Error ->
-        ConformanceResult.Failed(
-          name = fixture.name,
-          expected = "<error>",
-          actual = pointer.toString(),
-        )
-      is SyntaxParseExpect.Success -> {
-        val failures = mutableListOf<String>()
+      is SyntaxParseExpect.Error -> checkErrorKind(fixture.name, expect.errorKind, null)
+      is SyntaxParseExpect.Success -> checkSuccess(fixture, expect, pointer)
+    }
+  }
 
-        if (pointer.toString() != expect.rfc6901) {
-          failures.add("toString: expected='${expect.rfc6901}' got='$pointer'")
-        }
+  private fun checkSuccess(
+    fixture: SyntaxParseFixture,
+    expect: SyntaxParseExpect.Success,
+    pointer: KPointer,
+  ): ConformanceResult {
+    val failures = mutableListOf<String>()
 
-        if (pointer.toFragment() != expect.fragment) {
-          failures.add("toFragment: expected='${expect.fragment}' got='${pointer.toFragment()}'")
-        }
+    if (pointer.toString() != expect.rfc6901) {
+      failures.add("toString: expected='${expect.rfc6901}' got='$pointer'")
+    }
 
-        expect.dotNotation?.let { expectedDot ->
-          val actualDot =
-            runCatching { pointer.toDotNotation() }.getOrElse { "<error: ${it.message}>" }
-          if (actualDot != expectedDot) {
-            failures.add("toDotNotation: expected='$expectedDot' got='$actualDot'")
-          }
-        }
+    if (pointer.toFragment() != expect.fragment) {
+      failures.add("toFragment: expected='${expect.fragment}' got='${pointer.toFragment()}'")
+    }
 
-        if (pointer.depth != expect.depth) {
-          failures.add("depth: expected=${expect.depth} got=${pointer.depth}")
-        }
-
-        if (pointer.isRoot != expect.isRoot) {
-          failures.add("isRoot: expected=${expect.isRoot} got=${pointer.isRoot}")
-        }
-
-        if (failures.isEmpty()) {
-          ConformanceResult.Passed(fixture.name)
-        } else {
-          ConformanceResult.Failed(
-            name = fixture.name,
-            expected = "all checks pass",
-            actual = failures.joinToString("; "),
-          )
-        }
+    expect.dotNotation?.let { expectedDot ->
+      val actualDot = runCatching { pointer.toDotNotation() }.getOrElse { "<error: ${it.message}>" }
+      if (actualDot != expectedDot) {
+        failures.add("toDotNotation: expected='$expectedDot' got='$actualDot'")
       }
+    }
+
+    if (pointer.depth != expect.depth) {
+      failures.add("depth: expected=${expect.depth} got=${pointer.depth}")
+    }
+
+    if (pointer.isRoot != expect.isRoot) {
+      failures.add("isRoot: expected=${expect.isRoot} got=${pointer.isRoot}")
+    }
+
+    return if (failures.isEmpty()) {
+      ConformanceResult.Passed(fixture.name)
+    } else {
+      ConformanceResult.Failed(name = fixture.name, expected = "all checks pass", actual = failures.joinToString("; "))
     }
   }
 
@@ -110,6 +106,5 @@ public object SyntaxParseConformanceRunner {
    * @param json The raw JSON text of a fixture file.
    * @return The decoded fixtures.
    */
-  public fun parseFixtures(json: String): List<SyntaxParseFixture> =
-    fixtureJson.decodeFromString(json)
+  public fun parseFixtures(json: String): List<SyntaxParseFixture> = fixtureJson.decodeFromString(json)
 }

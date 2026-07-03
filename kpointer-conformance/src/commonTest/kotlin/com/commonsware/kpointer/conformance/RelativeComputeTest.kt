@@ -8,9 +8,8 @@ package com.commonsware.kpointer.conformance
 import de.infix.testBalloon.framework.core.testSuite
 
 internal fun loadRelativeComputeFixtures(): List<RelativeComputeFixture> =
-  ConformanceFixtures.syntax["relative-compute"]?.let {
-    RelativeComputeConformanceRunner.parseFixtures(it)
-  } ?: error("syntax/relative-compute conformance fixtures not found")
+  ConformanceFixtures.syntax["relative-compute"]?.let { RelativeComputeConformanceRunner.parseFixtures(it) }
+    ?: error("syntax/relative-compute conformance fixtures not found")
 
 val RelativeComputeConformanceSuite by testSuite {
   loadRelativeComputeFixtures().forEach { fx ->
@@ -18,9 +17,7 @@ val RelativeComputeConformanceSuite by testSuite {
       when (val result = RelativeComputeConformanceRunner.runFixture(fx)) {
         is ConformanceResult.Passed -> Unit
         is ConformanceResult.Failed ->
-          throw AssertionError(
-            "Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}"
-          )
+          throw AssertionError("Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}")
       }
     }
   }

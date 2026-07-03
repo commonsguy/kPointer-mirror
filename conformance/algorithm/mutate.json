@@ -231,7 +231,7 @@
       "fields": { "foo": { "type": "string", "value": "bar" } }
     },
     "mutations": [{ "type": "remove", "pointer": "/missing" }],
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "mutate-remove-absent" }
   },
   {
     "name": "error-set-root-pointer",
@@ -243,6 +243,62 @@
     "mutations": [
       { "type": "set", "pointer": "", "value": { "type": "string", "value": "x" } }
     ],
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "mutate-root" }
+  },
+  {
+    "name": "error-remove-root-pointer",
+    "description": "Removing the root element is an error.",
+    "document": {
+      "type": "struct",
+      "fields": { "foo": { "type": "string", "value": "bar" } }
+    },
+    "mutations": [{ "type": "remove", "pointer": "" }],
+    "expect": { "type": "error", "errorKind": "mutate-root" }
+  },
+  {
+    "name": "error-mutate-through-non-container",
+    "description": "Setting through a primitive intermediate value is an error.",
+    "document": {
+      "type": "struct",
+      "fields": { "a": { "type": "string", "value": "x" } }
+    },
+    "mutations": [
+      { "type": "set", "pointer": "/a/b", "value": { "type": "string", "value": "y" } }
+    ],
+    "expect": { "type": "error", "errorKind": "mutate-through-non-container" }
+  },
+  {
+    "name": "error-mutate-list-index-not-integer",
+    "description": "A non-integer segment addressing a list during mutation is an error.",
+    "document": {
+      "type": "struct",
+      "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
+    },
+    "mutations": [
+      { "type": "set", "pointer": "/arr/foo", "value": { "type": "string", "value": "y" } }
+    ],
+    "expect": { "type": "error", "errorKind": "mutate-invalid-list-index" }
+  },
+  {
+    "name": "error-mutate-list-index-out-of-range",
+    "description": "An out-of-range list index during mutation is an error.",
+    "document": {
+      "type": "struct",
+      "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
+    },
+    "mutations": [
+      { "type": "set", "pointer": "/arr/9", "value": { "type": "string", "value": "y" } }
+    ],
+    "expect": { "type": "error", "errorKind": "mutate-invalid-list-index" }
+  },
+  {
+    "name": "error-mutate-append-token-misused",
+    "description": "Using '-' for removal is an error.",
+    "document": {
+      "type": "struct",
+      "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
+    },
+    "mutations": [{ "type": "remove", "pointer": "/arr/-" }],
+    "expect": { "type": "error", "errorKind": "mutate-append-token-misused" }
   }
 ]

@@ -22,8 +22,8 @@ import kotlinx.serialization.json.Json
 /**
  * Runs [RelativeComputeFixture]s and reports whether each fixture passes or fails.
  *
- * Each fixture computes the relative JSON pointer from one absolute pointer to another using the
- * `minus` operator and compares the result to the expected string.
+ * Each fixture computes the relative JSON pointer from one absolute pointer to another using the `minus` operator and
+ * compares the result to the expected string.
  */
 public object RelativeComputeConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
@@ -42,11 +42,7 @@ public object RelativeComputeConformanceRunner {
     return if (actual == fixture.expectedRelative) {
       ConformanceResult.Passed(fixture.name)
     } else {
-      ConformanceResult.Failed(
-        name = fixture.name,
-        expected = fixture.expectedRelative,
-        actual = actual,
-      )
+      ConformanceResult.Failed(name = fixture.name, expected = fixture.expectedRelative, actual = actual)
     }
   }
 
@@ -56,6 +52,5 @@ public object RelativeComputeConformanceRunner {
    * @param json The raw JSON text of a fixture file.
    * @return The decoded fixtures.
    */
-  public fun parseFixtures(json: String): List<RelativeComputeFixture> =
-    fixtureJson.decodeFromString(json)
+  public fun parseFixtures(json: String): List<RelativeComputeFixture> = fixtureJson.decodeFromString(json)
 }

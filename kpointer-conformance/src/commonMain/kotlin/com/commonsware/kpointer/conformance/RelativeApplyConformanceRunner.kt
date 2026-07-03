@@ -17,14 +17,15 @@
 package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.KPointerException
 import com.commonsware.kpointer.RelativePointerResult
 import kotlinx.serialization.json.Json
 
 /**
  * Runs [RelativeApplyFixture]s and reports whether each fixture passes or fails.
  *
- * Each fixture applies a relative JSON pointer string to a base pointer and compares the
- * [RelativePointerResult] against the expected [RelativeApplyResult].
+ * Each fixture applies a relative JSON pointer string to a base pointer and compares the [RelativePointerResult]
+ * against the expected [RelativeApplyResult].
  */
 public object RelativeApplyConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
@@ -42,7 +43,8 @@ public object RelativeApplyConformanceRunner {
         base + fixture.relative
       } catch (e: IllegalArgumentException) {
         return when (fixture.expect) {
-          is RelativeApplyResult.Error -> ConformanceResult.Passed(fixture.name)
+          is RelativeApplyResult.Error ->
+            checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KPointerException)?.canonicalErrorKind())
           else ->
             ConformanceResult.Failed(
               name = fixture.name,
@@ -53,12 +55,7 @@ public object RelativeApplyConformanceRunner {
       }
 
     return when (val expect = fixture.expect) {
-      is RelativeApplyResult.Error ->
-        ConformanceResult.Failed(
-          name = fixture.name,
-          expected = "<error>",
-          actual = result.toString(),
-        )
+      is RelativeApplyResult.Error -> checkErrorKind(fixture.name, expect.errorKind, null)
       is RelativeApplyResult.Pointer -> {
         val actual = (result as? RelativePointerResult.Pointer)?.pointer?.toString()
         if (actual == expect.rfc6901) {
@@ -76,11 +73,7 @@ public object RelativeApplyConformanceRunner {
         if (actual == expect.index) {
           ConformanceResult.Passed(fixture.name)
         } else {
-          ConformanceResult.Failed(
-            name = fixture.name,
-            expected = "Index(${expect.index})",
-            actual = result.toString(),
-          )
+          ConformanceResult.Failed(name = fixture.name, expected = "Index(${expect.index})", actual = result.toString())
         }
       }
       is RelativeApplyResult.Key -> {
@@ -88,11 +81,7 @@ public object RelativeApplyConformanceRunner {
         if (actual == expect.key) {
           ConformanceResult.Passed(fixture.name)
         } else {
-          ConformanceResult.Failed(
-            name = fixture.name,
-            expected = "Key(${expect.key})",
-            actual = result.toString(),
-          )
+          ConformanceResult.Failed(name = fixture.name, expected = "Key(${expect.key})", actual = result.toString())
         }
       }
     }
@@ -104,6 +93,5 @@ public object RelativeApplyConformanceRunner {
    * @param json The raw JSON text of a fixture file.
    * @return The decoded fixtures.
    */
-  public fun parseFixtures(json: String): List<RelativeApplyFixture> =
-    fixtureJson.decodeFromString(json)
+  public fun parseFixtures(json: String): List<RelativeApplyFixture> = fixtureJson.decodeFromString(json)
 }

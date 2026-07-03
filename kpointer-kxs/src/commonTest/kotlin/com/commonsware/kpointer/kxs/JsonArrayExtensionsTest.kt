@@ -65,7 +65,7 @@ val JsonArrayExtensionsSuite by testSuite {
       test("invalid access") { underTest ->
         shouldThrow<IllegalStateException> { underTest[KPointer.from("/thisIsNotAnInteger")] }
         shouldThrow<IllegalStateException> { underTest[KPointer.from("/-1")] }
-        shouldThrow<IndexOutOfBoundsException> { underTest[KPointer.from("/1337")] }
+        underTest[KPointer.from("/1337")] shouldBe null
       }
     }
 }

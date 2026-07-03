@@ -23,6 +23,14 @@ private const val HEX_MASK_LOW = 0xF
 private const val HEX_RADIX = 16
 private const val PERCENT_ESCAPE_LENGTH = 3
 
+private inline fun requireOrThrow(condition: Boolean, exception: () -> IllegalArgumentException) {
+  if (!condition) throw exception()
+}
+
+private fun Char.hexDigitOrThrow(position: Int): Int =
+  digitToIntOrNull(HEX_RADIX)
+    ?: throw FragmentMalformedPercentEncoding("Invalid percent-encoding in fragment at index $position: '$this'")
+
 private fun percentEncodeFragment(pointer: String): String {
   val sb = StringBuilder()
 
@@ -47,17 +55,10 @@ private fun percentDecodeFragment(encoded: String): String {
 
   while (i < encoded.length) {
     if (encoded[i] == '%') {
-      require(i + 2 < encoded.length) { "Truncated percent-encoding in fragment at index $i" }
-      val hi =
-        encoded[i + 1].digitToIntOrNull(HEX_RADIX)
-          ?: throw IllegalArgumentException(
-            "Invalid percent-encoding in fragment at index ${i + 1}: '${encoded[i + 1]}'"
-          )
-      val lo =
-        encoded[i + 2].digitToIntOrNull(HEX_RADIX)
-          ?: throw IllegalArgumentException(
-            "Invalid percent-encoding in fragment at index ${i + 2}: '${encoded[i + 2]}'"
-          )
+      if (i + 2 >= encoded.length)
+        throw FragmentMalformedPercentEncoding("Truncated percent-encoding in fragment at index $i")
+      val hi = encoded[i + 1].hexDigitOrThrow(i + 1)
+      val lo = encoded[i + 2].hexDigitOrThrow(i + 2)
       bytes.add(((hi shl HEX_SHIFT_HIGH) or lo).toByte())
       i += PERCENT_ESCAPE_LENGTH
     } else {
@@ -133,7 +134,8 @@ public value class KPointer internal constructor(private val segments: Immutable
     public fun fromKPointer(path: String): KPointer {
       if (path.isEmpty()) return ROOT
 
-      require(path.startsWith("/")) { "JSON Pointers must be the empty string or start with '/'" }
+      if (!path.startsWith("/"))
+        throw PointerMissingLeadingSlash("JSON Pointers must be the empty string or start with '/'")
 
       return KPointer(path.substring(1).split('/').map { decodeSegment(it) }.toPersistentList())
     }
@@ -184,7 +186,7 @@ public value class KPointer internal constructor(private val segments: Immutable
 
       val body = if (path.startsWith(".")) path.substring(1) else path
       val parts = body.split('.')
-      require(parts.none { it.isEmpty() }) { "Dot pointer must not contain empty segments: '$path'" }
+      if (parts.any { it.isEmpty() }) throw DotEmptySegment("Dot pointer must not contain empty segments: '$path'")
 
       return KPointer(parts.toPersistentList())
     }
@@ -201,7 +203,7 @@ public value class KPointer internal constructor(private val segments: Immutable
      *   sequences, or the resulting pointer string is invalid.
      */
     public fun fromFragment(fragment: String): KPointer {
-      require(fragment.startsWith("#")) { "URI fragment must start with '#', got: $fragment" }
+      if (!fragment.startsWith("#")) throw FragmentMissingHash("URI fragment must start with '#', got: $fragment")
 
       return fromKPointer(percentDecodeFragment(fragment.substring(1)))
     }
@@ -290,26 +292,34 @@ public value class KPointer internal constructor(private val segments: Immutable
    */
   public operator fun plus(other: String): RelativePointerResult {
     val parsed = parseRelativePointer(other)
-    require(parsed.levelsUp <= depth) { "Cannot navigate ${parsed.levelsUp} levels up from a pointer of depth $depth" }
+    requireOrThrow(parsed.levelsUp <= depth) {
+      RelativeLevelsExceedDepth("Cannot navigate ${parsed.levelsUp} levels up from a pointer of depth $depth")
+    }
 
     val afterTraversal = KPointer(segments.subList(0, depth - parsed.levelsUp).toPersistentList())
 
     val afterAdjustment =
       if (parsed.indexAdjustment != 0) {
-        require(!afterTraversal.isRoot) { "Cannot apply index adjustment to the root pointer" }
+        requireOrThrow(!afterTraversal.isRoot) {
+          RelativeAdjustOnRoot("Cannot apply index adjustment to the root pointer")
+        }
         val lastSeg = afterTraversal[afterTraversal.depth - 1]
         val idx =
           lastSeg.toIntOrNull()
-            ?: throw IllegalArgumentException("Index adjustment requires an integer segment, got: '$lastSeg'")
+            ?: throw RelativeAdjustNonInteger("Index adjustment requires an integer segment, got: '$lastSeg'")
         val newIdx = idx + parsed.indexAdjustment
-        require(newIdx >= 0) { "Index adjustment would result in negative index: $newIdx" }
+        requireOrThrow(newIdx >= 0) {
+          RelativeNegativeIndex("Index adjustment would result in negative index: $newIdx")
+        }
         afterTraversal.parent + KPointer(persistentListOf(newIdx.toString()))
       } else {
         afterTraversal
       }
 
     if (parsed.isKey) {
-      require(!afterAdjustment.isRoot) { "Cannot use '#' suffix when resolved pointer is root" }
+      requireOrThrow(!afterAdjustment.isRoot) {
+        RelativeHashOnRoot("Cannot use '#' suffix when resolved pointer is root")
+      }
       val lastSeg = afterAdjustment[afterAdjustment.depth - 1]
       return lastSeg.toIntOrNull()?.takeIf { it >= 0 }?.let { RelativePointerResult.Index(it) }
         ?: RelativePointerResult.Key(lastSeg)
@@ -432,7 +442,8 @@ private fun parseRelativePointerPrefix(rel: String): Pair<Int, Int> {
   val levelStr = rel.substring(0, i)
 
   if (levelStr.length > 1) {
-    require(levelStr[0] != '0') { "Relative JSON Pointer prefix must not have leading zeros: '$rel'" }
+    if (levelStr[0] == '0')
+      throw RelativeMalformedSyntax("Relative JSON Pointer prefix must not have leading zeros: '$rel'")
   }
   val levelsUp =
     levelStr.toIntOrNull() ?: throw IllegalArgumentException("Relative JSON Pointer prefix is too large: '$rel'")
@@ -447,15 +458,17 @@ private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<Int, In
   if (rel[i] == '+' || rel[i] == '-') {
     val sign = if (rel[i] == '+') 1 else -1
     i++
-    require(i < rel.length && rel[i].isDigit()) {
-      "Expected digits after index adjustment sign in relative pointer: '$rel'"
+    requireOrThrow(i < rel.length && rel[i].isDigit()) {
+      RelativeMalformedSyntax("Expected digits after index adjustment sign in relative pointer: '$rel'")
     }
     val adjStart = i
     while (i < rel.length && rel[i].isDigit()) i++
     val adjStr = rel.substring(adjStart, i)
 
     if (adjStr.length > 1) {
-      require(adjStr[0] != '0') { "Index adjustment must not have leading zeros: '$rel'" }
+      requireOrThrow(adjStr[0] != '0') {
+        RelativeMalformedSyntax("Index adjustment must not have leading zeros: '$rel'")
+      }
     }
     indexAdj =
       sign * (adjStr.toIntOrNull() ?: throw IllegalArgumentException("Index adjustment value is too large: '$rel'"))
@@ -465,15 +478,19 @@ private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<Int, In
 }
 
 private fun parseRelativePointer(rel: String): ParsedRelativePointer {
-  require(rel.isNotEmpty()) { "Relative JSON Pointer must not be empty" }
-  require(rel[0].isDigit()) { "Relative JSON Pointer must start with a non-negative integer, got: '$rel'" }
+  requireOrThrow(rel.isNotEmpty()) { RelativeMalformedSyntax("Relative JSON Pointer must not be empty") }
+  requireOrThrow(rel[0].isDigit()) {
+    RelativeMalformedSyntax("Relative JSON Pointer must start with a non-negative integer, got: '$rel'")
+  }
 
   val (levelsUp, i) = parseRelativePointerPrefix(rel)
 
   return when {
     i >= rel.length -> ParsedRelativePointer(levelsUp, 0, KPointer.ROOT, false)
     rel[i] == '#' -> {
-      require(i == rel.length - 1) { "Unexpected characters after '#' in relative pointer: '$rel'" }
+      requireOrThrow(i == rel.length - 1) {
+        RelativeMalformedSyntax("Unexpected characters after '#' in relative pointer: '$rel'")
+      }
       ParsedRelativePointer(levelsUp, 0, KPointer.ROOT, true)
     }
     else -> {
@@ -481,7 +498,9 @@ private fun parseRelativePointer(rel: String): ParsedRelativePointer {
       when {
         nextI >= rel.length -> ParsedRelativePointer(levelsUp, indexAdj, KPointer.ROOT, false)
         rel[nextI] == '#' -> {
-          require(nextI == rel.length - 1) { "Unexpected characters after '#' in relative pointer: '$rel'" }
+          requireOrThrow(nextI == rel.length - 1) {
+            RelativeMalformedSyntax("Unexpected characters after '#' in relative pointer: '$rel'")
+          }
           ParsedRelativePointer(levelsUp, indexAdj, KPointer.ROOT, true)
         }
         rel[nextI] == '/' -> {
@@ -489,7 +508,7 @@ private fun parseRelativePointer(rel: String): ParsedRelativePointer {
           ParsedRelativePointer(levelsUp, indexAdj, suffix, false)
         }
         else ->
-          throw IllegalArgumentException(
+          throw RelativeMalformedSyntax(
             "Expected '/', '#', or end of string in relative pointer at position $nextI: '$rel'"
           )
       }

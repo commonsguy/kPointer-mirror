@@ -48,11 +48,7 @@ val generateConformanceFixtures =
 
     doLast {
       fun String.escapeKotlinString(): String =
-        replace("\\", "\\\\")
-          .replace("\"", "\\\"")
-          .replace("\n", "\\n")
-          .replace("\r", "\\r")
-          .replace("\t", "\\t")
+        replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
 
       fun buildEntries(dir: java.io.File): String {
         if (!dir.exists()) return ""
@@ -68,11 +64,7 @@ val generateConformanceFixtures =
         }
       }
 
-      val out =
-        outputDir
-          .get()
-          .asFile
-          .resolve("com/commonsware/kpointer/conformance/ConformanceFixtures.kt")
+      val out = outputDir.get().asFile.resolve("com/commonsware/kpointer/conformance/ConformanceFixtures.kt")
 
       out.parentFile.mkdirs()
       out.writeText(
@@ -96,8 +88,7 @@ val generateConformanceFixtures =
 kotlin {
   explicitApi = ExplicitApiMode.Strict
 
-  @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-  abiValidation { enabled.set(true) }
+  @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class) abiValidation { enabled.set(true) }
 
   jvm()
 
@@ -167,8 +158,7 @@ dokka {
     skipDeprecated.set(false)
 
     val ref = providers.gradleProperty("DOKKA_REF").orNull ?: "branch/main"
-    val repoUrl =
-      "https://codeberg.org/commonsguy/kPointer/src/$ref/kpointer-conformance/src/commonMain/kotlin"
+    val repoUrl = "https://codeberg.org/commonsguy/kPointer/src/$ref/kpointer-conformance/src/commonMain/kotlin"
 
     sourceLink {
       localDirectory.set(project.file("src/commonMain/kotlin"))
@@ -216,13 +206,7 @@ mavenPublishing {
   }
 }
 
-kover {
-  reports {
-    filters {
-      excludes { annotatedBy("kotlinx.serialization.Serializable") }
-    }
-  }
-}
+kover { reports { filters { excludes { annotatedBy("kotlinx.serialization.Serializable") } } } }
 
 koverGate {
   minLineCoverage = 100

@@ -17,9 +17,7 @@ val SyntaxParseConformanceSuite by testSuite {
       when (val result = SyntaxParseConformanceRunner.runFixture(fx)) {
         is ConformanceResult.Passed -> Unit
         is ConformanceResult.Failed ->
-          throw AssertionError(
-            "Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}"
-          )
+          throw AssertionError("Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}")
       }
     }
   }

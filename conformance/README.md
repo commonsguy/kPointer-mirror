@@ -36,9 +36,48 @@ omit if the concept does not apply to its environment.
 | `key` / `index` | `relative-apply` | ✅ | Key/index result of a `#` query |
 | `element` | `algorithm/resolve` | ✅ | Expected resolved element |
 | `document` | `algorithm/mutate` | ✅ | Expected document after all mutations |
-| `type: "error"` | all | ✅ | Implementation must reject the input; the specific error type is implementation-defined |
+| `type: "error"` | all | ✅ | Implementation must reject the input. The failure's `errorKind` (see [Error kinds](#error-kinds)) is normative output; how it materializes (exception hierarchy, `Result` enum, …) is per-port |
 
 ---
+
+## Error kinds
+
+Every `{ "type": "error", ... }` expectation may carry an `errorKind` — a language-neutral string
+naming *why* the operation failed. `errorKind` is **normative output**: a conforming implementation
+must fail with the named kind. How the kind materializes in a port is unconstrained (a Kotlin
+exception hierarchy, a Rust `Result`/`enum`, a TypeScript tagged error, …). When `errorKind` is
+absent (or `null`) the fixture accepts any failure.
+
+| `errorKind` | Layer | Normative? | Meaning |
+|---|---|---|---|
+| `pointer-missing-leading-slash` | parse | ✅ | RFC 6901 string did not start with `/`. |
+| `fragment-missing-hash` | parse | ✅ | Fragment string did not start with `#`. |
+| `fragment-malformed-percent-encoding` | parse | ✅ | Truncated or invalid `%XX` in a fragment. |
+| `dot-empty-segment` | parse | ⚠️ advisory | Dot-notation produced an empty segment. Skip if dot notation is unsupported. |
+| `relative-malformed-syntax` | relative | ✅ | Relative pointer syntactically malformed (collapses empty, no-leading-digit, leading-zero, bad adjustment, trailing junk). |
+| `relative-levels-exceed-depth` | relative | ✅ | Requested more levels up than the base depth. |
+| `relative-adjust-on-root` | relative | ✅ | Index adjustment applied at the root. |
+| `relative-adjust-non-integer` | relative | ✅ | Index adjustment on a non-integer segment. |
+| `relative-negative-index` | relative | ✅ | Index adjustment produced a negative index. |
+| `relative-hash-on-root` | relative | ✅ | `#` used when the resolved pointer is root. |
+| `resolve-through-primitive` | resolve | ✅ | Navigated through a primitive intermediate value. |
+| `resolve-list-index-not-integer` | resolve | ✅ | Non-integer segment addressing a list. |
+| `mutate-root` | mutate | ✅ | Set or remove targeted the root pointer. |
+| `mutate-remove-absent` | mutate | ✅ | Removed a struct key that is not present. |
+| `mutate-through-non-container` | mutate | ✅ | Navigated into an absent or primitive intermediate. |
+| `mutate-invalid-list-index` | mutate | ✅ | List index is non-integer or out of range. |
+| `mutate-append-token-misused` | mutate | ✅ | `-` used at an intermediate position or for removal. |
+
+**Excluded — numeric overflow.** draft-bhutton-relative-json-pointer-00 declares no maximum for the
+levels-up prefix or the `+N`/`-N` adjustment, so overflow is port-specific: it has no `errorKind`
+and no fixture. A port may choose its own behavior for arbitrarily large numbers.
+
+**Absent vs. error (normative, and easy to get wrong).** A resolution that simply does not find a
+value returns **absent** (`null`/`undefined`), *not* an error. This covers **both** a missing struct
+key **and** an out-of-range list index. Only a *structural* fault is an error: navigating *through* a
+primitive, or addressing a list with a non-integer segment. A port using `map.get()` / `vec.get()`
+(which return an optional) gets the out-of-range-is-absent behavior for free — that is the required
+behavior; the inverse mistake (throwing for a missing key or index) is a conformance failure.
 
 ## Element type system (`SimpleDocElement`)
 
@@ -193,9 +232,10 @@ Tests that an absolute pointer resolves correctly against a document.
 { "type": "error" }
 ```
 
-The distinction between `absent` and `error` is normative: a missing key returns "absent"
-(null/undefined in the host language), while navigating *through* a non-navigable value (a
-string, number, boolean, or null) is an error.
+The distinction between `absent` and `error` is normative — see [Error kinds](#error-kinds) for
+the full rule. In short: a missing struct key **and** an out-of-range list index both return
+"absent" (null/undefined in the host language), while navigating *through* a non-navigable value,
+or addressing a list with a non-integer segment, is an error.
 
 ---
 

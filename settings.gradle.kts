@@ -17,4 +17,11 @@ gradle.allprojects { extra["konan.data.dir"] = settingsDir.resolve(".konan").abs
 
 rootProject.name = "kPointer"
 
-include(":kpointer-adapter", ":kpointer-conformance", ":kpointer-core", ":kpointer-ksoup", ":kpointer-kxs", ":kpointer-yamlkt")
+include(
+  ":kpointer-adapter",
+  ":kpointer-conformance",
+  ":kpointer-core",
+  ":kpointer-ksoup",
+  ":kpointer-kxs",
+  ":kpointer-yamlkt",
+)

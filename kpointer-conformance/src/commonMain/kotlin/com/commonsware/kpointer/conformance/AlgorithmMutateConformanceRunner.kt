@@ -17,6 +17,7 @@
 package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.KpaStruct
 import com.commonsware.kpointer.adapter.RebuildableKpaStruct
 import com.commonsware.kpointer.adapter.mutate
@@ -26,8 +27,8 @@ import kotlinx.serialization.json.Json
  * Runs [AlgorithmMutateFixture]s and reports whether each fixture passes or fails.
  *
  * The runner builds a [RebuildableKpaStruct] from the fixture document using
- * [com.commonsware.kpointer.adapter.SimpleElementFactory], applies each mutation in sequence, and
- * compares the final document against the expected [AlgorithmMutateExpect].
+ * [com.commonsware.kpointer.adapter.SimpleElementFactory], applies each mutation in sequence, and compares the final
+ * document against the expected [AlgorithmMutateExpect].
  */
 public object AlgorithmMutateConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
@@ -36,10 +37,9 @@ public object AlgorithmMutateConformanceRunner {
    * Runs a single [AlgorithmMutateFixture] and returns the outcome.
    *
    * @param fixture The fixture to execute.
-   * @return [ConformanceResult.Passed] when the mutated document matches; [ConformanceResult.Failed]
-   *   otherwise.
+   * @return [ConformanceResult.Passed] when the mutated document matches; [ConformanceResult.Failed] otherwise.
    */
-  @Suppress("detekt:TooGenericExceptionCaught")
+  @Suppress("detekt:ReturnCount", "detekt:TooGenericExceptionCaught")
   public fun runFixture(fixture: AlgorithmMutateFixture): ConformanceResult {
     val root = fixture.document.toKpaElement()
     val initial =
@@ -70,24 +70,16 @@ public object AlgorithmMutateConformanceRunner {
           }
         } catch (e: RuntimeException) {
           return when (fixture.expect) {
-            is AlgorithmMutateExpect.Error -> ConformanceResult.Passed(fixture.name)
+            is AlgorithmMutateExpect.Error ->
+              checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KpaAccessError)?.canonicalErrorKind())
             else ->
-              ConformanceResult.Failed(
-                name = fixture.name,
-                expected = "success",
-                actual = "<error: ${e.message}>",
-              )
+              ConformanceResult.Failed(name = fixture.name, expected = "success", actual = "<error: ${e.message}>")
           }
         }
     }
 
     return when (val expect = fixture.expect) {
-      is AlgorithmMutateExpect.Error ->
-        ConformanceResult.Failed(
-          name = fixture.name,
-          expected = "<error>",
-          actual = current.toString(),
-        )
+      is AlgorithmMutateExpect.Error -> checkErrorKind(fixture.name, expect.errorKind, null)
       is AlgorithmMutateExpect.Document ->
         if (expect.document.matches(current)) {
           ConformanceResult.Passed(fixture.name)
@@ -107,6 +99,5 @@ public object AlgorithmMutateConformanceRunner {
    * @param json The raw JSON text of a fixture file.
    * @return The decoded fixtures.
    */
-  public fun parseFixtures(json: String): List<AlgorithmMutateFixture> =
-    fixtureJson.decodeFromString(json)
+  public fun parseFixtures(json: String): List<AlgorithmMutateFixture> = fixtureJson.decodeFromString(json)
 }

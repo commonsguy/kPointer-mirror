@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.adapter.KpaElement
@@ -26,14 +28,13 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Adapter-neutral document node used to express input documents and expected values in algorithm
- * conformance fixtures.
+ * Adapter-neutral document node used to express input documents and expected values in algorithm conformance fixtures.
  *
- * Each subtype corresponds to one JSON value kind. Fixtures encode documents using the `"type"`
- * discriminator field, e.g. `{"type": "string", "value": "hello"}`.
+ * Each subtype corresponds to one JSON value kind. Fixtures encode documents using the `"type"` discriminator field,
+ * e.g. `{"type": "string", "value": "hello"}`.
  *
- * Use [toKpaElement] to convert to a [KpaElement] backed by [SimpleElementFactory], and [matches]
- * to check whether a [KpaElement] is structurally equal to this element.
+ * Use [toKpaElement] to convert to a [KpaElement] backed by [SimpleElementFactory], and [matches] to check whether a
+ * [KpaElement] is structurally equal to this element.
  */
 @Serializable
 public sealed interface SimpleDocElement {
@@ -42,43 +43,30 @@ public sealed interface SimpleDocElement {
    *
    * @param value The string content.
    */
-  @Poko
-  @Serializable
-  @SerialName("string")
-  public class StringElement(public val value: String) : SimpleDocElement
+  @Poko @Serializable @SerialName("string") public class StringElement(public val value: String) : SimpleDocElement
 
   /**
    * A boolean leaf value.
    *
    * @param value The boolean content.
    */
-  @Poko
-  @Serializable
-  @SerialName("boolean")
-  public class BooleanElement(public val value: Boolean) : SimpleDocElement
+  @Poko @Serializable @SerialName("boolean") public class BooleanElement(public val value: Boolean) : SimpleDocElement
 
   /**
    * An integer (long) leaf value.
    *
    * @param value The long content.
    */
-  @Poko
-  @Serializable
-  @SerialName("long")
-  public class LongElement(public val value: Long) : SimpleDocElement
+  @Poko @Serializable @SerialName("long") public class LongElement(public val value: Long) : SimpleDocElement
 
   /**
    * A floating-point (double) leaf value.
    *
-   * Use only when the value has a fractional component; use [LongElement] for integers to avoid
-   * round-trip ambiguity.
+   * Use only when the value has a fractional component; use [LongElement] for integers to avoid round-trip ambiguity.
    *
    * @param value The double content.
    */
-  @Poko
-  @Serializable
-  @SerialName("double")
-  public class DoubleElement(public val value: Double) : SimpleDocElement
+  @Poko @Serializable @SerialName("double") public class DoubleElement(public val value: Double) : SimpleDocElement
 
   /** A JSON null leaf value. */
   @Serializable @SerialName("null") public object NullElement : SimpleDocElement
@@ -125,8 +113,8 @@ public fun SimpleDocElement.toKpaElement(): KpaElement =
 /**
  * Returns `true` if [element] is structurally equal to this [SimpleDocElement].
  *
- * Primitives are compared by type and value. Structs require identical key sets with recursively
- * equal values. Lists require identical lengths with recursively equal elements.
+ * Primitives are compared by type and value. Structs require identical key sets with recursively equal values. Lists
+ * require identical lengths with recursively equal elements.
  *
  * @param element The [KpaElement] to test.
  * @return `true` when [element] matches this document element.

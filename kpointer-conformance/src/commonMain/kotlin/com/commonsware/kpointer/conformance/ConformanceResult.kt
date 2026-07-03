@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import dev.drewhamilton.poko.Poko
@@ -38,9 +40,6 @@ public sealed interface ConformanceResult {
    * @param actual A human-readable description of the actual outcome.
    */
   @Poko
-  public class Failed(
-    override val name: String,
-    public val expected: String,
-    public val actual: String,
-  ) : ConformanceResult
+  public class Failed(override val name: String, public val expected: String, public val actual: String) :
+    ConformanceResult
 }

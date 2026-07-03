@@ -163,7 +163,8 @@ public fun KpaStruct.listAt(path: String): KpaList? = listAt(KPointer.from(path)
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The string value at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.stringAt(pointer: KPointer): String? = (this[pointer] as? KpaPrimitive)?.stringOrNull
 
@@ -173,7 +174,8 @@ public fun KpaList.stringAt(pointer: KPointer): String? = (this[pointer] as? Kpa
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The string value at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.stringAt(path: String): String? = stringAt(KPointer.from(path))
 
@@ -182,7 +184,8 @@ public fun KpaList.stringAt(path: String): String? = stringAt(KPointer.from(path
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The boolean value at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.booleanAt(pointer: KPointer): Boolean? = (this[pointer] as? KpaPrimitive)?.booleanOrNull
 
@@ -192,7 +195,8 @@ public fun KpaList.booleanAt(pointer: KPointer): Boolean? = (this[pointer] as? K
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The boolean value at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.booleanAt(path: String): Boolean? = booleanAt(KPointer.from(path))
 
@@ -202,7 +206,8 @@ public fun KpaList.booleanAt(path: String): Boolean? = booleanAt(KPointer.from(p
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The long value at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.longAt(pointer: KPointer): Long? = (this[pointer] as? KpaPrimitive)?.longOrNull
 
@@ -213,7 +218,8 @@ public fun KpaList.longAt(pointer: KPointer): Long? = (this[pointer] as? KpaPrim
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The long value at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.longAt(path: String): Long? = longAt(KPointer.from(path))
 
@@ -223,7 +229,8 @@ public fun KpaList.longAt(path: String): Long? = longAt(KPointer.from(path))
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The double value at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.doubleAt(pointer: KPointer): Double? = (this[pointer] as? KpaPrimitive)?.doubleOrNull
 
@@ -234,7 +241,8 @@ public fun KpaList.doubleAt(pointer: KPointer): Double? = (this[pointer] as? Kpa
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The double value at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.doubleAt(path: String): Double? = doubleAt(KPointer.from(path))
 
@@ -243,7 +251,8 @@ public fun KpaList.doubleAt(path: String): Double? = doubleAt(KPointer.from(path
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The [KpaPrimitive] at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.primitiveAt(pointer: KPointer): KpaPrimitive? = this[pointer] as? KpaPrimitive
 
@@ -254,7 +263,8 @@ public fun KpaList.primitiveAt(pointer: KPointer): KpaPrimitive? = this[pointer]
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The [KpaPrimitive] at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.primitiveAt(path: String): KpaPrimitive? = primitiveAt(KPointer.from(path))
 
@@ -263,7 +273,8 @@ public fun KpaList.primitiveAt(path: String): KpaPrimitive? = primitiveAt(KPoint
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The [KpaStruct] at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.structAt(pointer: KPointer): KpaStruct? = this[pointer] as? KpaStruct
 
@@ -273,7 +284,8 @@ public fun KpaList.structAt(pointer: KPointer): KpaStruct? = this[pointer] as? K
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The [KpaStruct] at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.structAt(path: String): KpaStruct? = structAt(KPointer.from(path))
 
@@ -282,7 +294,8 @@ public fun KpaList.structAt(path: String): KpaStruct? = structAt(KPointer.from(p
  *
  * @param pointer The [KPointer] identifying the value to retrieve.
  * @return The [KpaList] at the specified path, or `null`.
- * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @receiver The [KpaList] to traverse. * @throws IllegalStateException if an intermediate segment lands on a
+ *   [KpaPrimitive].
  */
 public fun KpaList.listAt(pointer: KPointer): KpaList? = this[pointer] as? KpaList
 
@@ -292,6 +305,7 @@ public fun KpaList.listAt(pointer: KPointer): KpaList? = this[pointer] as? KpaLi
  * @param path A pointer string (RFC 6901, fragment, or dot-notation, dispatched by prefix).
  * @return The [KpaList] at the specified path, or `null`.
  * @receiver The [KpaList] to traverse.
- * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an intermediate segment lands on a [KpaPrimitive].
+ * @throws IllegalArgumentException if [path] is not a valid pointer string. * @throws IllegalStateException if an
+ *   intermediate segment lands on a [KpaPrimitive].
  */
 public fun KpaList.listAt(path: String): KpaList? = listAt(KPointer.from(path))

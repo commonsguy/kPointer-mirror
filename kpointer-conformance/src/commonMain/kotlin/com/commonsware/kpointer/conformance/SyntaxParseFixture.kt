@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import dev.drewhamilton.poko.Poko
@@ -23,8 +25,8 @@ import kotlinx.serialization.Serializable
 /**
  * A single syntax-layer parsing conformance fixture.
  *
- * Each fixture specifies a pointer string, the [SyntaxEncoding] to parse it with, and the
- * [SyntaxParseExpect] describing the expected outcome.
+ * Each fixture specifies a pointer string, the [SyntaxEncoding] to parse it with, and the [SyntaxParseExpect]
+ * describing the expected outcome.
  *
  * @param name Unique fixture identifier.
  * @param description Optional human-readable description.
@@ -42,9 +44,7 @@ public class SyntaxParseFixture(
   public val expect: SyntaxParseExpect,
 )
 
-/**
- * The encoding used to parse a pointer string in a [SyntaxParseFixture].
- */
+/** The encoding used to parse a pointer string in a [SyntaxParseFixture]. */
 @Serializable
 public enum class SyntaxEncoding {
   /** Strict RFC 6901 format: empty string or a string starting with `/`. */
@@ -68,8 +68,8 @@ public sealed interface SyntaxParseExpect {
    *
    * @param rfc6901 The expected result of [com.commonsware.kpointer.KPointer.toString].
    * @param fragment The expected result of [com.commonsware.kpointer.KPointer.toFragment].
-   * @param dotNotation The expected result of [com.commonsware.kpointer.KPointer.toDotNotation],
-   *   or `null` to skip this check (e.g. when a segment contains a literal dot).
+   * @param dotNotation The expected result of [com.commonsware.kpointer.KPointer.toDotNotation], or `null` to skip this
+   *   check (e.g. when a segment contains a literal dot).
    * @param depth The expected [com.commonsware.kpointer.KPointer.depth].
    * @param isRoot The expected [com.commonsware.kpointer.KPointer.isRoot].
    */
@@ -84,6 +84,10 @@ public sealed interface SyntaxParseExpect {
     public val isRoot: Boolean,
   ) : SyntaxParseExpect
 
-  /** Parsing is expected to throw an [IllegalArgumentException]. */
-  @Serializable @SerialName("error") public object Error : SyntaxParseExpect
+  /**
+   * Parsing is expected to fail.
+   *
+   * @param errorKind The canonical `errorKind` the failure must match, or `null` to accept any failure.
+   */
+  @Poko @Serializable @SerialName("error") public class Error(public val errorKind: String? = null) : SyntaxParseExpect
 }

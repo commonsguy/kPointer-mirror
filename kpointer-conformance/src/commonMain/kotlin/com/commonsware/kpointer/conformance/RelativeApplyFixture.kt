@@ -14,6 +14,8 @@
  limitations under the License.
 */
 
+@file:Suppress("detekt:LibraryEntitiesShouldNotBePublic")
+
 package com.commonsware.kpointer.conformance
 
 import dev.drewhamilton.poko.Poko
@@ -23,8 +25,8 @@ import kotlinx.serialization.Serializable
 /**
  * A single conformance fixture for the relative-pointer apply operation (`KPointer.plus(String)`).
  *
- * The runner parses [base] as an RFC 6901 pointer, applies [relative] to it, and compares the
- * [RelativeApplyResult] with [expect].
+ * The runner parses [base] as an RFC 6901 pointer, applies [relative] to it, and compares the [RelativeApplyResult]
+ * with [expect].
  *
  * @param name Unique fixture identifier.
  * @param description Optional human-readable description.
@@ -50,20 +52,14 @@ public sealed interface RelativeApplyResult {
    *
    * @param rfc6901 The expected RFC 6901 string of the resolved [com.commonsware.kpointer.KPointer].
    */
-  @Poko
-  @Serializable
-  @SerialName("pointer")
-  public class Pointer(public val rfc6901: String) : RelativeApplyResult
+  @Poko @Serializable @SerialName("pointer") public class Pointer(public val rfc6901: String) : RelativeApplyResult
 
   /**
    * The result is an array index (relative pointer ended with `#` at an integer segment).
    *
    * @param index The expected zero-based array index.
    */
-  @Poko
-  @Serializable
-  @SerialName("index")
-  public class Index(public val index: Int) : RelativeApplyResult
+  @Poko @Serializable @SerialName("index") public class Index(public val index: Int) : RelativeApplyResult
 
   /**
    * The result is an object member key (relative pointer ended with `#` at a non-integer segment).
@@ -72,6 +68,13 @@ public sealed interface RelativeApplyResult {
    */
   @Poko @Serializable @SerialName("key") public class Key(public val key: String) : RelativeApplyResult
 
-  /** Applying the relative pointer is expected to throw an [IllegalArgumentException]. */
-  @Serializable @SerialName("error") public object Error : RelativeApplyResult
+  /**
+   * Applying the relative pointer is expected to fail.
+   *
+   * @param errorKind The canonical `errorKind` the failure must match, or `null` to accept any failure.
+   */
+  @Poko
+  @Serializable
+  @SerialName("error")
+  public class Error(public val errorKind: String? = null) : RelativeApplyResult
 }

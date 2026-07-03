@@ -36,7 +36,7 @@ public class KpaListMutationScope internal constructor(private val original: Reb
   private var current: RebuildableKpaList = original
 
   private fun set(pointer: KPointer, element: KpaElement) {
-    require(!pointer.isRoot) { "cannot apply a mutation to the root pointer" }
+    if (pointer.isRoot) throw MutateRoot("cannot apply a mutation to the root pointer")
     current = applyToList(current, pointer, element, original.factory)
   }
 
@@ -53,7 +53,7 @@ public class KpaListMutationScope internal constructor(private val original: Reb
    * @param pointer The [KPointer] to the element to remove.
    */
   public fun remove(pointer: KPointer) {
-    require(!pointer.isRoot) { "cannot remove the root element" }
+    if (pointer.isRoot) throw MutateRoot("cannot remove the root element")
     current = removeFromList(current, pointer, original.factory)
   }
 

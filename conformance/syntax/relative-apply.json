@@ -67,13 +67,41 @@
     "description": "Requesting more levels up than the pointer depth is an error.",
     "base": "/a",
     "relative": "5",
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "relative-levels-exceed-depth" }
   },
   {
     "name": "error-hash-at-root",
     "description": "Using # when the traversed pointer is root is an error.",
     "base": "/a",
     "relative": "1#",
-    "expect": { "type": "error" }
+    "expect": { "type": "error", "errorKind": "relative-hash-on-root" }
+  },
+  {
+    "name": "error-relative-malformed-syntax",
+    "description": "A relative pointer not starting with a non-negative integer is malformed.",
+    "base": "/a",
+    "relative": "x",
+    "expect": { "type": "error", "errorKind": "relative-malformed-syntax" }
+  },
+  {
+    "name": "error-relative-adjust-on-root",
+    "description": "An index adjustment when the traversed pointer is root is an error.",
+    "base": "/a",
+    "relative": "1+1",
+    "expect": { "type": "error", "errorKind": "relative-adjust-on-root" }
+  },
+  {
+    "name": "error-relative-adjust-non-integer",
+    "description": "An index adjustment on a non-integer segment is an error.",
+    "base": "/foo",
+    "relative": "0+1",
+    "expect": { "type": "error", "errorKind": "relative-adjust-non-integer" }
+  },
+  {
+    "name": "error-relative-negative-index",
+    "description": "An index adjustment producing a negative index is an error.",
+    "base": "/3",
+    "relative": "0-5",
+    "expect": { "type": "error", "errorKind": "relative-negative-index" }
   }
 ]
