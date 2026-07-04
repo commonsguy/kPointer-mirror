@@ -53,6 +53,32 @@ Because a list arises only from *repeated* sibling tags, the shape at a key is d
 several. When you want a list regardless of the child count, use the
 [`=children:` accessor](#shape-stable-child-lists).
 
+```xml
+<!-- one item child → struct -->
+<list><item id="a"/></list>
+
+<!-- two item children → list -->
+<list><item id="a"/><item id="b"/></list>
+```
+
+```kotlin
+val one = Ksoup.parseXml("<list><item id=\"a\"/></list>")
+val two = Ksoup.parseXml("<list><item id=\"a\"/><item id=\"b\"/></list>")
+
+one.structAt("/list/item")         // KpaStruct — the single <item>
+one.listAt("/list/item")           // null — it's a struct, not a list
+
+two.listAt("/list/item")           // KpaList of size 2
+two.structAt("/list/item")         // null — it's a list, not a struct
+```
+
+When the cardinality is not fixed by your schema, `=children:` gives a stable `KpaList` regardless:
+
+```kotlin
+one.listAt("/list/=children:item")   // KpaList of size 1
+two.listAt("/list/=children:item")   // KpaList of size 2
+```
+
 ## `=`-prefixed synthetic accessors
 
 A path segment beginning with `=` is a reserved synthetic accessor, not an attribute or child tag
