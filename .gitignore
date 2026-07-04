@@ -18,3 +18,6 @@ xcuserdata
 /pub_docs
 /docs/iverson/
 /RELEASING.md
+/site/site/
+/site/.cache/
+/site/docs/api/

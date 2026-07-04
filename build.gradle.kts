@@ -69,7 +69,10 @@ dependencies {
   kover(project(":kpointer-yamlkt"))
 }
 
-val docVersionDir = rootProject.layout.projectDirectory.dir("documentation/version/${libs.versions.kpointer.get()}")
+// The Dokka publication is emitted into the Zensical site under site/docs/api, so `zensical build`
+// copies it into the generated site at /api/ rather than the API docs *being* the whole site.
+// This directory is generated (git-ignored); it is rebuilt by dokkaGeneratePublicationHtml.
+val apiDocsDir = rootProject.layout.projectDirectory.dir("site/docs/api")
 val docArchiveDir = rootProject.layout.projectDirectory.dir("documentation/archive/${libs.versions.kpointer.get()}")
 
 dokka {
@@ -82,14 +85,14 @@ dokka {
 }
 
 tasks.named("dokkaGeneratePublicationHtml", org.jetbrains.dokka.gradle.tasks.DokkaGeneratePublicationTask::class) {
-  outputDirectory.set(docVersionDir)
+  outputDirectory.set(apiDocsDir)
 }
 
 val publishDokkaArchive by
   tasks.registering(Copy::class) {
     description = "Copy the freshly generated Dokka publication into the committed archive directory"
     dependsOn("dokkaGeneratePublicationHtml")
-    from(docVersionDir)
+    from(apiDocsDir)
     into(docArchiveDir)
   }
 

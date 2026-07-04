@@ -1,0 +1,81 @@
+# Release History
+
+This page mirrors the project [`CHANGELOG.md`](https://codeberg.org/commonsguy/kpointer/src/branch/main/CHANGELOG.md).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres
+to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## Unreleased
+
+### Added
+
+- **Portable conformance testing across the reference modules.** `kpointer-core` now drives its own
+  tests from the portable `conformance/syntax/*` fixtures, and `kpointer-adapter` from
+  `conformance/algorithm/*`, each against its own public API. A green 100% koverGate on either module
+  is therefore a proxy for "every branch is exercised by a portable fixture." The `:kpointer-conformance`
+  module has been retired; its syntax/relative tests were already covered by `:kpointer-core`.
+- **Public canonical error mapping.** The mapping from `KPointerException` subtypes (in
+  `kpointer-core`) and `KpaAccessError` subtypes (in `kpointer-adapter`) to canonical `errorKind`
+  strings is now public API as `canonicalErrorKind()`, reused by the conformance runners.
+- **Typed error taxonomy for conformance.** A sealed `KPointerException` family (parse/relative) and
+  a sealed `KpaAccessError` family (resolve/mutate), each subtype extending the standard-library
+  exception it replaces so existing `catch` sites are unaffected. Conformance fixtures gain a
+  normative `errorKind` on every `error` expectation. `KpaList.get(pointer)` now returns `null`
+  (absent) for an out-of-range index, matching `KpaStruct.get`.
+- **`RebuildableKpaStruct` / `RebuildableKpaList` interfaces**, each extending their read-only
+  counterpart with a `factory` property. The `mutate {}` DSL now targets these interfaces, so calling
+  `.mutate {}` on a read-only adapter (e.g. a ksoup adapter) is a **compile error** rather than a
+  silent runtime mistake. Mutation-capable families (kxs, yamlkt) implement them; read-only ksoup
+  implements the plain read interfaces.
+- **Shared abstractions for adapter implementors**: `BackedKpaElement<B>` (single `backing` property
+  plus a `requireBacking<B>()` unwrapper), `AbstractKpaList<E>` and `AbstractKpaStructMap<E>`
+  (delegate the read members to a backing collection), and `StringKpaPrimitive` (fixes all type flags
+  to the string case). See [Writing a Custom Adapter](usage/custom-adapters.md#reducing-boilerplate).
+- **Typed read-access extensions** for `KpaStruct` and `KpaList`: `stringAt`, `booleanAt`, `longAt`,
+  `doubleAt`, `primitiveAt`, `structAt`, and `listAt`, each accepting a `KPointer` or a `String` path
+  and returning the typed value or `null` on absence/shape mismatch.
+- **`kpointer-ksoup` synthetic accessors.** An `=`-prefixed path-segment syntax for reaching text and
+  markup (`=ownText`, `=text`, `=wholeText`, `=wholeOwnText`, `=html`, `=outerHtml`), forcing a child
+  element (`=child:NAME`), and a shape-stable child list (`=children:NAME`), each with matching
+  `…At` extensions. Synthetic keys are resolvable by navigation but are not listed in `keys` /
+  `toMap()`. See [Working with XML and HTML](usage/xml-html.md#-prefixed-synthetic-accessors).
+- **New `kpointer-ksoup` module**: read-only adapters exposing KSoup HTML/XML documents as
+  pointer-addressable `KpaStruct` trees. Elements map to structs keyed by attribute names and distinct
+  child tag names; attributes win on a clash; a repeated child tag becomes a `KpaList`. Text nodes and
+  mutation are not supported in this release. Targets JVM, Android, iOS, Linux x64, and JS.
+
+### Changed
+
+- `KpaStruct` / `KpaList` no longer declare `factory`; it moved to the `Rebuildable*` sub-interfaces.
+  The internal mutation helpers now thread the factory from the root, so nested elements need not be
+  rebuildable. `Rebuildable*.mutate` now returns the `Rebuildable*` type, enabling chained mutations
+  without a cast.
+- `kpointer-kxs` and `kpointer-yamlkt` adapter classes now implement the `Rebuildable*` interfaces and
+  extend the shared `Abstract*` base classes, removing duplicated delegation boilerplate; their
+  `toJsonElement()` / `toYamlElement()` conversions collapse to a single `requireBacking(...)` call.
+- `kpointer-ksoup` adapters now implement the plain read interfaces and its string-only primitives
+  extend `StringKpaPrimitive`; calling `.mutate {}` on a ksoup adapter is now a compile error.
+
+## 0.2.0 — 2026-06-15
+
+### Added
+
+- `KpaPrimitive` gained typed accessors (`isString`, `isBoolean`, `isNumber`, `isNull`,
+  `stringOrNull`, `booleanOrNull`, `doubleOrNull`, `longOrNull`) and `renderedString()` for inspecting
+  and unwrapping leaf values without depending on a concrete adapter type.
+- New `kpointer-yamlkt` module: adapters for [YamlKt](https://github.com/him188/yamlkt) `YamlMap`,
+  `YamlList`, and `YamlPrimitive`, enabling read and mutation via JSON Pointer. Primitive typing
+  follows the YAML 1.2 core schema; non-literal map keys are filtered from pointer addressing. Targets
+  JVM, Android, iOS, Linux x64, and JS — not wasmJs (YamlKt publishes no wasmJs artifact).
+
+### Changed
+
+- `YamlPrimitiveAdapter` now derives `isNumber`, `doubleOrNull`, and `longOrNull` from a single
+  `numericLiteralContent` helper — an internal change that preserves all observable semantics and lets
+  `:kpointer-yamlkt` clear the 100% coverage gate.
+
+## 0.1.0 — 2026-06-14
+
+### Added
+
+Initial release, after migration from the original
+[cw-json](https://codeberg.org/commonsguy/cw-json) project.
