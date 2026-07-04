@@ -90,6 +90,5 @@ hold regardless of how permissive your integer parser is.
 4. **Mutate** (`algorithm/mutate.json`) — non-destructive set/remove, rebuilding containers.
 
 Wire each fixture file into your test framework as you go, keyed on the fixture `name`. When all five
-files are green — and you have added your own cases for the
-[landmines the suite does not yet cover](index.md#coverage-matrix-the-json-pointer-landmines) — you
-have a faithful workalike.
+files are green you have a faithful workalike. The [coverage matrix](index.md#coverage-matrix--rfc-6901-edge-cases)
+maps every RFC 6901 edge case to the fixture that covers it.

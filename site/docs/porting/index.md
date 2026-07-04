@@ -49,11 +49,25 @@ must fail with the named kind. *How* the failure materializes is unconstrained, 
 hierarchy, a Rust `Result`/`enum`, or a TypeScript tagged error. When `errorKind` is absent or `null`,
 the fixture accepts any failure.
 
-The kinds span the parse, relative, resolve, and mutate layers — for example
-`pointer-missing-leading-slash`, `relative-levels-exceed-depth`, `resolve-through-primitive`,
-`mutate-remove-absent`, `mutate-append-token-misused`. The
-[`conformance/README.md`](https://codeberg.org/commonsguy/kpointer/src/branch/main/conformance/README.md#error-kinds)
-lists the full table.
+| `errorKind` | Layer | Normative? | Meaning |
+|-------------|-------|:----------:|---------|
+| `pointer-missing-leading-slash` | parse | ✅ | RFC 6901 string did not start with `/` |
+| `fragment-missing-hash` | parse | ✅ | Fragment string did not start with `#` |
+| `fragment-malformed-percent-encoding` | parse | ✅ | Truncated or invalid `%XX` in a fragment |
+| `dot-empty-segment` | parse | ⚠️ advisory | Dot-notation produced an empty segment; skip if dot-notation is unsupported |
+| `relative-malformed-syntax` | relative | ✅ | Relative pointer syntactically malformed (empty, no leading digit, leading zero, bad adjustment, trailing junk) |
+| `relative-levels-exceed-depth` | relative | ✅ | Requested more levels up than the base depth |
+| `relative-adjust-on-root` | relative | ✅ | Index adjustment applied at the root |
+| `relative-adjust-non-integer` | relative | ✅ | Index adjustment on a non-integer segment |
+| `relative-negative-index` | relative | ✅ | Index adjustment produced a negative index |
+| `relative-hash-on-root` | relative | ✅ | `#` used when the resolved pointer is root |
+| `resolve-through-primitive` | resolve | ✅ | Navigated through a primitive intermediate value |
+| `resolve-list-index-not-integer` | resolve | ✅ | Non-integer segment addressing a list |
+| `mutate-root` | mutate | ✅ | Set or remove targeted the root pointer |
+| `mutate-remove-absent` | mutate | ✅ | Removed a struct key that is not present |
+| `mutate-through-non-container` | mutate | ✅ | Navigated into an absent or primitive intermediate |
+| `mutate-invalid-list-index` | mutate | ✅ | List index is non-integer or out of range |
+| `mutate-append-token-misused` | mutate | ✅ | `-` used at an intermediate position or for removal |
 
 !!! note "Numeric overflow is deliberately unspecified"
 
@@ -75,8 +89,19 @@ Missing items are treated more gently than are trying to do the impossible:
 
 Algorithm-layer fixtures represent document nodes as typed objects rather than raw JSON, because raw
 JSON cannot distinguish `42` (integer) from `42.0` (float), nor null-vs-absent. Every element carries
-a `"type"` discriminator: `string`, `boolean`, `long`, `double`, `null`, `struct`, or `list`. The
-explicit `long`-vs-`double` split lets single-numeric-type languages (JavaScript, AssemblyScript)
+a `"type"` discriminator:
+
+| `type` | Additional fields | Description |
+|--------|-------------------|-------------|
+| `"string"` | `"value": <string>` | A UTF-8 string value |
+| `"boolean"` | `"value": <boolean>` | A boolean value |
+| `"long"` | `"value": <integer>` | A 64-bit signed integer |
+| `"double"` | `"value": <number>` | A 64-bit IEEE 754 floating-point value |
+| `"null"` | _(none)_ | An explicit null value |
+| `"struct"` | `"fields": { <key>: <element> }` | An object / map of named elements |
+| `"list"` | `"elements": [ <element>, … ]` | An ordered list of elements |
+
+The explicit `long`-vs-`double` split lets single-numeric-type languages (JavaScript, AssemblyScript)
 preserve and test the semantic distinction.
 
 Two elements match when their `type`s agree, primitive `value`s are equal, struct keys map pairwise
@@ -112,8 +137,7 @@ All edge cases are covered by fixtures.
 
 A minimal runner, per fixture category:
 
-1. Deserialize the fixture JSON into typed objects using the schemas in the
-   [`conformance/README.md`](https://codeberg.org/commonsguy/kpointer/src/branch/main/conformance/README.md).
+1. Deserialize the fixture JSON into typed objects using the [fixture schemas](fixture-schemas.md).
 2. Build the input (parse the pointer string, build the document from the typed elements, …).
 3. Execute the operation under test.
 4. Compare against the `expect` field; report pass/fail using the fixture `name` as the test-case id.

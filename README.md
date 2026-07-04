@@ -2,22 +2,19 @@
 
 Kotlin Multiplatform libraries for [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901) JSON Pointer support.
 
-Provides parsing, navigation, and manipulation of JSON Pointer and related expressions, a generic adapter API for integrating
-any object tree representation, and a complete implementation for [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) JSON structures.
-
-Supports JVM, Android, iOS, Linux, JavaScript, and WebAssembly targets.
-
-This started as the [cw-json](https://codeberg.org/commonsguy/cw-json) project. The scope grew past JSON, and so a new repository and new Maven coordinates seemed wise.
+Full documentation can be found at [the kPointer Web site](https://kpointer.commonsware.com/).
 
 ## Modules
 
-| Module                                             | Description                                                               |
-|----------------------------------------------------|---------------------------------------------------------------------------|
-| [kpointer-core](kpointer-core/README.md)           | RFC 6901 JSON Pointer parsing, navigation, and manipulation               |
-| [kpointer-adapter](kpointer-adapter/README.md)     | Generic adapter API for using JSON Pointer with any JSON representation   |
-| [kpointer-kxs](kpointer-kxs/README.md)             | Read and mutate `kotlinx.serialization` JSON structures via JSON Pointers |
-| [kpointer-yamlkt](kpointer-yamlkt/README.md)       | Read and mutate YamlKt `YamlMap` and `YamlList` structures via JSON Pointers |
-| [kpointer-ksoup](kpointer-ksoup/README.md)         | Read KSoup HTML and XML documents (elements and attributes) via JSON Pointers |
+| Module | Description |
+|--------|-------------|
+| `kpointer-core` | RFC 6901 JSON Pointer parsing, navigation, and manipulation |
+| `kpointer-adapter` | Generic adapter API for using JSON Pointer with any object-tree representation |
+| `kpointer-kxs` | Read and mutate `kotlinx.serialization` JSON structures via JSON Pointers |
+| `kpointer-yamlkt` | Read and mutate YamlKt `YamlMap` and `YamlList` structures via JSON Pointers |
+| `kpointer-ksoup` | Read KSoup HTML and XML documents (elements and attributes) via JSON Pointers |
+
+See [kpointer.commonsware.com/usage/](https://kpointer.commonsware.com/usage/) for dependency coordinates and usage guides.
 
 ## Migrating from cw-json
 
@@ -78,16 +75,6 @@ a helper function that takes a scope as a parameter):
 | `JsonArrayMutationScope` | `KpaListMutationScope` |
 
 Call sites that use the `mutate { ... }` lambda directly require no change beyond updating the import.
-
-### New APIs
-
-kPointer adds several extensions that cw-json did not provide. See [the module `README`](kpointer-kxs/README.md) for details.
-
-## Additional Documentation
-
-- Dokka documentation generated from the KDocs can be found [here](https://docs.commonsware.com/kpointer).
-- See [CHANGELOG.md](CHANGELOG.md) for release history.
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for details about how to contribute changes to this project.
 
 ## License
 
