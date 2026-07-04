@@ -42,6 +42,32 @@
     }
   },
   {
+    "name": "empty-segment-key",
+    "description": "A single slash '/' is a one-segment pointer whose only segment is the empty string — not the root pointer.",
+    "input": "/",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/",
+      "fragment": "#/",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "trailing-slash-two-segments",
+    "description": "/foo/ splits into two segments — 'foo' and '' (the empty string) — not one.",
+    "input": "/foo/",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/foo/",
+      "fragment": "#/foo/",
+      "depth": 2,
+      "isRoot": false
+    }
+  },
+  {
     "name": "tilde-zero-escape",
     "description": "~0 decodes to literal tilde in the segment.",
     "input": "/a~0b",
@@ -63,6 +89,19 @@
       "type": "success",
       "rfc6901": "/a~1b",
       "fragment": "#/a~1b",
+      "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "tilde-zero-one-ordering",
+    "description": "~01 is ~0 followed by literal 1, so it decodes to ~1 (tilde then one) — never to / (which would require ~1).",
+    "input": "/a~01b",
+    "encoding": "rfc6901",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/a~01b",
+      "fragment": "#/a~01b",
       "depth": 1,
       "isRoot": false
     }
@@ -105,6 +144,19 @@
       "rfc6901": "/föö",
       "fragment": "#/f%C3%B6%C3%B6",
       "depth": 1,
+      "isRoot": false
+    }
+  },
+  {
+    "name": "percent-encoded-fragment-multi-segment",
+    "description": "Percent-encoded UTF-8 bytes in multiple segments of a fragment pointer are each decoded independently.",
+    "input": "#/f%C3%B6%C3%B6/%C3%A9",
+    "encoding": "fragment",
+    "expect": {
+      "type": "success",
+      "rfc6901": "/föö/é",
+      "fragment": "#/f%C3%B6%C3%B6/%C3%A9",
+      "depth": 2,
       "isRoot": false
     }
   },

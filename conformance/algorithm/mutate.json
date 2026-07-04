@@ -101,6 +101,27 @@
     }
   },
   {
+    "name": "set-dash-key-on-struct",
+    "description": "The '-' segment on a struct is a literal key name, not the list-append token; it creates a '-' entry.",
+    "document": {
+      "type": "struct",
+      "fields": { "x": { "type": "string", "value": "a" } }
+    },
+    "mutations": [
+      { "type": "set", "pointer": "/-", "value": { "type": "string", "value": "b" } }
+    ],
+    "expect": {
+      "type": "document",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "x": { "type": "string", "value": "a" },
+          "-": { "type": "string", "value": "b" }
+        }
+      }
+    }
+  },
+  {
     "name": "append-list-element",
     "description": "The '-' token appends a new element to a list.",
     "document": {

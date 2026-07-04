@@ -157,6 +157,29 @@
     "expect": { "type": "element", "element": { "type": "string", "value": "tilde" } }
   },
   {
+    "name": "resolve-tilde-zero-one-ordering",
+    "description": "~01 decodes as ~0 (to ~) then literal 1, yielding the key ~1 — not / (which requires ~1).",
+    "document": {
+      "type": "struct",
+      "fields": {
+        "a~1b": { "type": "string", "value": "correct" },
+        "a/b": { "type": "string", "value": "wrong" }
+      }
+    },
+    "pointer": "/a~01b",
+    "expect": { "type": "element", "element": { "type": "string", "value": "correct" } }
+  },
+  {
+    "name": "resolve-numeric-key-on-struct",
+    "description": "A numeric-looking segment /0 on a struct is a literal key lookup, not an integer index.",
+    "document": {
+      "type": "struct",
+      "fields": { "0": { "type": "string", "value": "found" } }
+    },
+    "pointer": "/0",
+    "expect": { "type": "element", "element": { "type": "string", "value": "found" } }
+  },
+  {
     "name": "resolve-list-index-not-integer",
     "description": "A non-integer segment addressing a list is an error.",
     "document": { "type": "list", "elements": [{ "type": "string", "value": "a" }] },
