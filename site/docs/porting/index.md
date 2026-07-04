@@ -82,33 +82,31 @@ preserve and test the semantic distinction.
 Two elements match when their `type`s agree, primitive `value`s are equal, struct keys map pairwise
 with no extras, and lists are equal in length and elementwise.
 
-## Coverage matrix — the JSON Pointer landmines
+## Coverage matrix — RFC 6901 edge cases
 
-A conformance suite is only as good as the edges it names. The table below audits the classic RFC
-6901 landmines against the current fixtures, so that **a missing row is visibly a missing fixture**.
-"✅ covered" cites the fixture `name`; "⚠️" and "❌" flag gaps worth closing.
+A conformance suite is only as good as the edges it names. The table below maps the classic RFC
+6901 edge cases to the fixture `name`s that exercise them, so that **a missing row is visibly a
+missing fixture**.
 
-| Landmine | Status | Fixture(s) |
-|----------|:------:|-----------|
-| `~0` → `~` decode | ✅ covered | `tilde-zero-escape`, `resolve-tilde-encoded-key` |
-| `~1` → `/` decode | ✅ covered | `tilde-one-escape`, `resolve-tilde-encoded-key` |
-| `~01` decode **ordering** (`~0`→`~`, then `1` ⇒ `~1`, **not** `/`) | ❌ missing | *(add a dedicated `~01` case)* |
-| Empty-key `"/"` → `[""]` (one empty segment, **not** root) | ❌ missing | *(only `""` = root is tested)* |
-| Trailing-slash key `"/foo/"` → `["foo", ""]` | ❌ missing | *(add a trailing-slash case)* |
-| Numeric segment on a **list** (integer index) | ✅ covered | `resolve-list-element-from-list`, `resolve-list-element-from-struct` |
-| Numeric-looking **key on a struct** (`/0` as an object key, not an index) | ⚠️ partial | *(no struct with a numeric key)* |
-| Non-integer segment addressing a list → error | ✅ covered | `resolve-list-index-not-integer`, `error-mutate-list-index-not-integer` |
-| `-` append on an **array** (valid) | ✅ covered | `append-list-element` |
-| `-` misused (`-` for removal / intermediate) | ✅ covered | `error-mutate-append-token-misused` |
-| `-` append on a **non-array** (struct) → error | ❌ missing | *(add a `-`-on-struct case)* |
-| `#` (index/key query) on root → error | ✅ covered | `error-hash-at-root` |
-| Percent-encoding in a fragment (basic) | ✅ covered | `percent-encoded-fragment` |
-| Malformed percent-encoding in a fragment → error | ✅ covered | `error-fragment-malformed-percent-encoding` |
-| **Deep** percent-encoding (multiple / across multiple segments) | ⚠️ partial | *(only a single basic case)* |
+| Edge case | Example | Fixture(s) |
+|-----------|---------|-----------|
+| `~0` decodes to `~` | `{"a~b":1}`, `"/a~0b"` → `1` | `tilde-zero-escape`, `resolve-tilde-encoded-key` |
+| `~1` decodes to `/` | `{"a/b":1}`, `"/a~1b"` → `1` | `tilde-one-escape`, `resolve-tilde-encoded-key` |
+| `~01` decodes as `~0`+`1`, yielding key `a~1b` not `a/b` | `{"a~1b":1,"a/b":2}`, `"/a~01b"` → `1` | `tilde-zero-one-ordering`, `resolve-tilde-zero-one-ordering` |
+| `"/"` is one empty-string segment, not the root | `{"":1}`, `"/"` → `1` (depth 1, not root) | `empty-segment-key` |
+| Trailing slash produces a second empty-string segment | `{"foo":{"":1}}`, `"/foo/"` → `1` | `trailing-slash-two-segments` |
+| Numeric segment on a **list** is an integer index | `["a","b"]`, `"/1"` → `"b"` | `resolve-list-element-from-list`, `resolve-list-element-from-struct` |
+| Numeric segment on a **struct** is a literal key, not an index | `{"0":"x"}`, `"/0"` → `"x"` | `resolve-numeric-key-on-struct` |
+| Non-integer segment on a list is an **error**, not absent | `["a"]`, `"/foo"` → error (not null) | `resolve-list-index-not-integer`, `error-mutate-list-index-not-integer` |
+| `"-"` as final segment on a **list**: appends | `["a"]`, set `"/-"` to `"b"` → `["a","b"]` | `append-list-element` |
+| `"-"` used for removal or at an intermediate position: error | `["a"]`, remove `"/-"` → error | `error-mutate-append-token-misused` |
+| `"-"` as final segment on a **struct**: literal key, not an error | `{"x":"a"}`, set `"/-"` to `"b"` → `{"x":"a","-":"b"}` | `set-dash-key-on-struct` |
+| `#` query when the resolved pointer is root: error | base `""`, relative `"0#"` → error | `error-hash-at-root` |
+| Percent-encoded fragment segment | `{"föö":1}`, `"#/f%C3%B6%C3%B6"` → `1` | `percent-encoded-fragment` |
+| Malformed percent-encoding in a fragment: error | `"#%zz"` → error | `error-fragment-malformed-percent-encoding` |
+| Percent-encoding across multiple segments | `{"föö":{"é":1}}`, `"#/f%C3%B6%C3%B6/%C3%A9"` → `1` | `percent-encoded-fragment-multi-segment` |
 
-The four ❌ rows and two ⚠️ rows are open fixture work. They are called out here rather than hidden so
-that adding a fixture is a visible, trackable change — and so that a workalike author knows exactly
-which edges the suite does **not** yet defend, and should test independently.
+All edge cases are covered by fixtures.
 
 ## Writing a runner
 
