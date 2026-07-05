@@ -146,6 +146,13 @@ Tests that an absolute pointer resolves correctly against a document.
 The distinction between `absent` and `error` is normative — see
 [Absent versus error](index.md#absent-versus-error).
 
+!!! note "Double matching uses total ordering"
+
+    `double` element values must be compared with a **total-order** comparison, not the language's
+    default `==`. In particular, `-0.0` and `0.0` are **distinct** expected values, and `NaN`
+    **equals** `NaN`. Use `Double.compare` (Kotlin/Java), `f64::total_cmp` (Rust), or an equivalent
+    bit-pattern comparison in other languages.
+
 ---
 
 ## `algorithm/mutate.json`

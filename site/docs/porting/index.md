@@ -63,6 +63,12 @@ The full table of error codes — with layer, normative status, and meaning for 
     adjustment, so overflow is **port-specific**: no error code, no fixture. A port may choose its
     own behavior for arbitrarily large numbers.
 
+!!! note "Nesting depth and pointer length are deliberately unspecified"
+
+    No maximum nesting depth or pointer segment count is defined. A port may impose its own limit;
+    no error code or fixture covers the case. Very deep documents or very long pointer strings will
+    eventually exhaust stack space on recursive implementations — this is a port-specific concern.
+
 ### Absent versus error
 
 Missing items are treated more gently than are trying to do the impossible:
@@ -92,8 +98,20 @@ a `"type"` discriminator:
 The explicit `long`-vs-`double` split lets single-numeric-type languages (JavaScript, AssemblyScript)
 preserve and test the semantic distinction.
 
-Two elements match when their `type`s agree, primitive `value`s are equal, struct keys map pairwise
-with no extras, and lists are equal in length and elementwise.
+Two elements match when their `type`s agree and the following per-type rules hold:
+
+- **string / boolean / null** — value equality.
+- **long** — exact integer equality. Fixture values are bounded to the JS safe-integer range
+  (±9007199254740991 = ±(2⁵³−1)), so every conforming port can round-trip them without precision
+  loss; values outside that range are out of scope and port-specific.
+- **double** — _total-ordering_ equality: `-0.0` is **not** equal to `0.0`, and `NaN` **is** equal
+  to `NaN`. Ports must use a total-order comparison (e.g. `Double.compare` / `memcmp` on the bit
+  pattern), not the language's default `==` operator, because most languages define `-0.0 == 0.0`
+  as `true`.
+- **struct** — same set of keys (order-insensitive) with pairwise-matching values. A port may
+  preserve insertion order internally (the reference does), but key order is not normative and is
+  not tested.
+- **list** — equal length and elementwise matches in order.
 
 ## Coverage matrix — RFC 6901 edge cases
 
@@ -108,6 +126,8 @@ missing fixture**.
 | `~01` decodes as `~0`+`1`, yielding key `a~1b` not `a/b` | `{"a~1b":1,"a/b":2}`, `"/a~01b"` → `1` | `tilde-zero-one-ordering`, `resolve-tilde-zero-one-ordering` |
 | `"/"` is one empty-string segment, not the root | `{"":1}`, `"/"` → `1` (depth 1, not root) | `empty-segment-key` |
 | Trailing slash produces a second empty-string segment | `{"foo":{"":1}}`, `"/foo/"` → `1` | `trailing-slash-two-segments` |
+| `double` matching uses total ordering: `-0.0 ≠ 0.0` | `-0.0` resolves to `-0.0`, not `0.0` | `resolve-negative-zero-double` |
+| `long` safe-integer boundary round-trips exactly | `9007199254740991` resolves without precision loss | `resolve-long-safe-integer-max` |
 | Numeric segment on a **list** is an integer index | `["a","b"]`, `"/1"` → `"b"` | `resolve-list-element-from-list`, `resolve-list-element-from-struct` |
 | Numeric segment on a **struct** is a literal key, not an index | `{"0":"x"}`, `"/0"` → `"x"` | `resolve-numeric-key-on-struct` |
 | Non-integer segment on a list is an **error**, not absent | `["a"]`, `"/foo"` → error (not null) | `resolve-list-index-not-integer`, `error-mutate-list-index-not-integer` |

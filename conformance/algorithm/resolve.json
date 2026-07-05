@@ -70,6 +70,69 @@
       }
     },
     {
+      "name": "resolve-long-safe-integer-max",
+      "description": "The maximum safe-integer long value (2^53-1 = 9007199254740991) round-trips without precision loss.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "n": {
+            "type": "long",
+            "value": 9007199254740991
+          }
+        }
+      },
+      "pointer": "/n",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "long",
+          "value": 9007199254740991
+        }
+      }
+    },
+    {
+      "name": "resolve-double-value",
+      "description": "Resolve a floating-point primitive at a top-level key.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "ratio": {
+            "type": "double",
+            "value": 1.5
+          }
+        }
+      },
+      "pointer": "/ratio",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "double",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "name": "resolve-negative-zero-double",
+      "description": "Negative zero (-0.0) is distinct from positive zero under total-ordering matching semantics.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "x": {
+            "type": "double",
+            "value": -0.0
+          }
+        }
+      },
+      "pointer": "/x",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "double",
+          "value": -0.0
+        }
+      }
+    },
+    {
       "name": "resolve-boolean-value",
       "description": "Resolve a boolean primitive at a top-level key.",
       "document": {
