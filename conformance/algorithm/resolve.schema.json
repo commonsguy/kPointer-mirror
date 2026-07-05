@@ -55,7 +55,8 @@
         "type": { "const": "error" },
         "errorCode": {
           "type": "string",
-          "pattern": "^KP-\\d{4}$"
+          "pattern": "^KP-[0-9]{4}$",
+          "description": "Canonical error code; absent means accept any failure."
         }
       }
     },
@@ -94,7 +95,12 @@
       "additionalProperties": false,
       "properties": {
         "type": { "const": "long" },
-        "value": { "type": "integer" }
+        "value": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Bounded to the safe-integer range so JavaScript implementations can round-trip the value without precision loss."
+        }
       }
     },
     "double-element": {

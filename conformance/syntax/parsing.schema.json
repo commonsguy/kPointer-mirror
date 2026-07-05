@@ -49,8 +49,8 @@
           "description": "Expected result of KPointer.toFragment()."
         },
         "dotNotation": {
-          "type": ["string", "null"],
-          "description": "Expected KPointer.toDotNotation(); null means skip this check."
+          "type": "string",
+          "description": "Expected KPointer.toDotNotation(); absent means skip this check."
         },
         "depth": {
           "type": "integer",
@@ -71,7 +71,7 @@
         "type": { "const": "error" },
         "errorCode": {
           "type": "string",
-          "pattern": "^KP-\\d{4}$",
+          "pattern": "^KP-[0-9]{4}$",
           "description": "Canonical error code; absent means accept any failure."
         }
       }

@@ -23,10 +23,26 @@ import io.github.optimumcode.json.schema.ValidationError
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+
+private val SHARED_ELEMENT_DEFS =
+  setOf(
+    "element",
+    "string-element",
+    "boolean-element",
+    "long-element",
+    "double-element",
+    "null-element",
+    "struct-element",
+    "list-element",
+  )
 
 /**
  * Validates every conformance fixture file against its corresponding JSON Schema, ensuring that the
- * schemas and the Kotlin fixture models remain structurally consistent.
+ * schemas and the Kotlin fixture models remain structurally consistent. Also verifies that schema
+ * definitions expected to be identical across multiple schemas have not drifted.
  */
 val ConformanceSchemaSuite by testSuite {
   data class Case(val dir: String, val name: String)
@@ -58,4 +74,58 @@ val ConformanceSchemaSuite by testSuite {
         valid shouldBe true
       }
     }
+
+  listOf(
+      Case("algorithm", "mutate"),
+      Case("algorithm", "resolve"),
+      Case("syntax", "parsing"),
+      Case("syntax", "relative-apply"),
+      Case("syntax", "relative-compute"),
+    )
+    .forEach { (dir, name) ->
+      test("unique names: $dir/$name") {
+        val fixtureJson =
+          when (dir) {
+            "algorithm" -> ConformanceFixtures.algorithm[name]
+            "syntax" -> ConformanceFixtures.syntax[name]
+            else -> error("unknown fixture dir: $dir")
+          } ?: error("fixture not found: $dir/$name")
+
+        val names =
+          Json.parseToJsonElement(fixtureJson).jsonArray.map {
+            it.jsonObject["name"]?.jsonPrimitive?.content
+              ?: error("fixture item missing 'name' field")
+          }
+        val duplicates = names.groupBy { it }.filter { it.value.size > 1 }.keys
+
+        duplicates.shouldBeEmpty()
+      }
+    }
+
+  test("element ${'$'}defs are identical between resolve and mutate schemas") {
+    val resolveDefs =
+      Json.parseToJsonElement(
+          ConformanceFixtures.schemas["algorithm/resolve"]
+            ?: error("schema not found: algorithm/resolve")
+        )
+        .jsonObject["\$defs"]
+        ?.jsonObject
+        ?: error("no \${'$'}defs in algorithm/resolve schema")
+
+    val mutateDefs =
+      Json.parseToJsonElement(
+          ConformanceFixtures.schemas["algorithm/mutate"]
+            ?: error("schema not found: algorithm/mutate")
+        )
+        .jsonObject["\$defs"]
+        ?.jsonObject
+        ?: error("no \${'$'}defs in algorithm/mutate schema")
+
+    for (key in SHARED_ELEMENT_DEFS) {
+      val resolveEntry = resolveDefs[key] ?: error("missing '${'$'}key' in algorithm/resolve \${'$'}defs")
+      val mutateEntry = mutateDefs[key] ?: error("missing '${'$'}key' in algorithm/mutate \${'$'}defs")
+
+      resolveEntry shouldBe mutateEntry
+    }
+  }
 }

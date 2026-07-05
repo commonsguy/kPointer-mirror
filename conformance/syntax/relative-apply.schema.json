@@ -79,7 +79,8 @@
         "type": { "const": "error" },
         "errorCode": {
           "type": "string",
-          "pattern": "^KP-\\d{4}$"
+          "pattern": "^KP-[0-9]{4}$",
+          "description": "Canonical error code; absent means accept any failure."
         }
       }
     }
