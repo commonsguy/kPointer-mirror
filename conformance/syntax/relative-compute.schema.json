@@ -2,9 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kpointer.commonsware.com/conformance/syntax/relative-compute.schema.json",
   "title": "syntax/relative-compute conformance fixtures",
-  "description": "Each item tests computing the relative pointer from one absolute pointer to another.",
-  "type": "array",
-  "items": { "$ref": "#/$defs/fixture" },
+  "description": "Versioned suite of relative-pointer compute test cases.",
+  "type": "object",
+  "required": ["version", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Conformance suite format version (semver)."
+    },
+    "cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fixture" },
+      "description": "Ordered list of test cases."
+    }
+  },
   "$defs": {
     "fixture": {
       "type": "object",

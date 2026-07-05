@@ -17,9 +17,17 @@
 package com.commonsware.kpointer.conformance
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
 /** JSON decoder shared by the fixture loaders; rejects unknown keys so schema drift surfaces as a test failure. */
 private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
+
+private fun casesElement(dir: String, name: String) =
+  (if (dir == "syntax") ConformanceFixtures.syntax[name] else ConformanceFixtures.algorithm[name])
+    ?.let { Json.parseToJsonElement(it).jsonObject["cases"]?.jsonArray }
+    ?: error("$dir/$name conformance fixtures not found")
 
 /**
  * Loads the `syntax/parsing` conformance fixtures embedded by the `generateConformanceFixtures` build task.
@@ -27,8 +35,7 @@ private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
  * @return The decoded parsing fixtures.
  */
 internal fun loadSyntaxParseFixtures(): List<SyntaxParseFixture> =
-  ConformanceFixtures.syntax["parsing"]?.let { fixtureJson.decodeFromString<List<SyntaxParseFixture>>(it) }
-    ?: error("syntax/parsing conformance fixtures not found")
+  fixtureJson.decodeFromJsonElement(casesElement("syntax", "parsing"))
 
 /**
  * Loads the `syntax/relative-compute` conformance fixtures embedded by the `generateConformanceFixtures` build task.
@@ -36,8 +43,7 @@ internal fun loadSyntaxParseFixtures(): List<SyntaxParseFixture> =
  * @return The decoded relative-compute fixtures.
  */
 internal fun loadRelativeComputeFixtures(): List<RelativeComputeFixture> =
-  ConformanceFixtures.syntax["relative-compute"]?.let { fixtureJson.decodeFromString<List<RelativeComputeFixture>>(it) }
-    ?: error("syntax/relative-compute conformance fixtures not found")
+  fixtureJson.decodeFromJsonElement(casesElement("syntax", "relative-compute"))
 
 /**
  * Loads the `syntax/relative-apply` conformance fixtures embedded by the `generateConformanceFixtures` build task.
@@ -45,5 +51,4 @@ internal fun loadRelativeComputeFixtures(): List<RelativeComputeFixture> =
  * @return The decoded relative-apply fixtures.
  */
 internal fun loadRelativeApplyFixtures(): List<RelativeApplyFixture> =
-  ConformanceFixtures.syntax["relative-apply"]?.let { fixtureJson.decodeFromString<List<RelativeApplyFixture>>(it) }
-    ?: error("syntax/relative-apply conformance fixtures not found")
+  fixtureJson.decodeFromJsonElement(casesElement("syntax", "relative-apply"))

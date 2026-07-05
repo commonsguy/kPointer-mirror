@@ -1,325 +1,621 @@
-[
-  {
-    "name": "set-string-value",
-    "description": "Replace an existing string value at a top-level key.",
-    "document": {
-      "type": "struct",
-      "fields": { "x": { "type": "string", "value": "old" } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/x", "value": { "type": "string", "value": "new" } }
-    ],
-    "expect": {
-      "type": "document",
-      "document": {
-        "type": "struct",
-        "fields": { "x": { "type": "string", "value": "new" } }
-      }
-    }
-  },
-  {
-    "name": "add-new-key",
-    "description": "Set a value at a key that did not previously exist.",
-    "document": {
-      "type": "struct",
-      "fields": { "x": { "type": "string", "value": "a" } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/y", "value": { "type": "string", "value": "b" } }
-    ],
-    "expect": {
-      "type": "document",
+{
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "set-string-value",
+      "description": "Replace an existing string value at a top-level key.",
       "document": {
         "type": "struct",
         "fields": {
-          "x": { "type": "string", "value": "a" },
-          "y": { "type": "string", "value": "b" }
+          "x": {
+            "type": "string",
+            "value": "old"
+          }
         }
-      }
-    }
-  },
-  {
-    "name": "set-nested-value",
-    "description": "Replace a value nested two levels deep.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "a": {
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/x",
+          "value": {
+            "type": "string",
+            "value": "new"
+          }
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
           "type": "struct",
-          "fields": { "b": { "type": "string", "value": "old" } }
+          "fields": {
+            "x": {
+              "type": "string",
+              "value": "new"
+            }
+          }
         }
       }
     },
-    "mutations": [
-      { "type": "set", "pointer": "/a/b", "value": { "type": "string", "value": "new" } }
-    ],
-    "expect": {
-      "type": "document",
+    {
+      "name": "add-new-key",
+      "description": "Set a value at a key that did not previously exist.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "x": {
+            "type": "string",
+            "value": "a"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/y",
+          "value": {
+            "type": "string",
+            "value": "b"
+          }
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "x": {
+              "type": "string",
+              "value": "a"
+            },
+            "y": {
+              "type": "string",
+              "value": "b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "set-nested-value",
+      "description": "Replace a value nested two levels deep.",
       "document": {
         "type": "struct",
         "fields": {
           "a": {
             "type": "struct",
-            "fields": { "b": { "type": "string", "value": "new" } }
+            "fields": {
+              "b": {
+                "type": "string",
+                "value": "old"
+              }
+            }
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/a/b",
+          "value": {
+            "type": "string",
+            "value": "new"
+          }
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "a": {
+              "type": "struct",
+              "fields": {
+                "b": {
+                  "type": "string",
+                  "value": "new"
+                }
+              }
+            }
           }
         }
       }
-    }
-  },
-  {
-    "name": "set-list-element-by-index",
-    "description": "Replace a list element at a specific index.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "items": {
-          "type": "list",
-          "elements": [
-            { "type": "string", "value": "a" },
-            { "type": "string", "value": "b" }
-          ]
-        }
-      }
     },
-    "mutations": [
-      { "type": "set", "pointer": "/items/0", "value": { "type": "string", "value": "z" } }
-    ],
-    "expect": {
-      "type": "document",
+    {
+      "name": "set-list-element-by-index",
+      "description": "Replace a list element at a specific index.",
       "document": {
         "type": "struct",
         "fields": {
           "items": {
             "type": "list",
             "elements": [
-              { "type": "string", "value": "z" },
-              { "type": "string", "value": "b" }
+              {
+                "type": "string",
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "value": "b"
+              }
             ]
           }
         }
-      }
-    }
-  },
-  {
-    "name": "set-dash-key-on-struct",
-    "description": "The '-' segment on a struct is a literal key name, not the list-append token; it creates a '-' entry.",
-    "document": {
-      "type": "struct",
-      "fields": { "x": { "type": "string", "value": "a" } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/-", "value": { "type": "string", "value": "b" } }
-    ],
-    "expect": {
-      "type": "document",
-      "document": {
-        "type": "struct",
-        "fields": {
-          "x": { "type": "string", "value": "a" },
-          "-": { "type": "string", "value": "b" }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/items/0",
+          "value": {
+            "type": "string",
+            "value": "z"
+          }
         }
-      }
-    }
-  },
-  {
-    "name": "append-list-element",
-    "description": "The '-' token appends a new element to a list.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "items": {
-          "type": "list",
-          "elements": [{ "type": "string", "value": "a" }]
-        }
-      }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/items/-", "value": { "type": "string", "value": "b" } }
-    ],
-    "expect": {
-      "type": "document",
-      "document": {
-        "type": "struct",
-        "fields": {
-          "items": {
-            "type": "list",
-            "elements": [
-              { "type": "string", "value": "a" },
-              { "type": "string", "value": "b" }
-            ]
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "items": {
+              "type": "list",
+              "elements": [
+                {
+                  "type": "string",
+                  "value": "z"
+                },
+                {
+                  "type": "string",
+                  "value": "b"
+                }
+              ]
+            }
           }
         }
       }
-    }
-  },
-  {
-    "name": "remove-key",
-    "description": "Remove an existing key from a struct.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "a": { "type": "string", "value": "x" },
-        "b": { "type": "string", "value": "y" }
-      }
     },
-    "mutations": [{ "type": "remove", "pointer": "/a" }],
-    "expect": {
-      "type": "document",
+    {
+      "name": "set-dash-key-on-struct",
+      "description": "The '-' segment on a struct is a literal key name, not the list-append token; it creates a '-' entry.",
       "document": {
         "type": "struct",
-        "fields": { "b": { "type": "string", "value": "y" } }
-      }
-    }
-  },
-  {
-    "name": "remove-list-element-by-index",
-    "description": "Remove a list element at a specific index; subsequent elements shift left.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "items": {
-          "type": "list",
-          "elements": [
-            { "type": "string", "value": "a" },
-            { "type": "string", "value": "b" },
-            { "type": "string", "value": "c" }
-          ]
+        "fields": {
+          "x": {
+            "type": "string",
+            "value": "a"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/-",
+          "value": {
+            "type": "string",
+            "value": "b"
+          }
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "x": {
+              "type": "string",
+              "value": "a"
+            },
+            "-": {
+              "type": "string",
+              "value": "b"
+            }
+          }
         }
       }
     },
-    "mutations": [{ "type": "remove", "pointer": "/items/1" }],
-    "expect": {
-      "type": "document",
+    {
+      "name": "append-list-element",
+      "description": "The '-' token appends a new element to a list.",
       "document": {
         "type": "struct",
         "fields": {
           "items": {
             "type": "list",
             "elements": [
-              { "type": "string", "value": "a" },
-              { "type": "string", "value": "c" }
+              {
+                "type": "string",
+                "value": "a"
+              }
             ]
           }
         }
-      }
-    }
-  },
-  {
-    "name": "multiple-mutations",
-    "description": "Multiple mutations are applied in order: first set, then remove.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "x": { "type": "string", "value": "old" },
-        "y": { "type": "string", "value": "keep" }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/items/-",
+          "value": {
+            "type": "string",
+            "value": "b"
+          }
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "items": {
+              "type": "list",
+              "elements": [
+                {
+                  "type": "string",
+                  "value": "a"
+                },
+                {
+                  "type": "string",
+                  "value": "b"
+                }
+              ]
+            }
+          }
+        }
       }
     },
-    "mutations": [
-      { "type": "set", "pointer": "/x", "value": { "type": "string", "value": "new" } },
-      { "type": "remove", "pointer": "/y" }
-    ],
-    "expect": {
-      "type": "document",
+    {
+      "name": "remove-key",
+      "description": "Remove an existing key from a struct.",
       "document": {
         "type": "struct",
-        "fields": { "x": { "type": "string", "value": "new" } }
+        "fields": {
+          "a": {
+            "type": "string",
+            "value": "x"
+          },
+          "b": {
+            "type": "string",
+            "value": "y"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "remove",
+          "pointer": "/a"
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "b": {
+              "type": "string",
+              "value": "y"
+            }
+          }
+        }
       }
-    }
-  },
-  {
-    "name": "set-null-value",
-    "description": "A null element can be set at a key.",
-    "document": {
-      "type": "struct",
-      "fields": { "x": { "type": "string", "value": "old" } }
     },
-    "mutations": [
-      { "type": "set", "pointer": "/x", "value": { "type": "null" } }
-    ],
-    "expect": {
-      "type": "document",
+    {
+      "name": "remove-list-element-by-index",
+      "description": "Remove a list element at a specific index; subsequent elements shift left.",
       "document": {
         "type": "struct",
-        "fields": { "x": { "type": "null" } }
+        "fields": {
+          "items": {
+            "type": "list",
+            "elements": [
+              {
+                "type": "string",
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "value": "b"
+              },
+              {
+                "type": "string",
+                "value": "c"
+              }
+            ]
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "remove",
+          "pointer": "/items/1"
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "items": {
+              "type": "list",
+              "elements": [
+                {
+                  "type": "string",
+                  "value": "a"
+                },
+                {
+                  "type": "string",
+                  "value": "c"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "multiple-mutations",
+      "description": "Multiple mutations are applied in order: first set, then remove.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "x": {
+            "type": "string",
+            "value": "old"
+          },
+          "y": {
+            "type": "string",
+            "value": "keep"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/x",
+          "value": {
+            "type": "string",
+            "value": "new"
+          }
+        },
+        {
+          "type": "remove",
+          "pointer": "/y"
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "x": {
+              "type": "string",
+              "value": "new"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "set-null-value",
+      "description": "A null element can be set at a key.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "x": {
+            "type": "string",
+            "value": "old"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/x",
+          "value": {
+            "type": "null"
+          }
+        }
+      ],
+      "expect": {
+        "type": "document",
+        "document": {
+          "type": "struct",
+          "fields": {
+            "x": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "error-remove-missing-key",
+      "description": "Removing a key that does not exist is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "remove",
+          "pointer": "/missing"
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4002"
+      }
+    },
+    {
+      "name": "error-set-root-pointer",
+      "description": "Setting a value at the root pointer is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "",
+          "value": {
+            "type": "string",
+            "value": "x"
+          }
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4001"
+      }
+    },
+    {
+      "name": "error-remove-root-pointer",
+      "description": "Removing the root element is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "remove",
+          "pointer": ""
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4001"
+      }
+    },
+    {
+      "name": "error-mutate-through-non-container",
+      "description": "Setting through a primitive intermediate value is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "a": {
+            "type": "string",
+            "value": "x"
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/a/b",
+          "value": {
+            "type": "string",
+            "value": "y"
+          }
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4003"
+      }
+    },
+    {
+      "name": "error-mutate-list-index-not-integer",
+      "description": "A non-integer segment addressing a list during mutation is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "arr": {
+            "type": "list",
+            "elements": [
+              {
+                "type": "string",
+                "value": "a"
+              }
+            ]
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/arr/foo",
+          "value": {
+            "type": "string",
+            "value": "y"
+          }
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4004"
+      }
+    },
+    {
+      "name": "error-mutate-list-index-out-of-range",
+      "description": "An out-of-range list index during mutation is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "arr": {
+            "type": "list",
+            "elements": [
+              {
+                "type": "string",
+                "value": "a"
+              }
+            ]
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/arr/9",
+          "value": {
+            "type": "string",
+            "value": "y"
+          }
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4004"
+      }
+    },
+    {
+      "name": "error-mutate-append-token-misused",
+      "description": "Using '-' for removal is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "arr": {
+            "type": "list",
+            "elements": [
+              {
+                "type": "string",
+                "value": "a"
+              }
+            ]
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "remove",
+          "pointer": "/arr/-"
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4005"
       }
     }
-  },
-  {
-    "name": "error-remove-missing-key",
-    "description": "Removing a key that does not exist is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "mutations": [{ "type": "remove", "pointer": "/missing" }],
-    "expect": { "type": "error", "errorCode": "KP-4002" }
-  },
-  {
-    "name": "error-set-root-pointer",
-    "description": "Setting a value at the root pointer is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "", "value": { "type": "string", "value": "x" } }
-    ],
-    "expect": { "type": "error", "errorCode": "KP-4001" }
-  },
-  {
-    "name": "error-remove-root-pointer",
-    "description": "Removing the root element is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "mutations": [{ "type": "remove", "pointer": "" }],
-    "expect": { "type": "error", "errorCode": "KP-4001" }
-  },
-  {
-    "name": "error-mutate-through-non-container",
-    "description": "Setting through a primitive intermediate value is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "a": { "type": "string", "value": "x" } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/a/b", "value": { "type": "string", "value": "y" } }
-    ],
-    "expect": { "type": "error", "errorCode": "KP-4003" }
-  },
-  {
-    "name": "error-mutate-list-index-not-integer",
-    "description": "A non-integer segment addressing a list during mutation is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/arr/foo", "value": { "type": "string", "value": "y" } }
-    ],
-    "expect": { "type": "error", "errorCode": "KP-4004" }
-  },
-  {
-    "name": "error-mutate-list-index-out-of-range",
-    "description": "An out-of-range list index during mutation is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
-    },
-    "mutations": [
-      { "type": "set", "pointer": "/arr/9", "value": { "type": "string", "value": "y" } }
-    ],
-    "expect": { "type": "error", "errorCode": "KP-4004" }
-  },
-  {
-    "name": "error-mutate-append-token-misused",
-    "description": "Using '-' for removal is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
-    },
-    "mutations": [{ "type": "remove", "pointer": "/arr/-" }],
-    "expect": { "type": "error", "errorCode": "KP-4005" }
-  }
-]
+  ]
+}

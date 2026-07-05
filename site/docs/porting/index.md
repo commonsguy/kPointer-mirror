@@ -1,8 +1,14 @@
 # The Conformance Suite
 
 kPointer ships a **language-agnostic conformance suite** in the `conformance/` directory of the
-repository. Each fixture file is a JSON array of test cases. A conformance runner in *any* language
-can deserialize these fixtures and check its own implementation without reading a line of Kotlin.
+repository. Each fixture file is a versioned JSON object containing an array of test cases:
+
+```json
+{ "version": "0.1.0", "cases": [ … ] }
+```
+
+A conformance runner in *any* language can deserialize these fixtures and check its own
+implementation without reading a line of Kotlin.
 
 The reference implementation dogfoods the suite: `kpointer-core` drives its own tests from the
 `syntax/*` fixtures and `kpointer-adapter` from the `algorithm/*` fixtures.
@@ -35,7 +41,7 @@ does not apply.
 | `rfc6901` | `parsing`, `relative-apply` | ✅ |
 | `fragment` | `parsing` | ✅ |
 | `depth`, `isRoot` | `parsing` | ✅ |
-| `dotNotation` | `parsing` | ⚠️ advisory (skip if unsupported; `null` = skip) |
+| `dotNotation` | `parsing` | ⚠️ advisory (skip if unsupported; absent = skip) |
 | `key` / `index` | `relative-apply` | ✅ |
 | `element` | `resolve` | ✅ |
 | `document` | `mutate` | ✅ |

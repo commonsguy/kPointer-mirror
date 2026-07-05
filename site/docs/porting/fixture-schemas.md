@@ -11,11 +11,16 @@ Tests that a pointer string is parsed (or rejected) correctly.
 
 ```jsonc
 {
-  "name": "unique-kebab-case-id",        // required
-  "description": "Human-readable note.", // optional
-  "input": "<pointer string>",           // required
-  "encoding": "<encoding>",              // required; see below
-  "expect": { … }                        // required; see below
+  "version": "0.1.0",   // suite format version
+  "cases": [
+    {
+      "name": "unique-kebab-case-id",        // required
+      "description": "Human-readable note.", // optional
+      "input": "<pointer string>",           // required
+      "encoding": "<encoding>",              // required; see below
+      "expect": { … }                        // required; see below
+    }
+  ]
 }
 ```
 
@@ -35,7 +40,7 @@ Tests that a pointer string is parsed (or rejected) correctly.
 { "type": "success",
   "rfc6901": "",      // normative — canonical RFC 6901 string
   "fragment": "#",    // normative — URI fragment string
-  "dotNotation": ".", // advisory — omit check if unsupported; null = skip
+  "dotNotation": ".", // advisory — omit check if unsupported; absent = skip
   "depth": 0,         // normative — number of segments
   "isRoot": true }    // normative — equivalent to depth == 0
 
@@ -51,11 +56,16 @@ Tests that a relative pointer string applied to an absolute base pointer produce
 
 ```jsonc
 {
-  "name": "unique-kebab-case-id",
-  "description": "Human-readable note.",
-  "base": "/a/b",     // required — absolute pointer in RFC 6901 form
-  "relative": "1/c",  // required — relative pointer string
-  "expect": { … }     // required; see below
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "unique-kebab-case-id",
+      "description": "Human-readable note.",
+      "base": "/a/b",     // required — absolute pointer in RFC 6901 form
+      "relative": "1/c",  // required — relative pointer string
+      "expect": { … }     // required; see below
+    }
+  ]
 }
 ```
 
@@ -83,11 +93,16 @@ Tests that the relative pointer string *from* one absolute pointer *to* another 
 
 ```jsonc
 {
-  "name": "unique-kebab-case-id",
-  "description": "Human-readable note.",
-  "from": "/a/b",           // required — starting absolute pointer in RFC 6901 form
-  "to": "/a/c",             // required — target absolute pointer in RFC 6901 form
-  "expectedRelative": "1/c" // required — normative
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "unique-kebab-case-id",
+      "description": "Human-readable note.",
+      "from": "/a/b",           // required — starting absolute pointer in RFC 6901 form
+      "to": "/a/c",             // required — target absolute pointer in RFC 6901 form
+      "expectedRelative": "1/c" // required — normative
+    }
+  ]
 }
 ```
 
@@ -102,11 +117,16 @@ Tests that an absolute pointer resolves correctly against a document.
 
 ```jsonc
 {
-  "name": "unique-kebab-case-id",
-  "description": "Human-readable note.",
-  "document": { … },  // required — root element (see element type system)
-  "pointer": "/foo",  // required — absolute pointer in RFC 6901 form
-  "expect": { … }     // required; see below
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "unique-kebab-case-id",
+      "description": "Human-readable note.",
+      "document": { … },  // required — root element (see element type system)
+      "pointer": "/foo",  // required — absolute pointer in RFC 6901 form
+      "expect": { … }     // required; see below
+    }
+  ]
 }
 ```
 
@@ -134,11 +154,16 @@ Tests that a sequence of mutations is applied correctly to a document.
 
 ```jsonc
 {
-  "name": "unique-kebab-case-id",
-  "description": "Human-readable note.",
-  "document": { … },   // required — root element (see element type system)
-  "mutations": [ … ],  // required — ordered list of mutation objects; see below
-  "expect": { … }      // required; see below
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "unique-kebab-case-id",
+      "description": "Human-readable note.",
+      "document": { … },   // required — root element (see element type system)
+      "mutations": [ … ],  // required — ordered list of mutation objects; see below
+      "expect": { … }      // required; see below
+    }
+  ]
 }
 ```
 

@@ -23,6 +23,9 @@ import com.commonsware.kpointer.adapter.KpaStruct
 import com.commonsware.kpointer.adapter.canonicalErrorCode
 import com.commonsware.kpointer.adapter.get
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
 /** Runs [AlgorithmResolveFixture]s and reports whether each fixture passes or fails. */
 internal object AlgorithmResolveConformanceRunner {
@@ -74,6 +77,12 @@ internal object AlgorithmResolveConformanceRunner {
     }
   }
 
-  /** Decodes a JSON string into a list of [AlgorithmResolveFixture]s. */
-  fun parseFixtures(json: String): List<AlgorithmResolveFixture> = fixtureJson.decodeFromString(json)
+  /** Decodes a JSON string (versioned suite envelope) into a list of [AlgorithmResolveFixture]s. */
+  fun parseFixtures(json: String): List<AlgorithmResolveFixture> {
+    val cases =
+      Json.parseToJsonElement(json).jsonObject["cases"]?.jsonArray
+        ?: error("algorithm/resolve fixture JSON missing 'cases' array")
+
+    return fixtureJson.decodeFromJsonElement(cases)
+  }
 }

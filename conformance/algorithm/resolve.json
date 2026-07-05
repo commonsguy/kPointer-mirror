@@ -1,196 +1,369 @@
-[
-  {
-    "name": "root-pointer-on-struct",
-    "description": "Root pointer on a struct returns the struct itself.",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "pointer": "",
-    "expect": {
-      "type": "element",
-      "element": {
+{
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "root-pointer-on-struct",
+      "description": "Root pointer on a struct returns the struct itself.",
+      "document": {
         "type": "struct",
-        "fields": { "foo": { "type": "string", "value": "bar" } }
-      }
-    }
-  },
-  {
-    "name": "resolve-string-value",
-    "description": "Resolve a string primitive at a top-level key.",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "pointer": "/foo",
-    "expect": { "type": "element", "element": { "type": "string", "value": "bar" } }
-  },
-  {
-    "name": "resolve-long-value",
-    "description": "Resolve an integer primitive at a top-level key.",
-    "document": {
-      "type": "struct",
-      "fields": { "count": { "type": "long", "value": 42 } }
-    },
-    "pointer": "/count",
-    "expect": { "type": "element", "element": { "type": "long", "value": 42 } }
-  },
-  {
-    "name": "resolve-boolean-value",
-    "description": "Resolve a boolean primitive at a top-level key.",
-    "document": {
-      "type": "struct",
-      "fields": { "active": { "type": "boolean", "value": true } }
-    },
-    "pointer": "/active",
-    "expect": { "type": "element", "element": { "type": "boolean", "value": true } }
-  },
-  {
-    "name": "resolve-null-value",
-    "description": "Resolve a null primitive at a top-level key.",
-    "document": {
-      "type": "struct",
-      "fields": { "x": { "type": "null" } }
-    },
-    "pointer": "/x",
-    "expect": { "type": "element", "element": { "type": "null" } }
-  },
-  {
-    "name": "resolve-nested-struct",
-    "description": "Resolve a value nested two levels deep in structs.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "a": {
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "pointer": "",
+      "expect": {
+        "type": "element",
+        "element": {
           "type": "struct",
-          "fields": { "b": { "type": "string", "value": "c" } }
+          "fields": {
+            "foo": {
+              "type": "string",
+              "value": "bar"
+            }
+          }
         }
       }
     },
-    "pointer": "/a/b",
-    "expect": { "type": "element", "element": { "type": "string", "value": "c" } }
-  },
-  {
-    "name": "resolve-list-element-from-struct",
-    "description": "Resolve an element inside a list that is a struct value.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "items": {
+    {
+      "name": "resolve-string-value",
+      "description": "Resolve a string primitive at a top-level key.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "pointer": "/foo",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "bar"
+        }
+      }
+    },
+    {
+      "name": "resolve-long-value",
+      "description": "Resolve an integer primitive at a top-level key.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "count": {
+            "type": "long",
+            "value": 42
+          }
+        }
+      },
+      "pointer": "/count",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "long",
+          "value": 42
+        }
+      }
+    },
+    {
+      "name": "resolve-boolean-value",
+      "description": "Resolve a boolean primitive at a top-level key.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "active": {
+            "type": "boolean",
+            "value": true
+          }
+        }
+      },
+      "pointer": "/active",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    },
+    {
+      "name": "resolve-null-value",
+      "description": "Resolve a null primitive at a top-level key.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "x": {
+            "type": "null"
+          }
+        }
+      },
+      "pointer": "/x",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "name": "resolve-nested-struct",
+      "description": "Resolve a value nested two levels deep in structs.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "a": {
+            "type": "struct",
+            "fields": {
+              "b": {
+                "type": "string",
+                "value": "c"
+              }
+            }
+          }
+        }
+      },
+      "pointer": "/a/b",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "c"
+        }
+      }
+    },
+    {
+      "name": "resolve-list-element-from-struct",
+      "description": "Resolve an element inside a list that is a struct value.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "items": {
+            "type": "list",
+            "elements": [
+              {
+                "type": "string",
+                "value": "x"
+              },
+              {
+                "type": "string",
+                "value": "y"
+              }
+            ]
+          }
+        }
+      },
+      "pointer": "/items/1",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "y"
+        }
+      }
+    },
+    {
+      "name": "root-pointer-on-list",
+      "description": "Root pointer on a list returns the list itself.",
+      "document": {
+        "type": "list",
+        "elements": [
+          {
+            "type": "string",
+            "value": "a"
+          },
+          {
+            "type": "string",
+            "value": "b"
+          }
+        ]
+      },
+      "pointer": "",
+      "expect": {
+        "type": "element",
+        "element": {
           "type": "list",
           "elements": [
-            { "type": "string", "value": "x" },
-            { "type": "string", "value": "y" }
+            {
+              "type": "string",
+              "value": "a"
+            },
+            {
+              "type": "string",
+              "value": "b"
+            }
           ]
         }
       }
     },
-    "pointer": "/items/1",
-    "expect": { "type": "element", "element": { "type": "string", "value": "y" } }
-  },
-  {
-    "name": "root-pointer-on-list",
-    "description": "Root pointer on a list returns the list itself.",
-    "document": {
-      "type": "list",
-      "elements": [
-        { "type": "string", "value": "a" },
-        { "type": "string", "value": "b" }
-      ]
-    },
-    "pointer": "",
-    "expect": {
-      "type": "element",
-      "element": {
+    {
+      "name": "resolve-list-element-from-list",
+      "description": "Resolve the first element of a root list.",
+      "document": {
         "type": "list",
         "elements": [
-          { "type": "string", "value": "a" },
-          { "type": "string", "value": "b" }
+          {
+            "type": "string",
+            "value": "a"
+          },
+          {
+            "type": "string",
+            "value": "b"
+          }
         ]
+      },
+      "pointer": "/0",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "name": "resolve-absent-key",
+      "description": "Resolving a missing key returns absent (null).",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "pointer": "/missing",
+      "expect": {
+        "type": "absent"
+      }
+    },
+    {
+      "name": "resolve-into-primitive-error",
+      "description": "Navigating through a primitive intermediate value is an error.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "pointer": "/foo/nested",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-3001"
+      }
+    },
+    {
+      "name": "resolve-tilde-encoded-key",
+      "description": "RFC 6901 ~0 and ~1 escapes decode correctly during resolution.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "a~b": {
+            "type": "string",
+            "value": "tilde"
+          },
+          "c/d": {
+            "type": "string",
+            "value": "slash"
+          }
+        }
+      },
+      "pointer": "/a~0b",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "tilde"
+        }
+      }
+    },
+    {
+      "name": "resolve-tilde-zero-one-ordering",
+      "description": "~01 decodes as ~0 (to ~) then literal 1, yielding the key ~1 \u2014 not / (which requires ~1).",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "a~1b": {
+            "type": "string",
+            "value": "correct"
+          },
+          "a/b": {
+            "type": "string",
+            "value": "wrong"
+          }
+        }
+      },
+      "pointer": "/a~01b",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "correct"
+        }
+      }
+    },
+    {
+      "name": "resolve-numeric-key-on-struct",
+      "description": "A numeric-looking segment /0 on a struct is a literal key lookup, not an integer index.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "0": {
+            "type": "string",
+            "value": "found"
+          }
+        }
+      },
+      "pointer": "/0",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "found"
+        }
+      }
+    },
+    {
+      "name": "resolve-list-index-not-integer",
+      "description": "A non-integer segment addressing a list is an error.",
+      "document": {
+        "type": "list",
+        "elements": [
+          {
+            "type": "string",
+            "value": "a"
+          }
+        ]
+      },
+      "pointer": "/foo",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-3002"
+      }
+    },
+    {
+      "name": "resolve-list-index-out-of-range-absent",
+      "description": "An out-of-range list index resolves to absent (Direction B), not an error.",
+      "document": {
+        "type": "list",
+        "elements": [
+          {
+            "type": "string",
+            "value": "a"
+          }
+        ]
+      },
+      "pointer": "/9",
+      "expect": {
+        "type": "absent"
       }
     }
-  },
-  {
-    "name": "resolve-list-element-from-list",
-    "description": "Resolve the first element of a root list.",
-    "document": {
-      "type": "list",
-      "elements": [
-        { "type": "string", "value": "a" },
-        { "type": "string", "value": "b" }
-      ]
-    },
-    "pointer": "/0",
-    "expect": { "type": "element", "element": { "type": "string", "value": "a" } }
-  },
-  {
-    "name": "resolve-absent-key",
-    "description": "Resolving a missing key returns absent (null).",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "pointer": "/missing",
-    "expect": { "type": "absent" }
-  },
-  {
-    "name": "resolve-into-primitive-error",
-    "description": "Navigating through a primitive intermediate value is an error.",
-    "document": {
-      "type": "struct",
-      "fields": { "foo": { "type": "string", "value": "bar" } }
-    },
-    "pointer": "/foo/nested",
-    "expect": { "type": "error", "errorCode": "KP-3001" }
-  },
-  {
-    "name": "resolve-tilde-encoded-key",
-    "description": "RFC 6901 ~0 and ~1 escapes decode correctly during resolution.",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "a~b": { "type": "string", "value": "tilde" },
-        "c/d": { "type": "string", "value": "slash" }
-      }
-    },
-    "pointer": "/a~0b",
-    "expect": { "type": "element", "element": { "type": "string", "value": "tilde" } }
-  },
-  {
-    "name": "resolve-tilde-zero-one-ordering",
-    "description": "~01 decodes as ~0 (to ~) then literal 1, yielding the key ~1 — not / (which requires ~1).",
-    "document": {
-      "type": "struct",
-      "fields": {
-        "a~1b": { "type": "string", "value": "correct" },
-        "a/b": { "type": "string", "value": "wrong" }
-      }
-    },
-    "pointer": "/a~01b",
-    "expect": { "type": "element", "element": { "type": "string", "value": "correct" } }
-  },
-  {
-    "name": "resolve-numeric-key-on-struct",
-    "description": "A numeric-looking segment /0 on a struct is a literal key lookup, not an integer index.",
-    "document": {
-      "type": "struct",
-      "fields": { "0": { "type": "string", "value": "found" } }
-    },
-    "pointer": "/0",
-    "expect": { "type": "element", "element": { "type": "string", "value": "found" } }
-  },
-  {
-    "name": "resolve-list-index-not-integer",
-    "description": "A non-integer segment addressing a list is an error.",
-    "document": { "type": "list", "elements": [{ "type": "string", "value": "a" }] },
-    "pointer": "/foo",
-    "expect": { "type": "error", "errorCode": "KP-3002" }
-  },
-  {
-    "name": "resolve-list-index-out-of-range-absent",
-    "description": "An out-of-range list index resolves to absent (Direction B), not an error.",
-    "document": { "type": "list", "elements": [{ "type": "string", "value": "a" }] },
-    "pointer": "/9",
-    "expect": { "type": "absent" }
-  }
-]
+  ]
+}

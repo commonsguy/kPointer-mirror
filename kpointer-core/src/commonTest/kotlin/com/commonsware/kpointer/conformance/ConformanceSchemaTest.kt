@@ -92,7 +92,9 @@ val ConformanceSchemaSuite by testSuite {
           } ?: error("fixture not found: $dir/$name")
 
         val names =
-          Json.parseToJsonElement(fixtureJson).jsonArray.map {
+          (Json.parseToJsonElement(fixtureJson).jsonObject["cases"]?.jsonArray
+              ?: error("fixture $dir/$name missing 'cases' array"))
+            .map {
             it.jsonObject["name"]?.jsonPrimitive?.content
               ?: error("fixture item missing 'name' field")
           }

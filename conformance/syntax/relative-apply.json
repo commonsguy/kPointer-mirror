@@ -1,162 +1,165 @@
-[
-  {
-    "name": "descend-from-current",
-    "description": "0/child navigates to a child of the current location.",
-    "base": "/a/b",
-    "relative": "0/c",
-    "expect": {
-      "type": "pointer",
-      "rfc6901": "/a/b/c"
+{
+  "version": "0.1.0",
+  "cases": [
+    {
+      "name": "descend-from-current",
+      "description": "0/child navigates to a child of the current location.",
+      "base": "/a/b",
+      "relative": "0/c",
+      "expect": {
+        "type": "pointer",
+        "rfc6901": "/a/b/c"
+      }
+    },
+    {
+      "name": "up-one-level",
+      "description": "1 navigates one level up without descending further.",
+      "base": "/a/b",
+      "relative": "1",
+      "expect": {
+        "type": "pointer",
+        "rfc6901": "/a"
+      }
+    },
+    {
+      "name": "up-one-then-sibling",
+      "description": "1/c navigates up one level then to a sibling path.",
+      "base": "/a/b",
+      "relative": "1/c",
+      "expect": {
+        "type": "pointer",
+        "rfc6901": "/a/c"
+      }
+    },
+    {
+      "name": "up-to-root",
+      "description": "1 from a depth-1 pointer reaches the root.",
+      "base": "/a",
+      "relative": "1",
+      "expect": {
+        "type": "pointer",
+        "rfc6901": ""
+      }
+    },
+    {
+      "name": "up-two-then-down",
+      "description": "2/x/y navigates up two levels then descends.",
+      "base": "/a/b/c",
+      "relative": "2/x/y",
+      "expect": {
+        "type": "pointer",
+        "rfc6901": "/a/x/y"
+      }
+    },
+    {
+      "name": "key-query-at-current",
+      "description": "0# at a non-integer segment returns the segment as a Key.",
+      "base": "/a/b",
+      "relative": "0#",
+      "expect": {
+        "type": "key",
+        "key": "b"
+      }
+    },
+    {
+      "name": "index-query-at-current",
+      "description": "0# at an integer-valued segment returns an Index.",
+      "base": "/a/2",
+      "relative": "0#",
+      "expect": {
+        "type": "index",
+        "index": 2
+      }
+    },
+    {
+      "name": "index-adjust-increment",
+      "description": "0+1# increments the array index by 1.",
+      "base": "/a/2",
+      "relative": "0+1#",
+      "expect": {
+        "type": "index",
+        "index": 3
+      }
+    },
+    {
+      "name": "index-adjust-decrement",
+      "description": "0-1# decrements the array index by 1.",
+      "base": "/a/3",
+      "relative": "0-1#",
+      "expect": {
+        "type": "index",
+        "index": 2
+      }
+    },
+    {
+      "name": "error-too-many-levels-up",
+      "description": "Requesting more levels up than the pointer depth is an error.",
+      "base": "/a",
+      "relative": "5",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2002"
+      }
+    },
+    {
+      "name": "error-hash-at-root",
+      "description": "Using # when the traversed pointer is root is an error.",
+      "base": "/a",
+      "relative": "1#",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2006"
+      }
+    },
+    {
+      "name": "error-relative-malformed-syntax",
+      "description": "A relative pointer not starting with a non-negative integer is malformed.",
+      "base": "/a",
+      "relative": "x",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2001"
+      }
+    },
+    {
+      "name": "error-relative-non-ascii-digit",
+      "description": "A relative pointer starting with a non-ASCII digit (e.g. Arabic-Indic \u0664) is malformed; the ABNF DIGIT rule is ASCII-only (%x30-39).",
+      "base": "/a",
+      "relative": "\u06641",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2001"
+      }
+    },
+    {
+      "name": "error-relative-adjust-on-root",
+      "description": "An index adjustment when the traversed pointer is root is an error.",
+      "base": "/a",
+      "relative": "1+1",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2003"
+      }
+    },
+    {
+      "name": "error-relative-adjust-non-integer",
+      "description": "An index adjustment on a non-integer segment is an error.",
+      "base": "/foo",
+      "relative": "0+1",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2004"
+      }
+    },
+    {
+      "name": "error-relative-negative-index",
+      "description": "An index adjustment producing a negative index is an error.",
+      "base": "/3",
+      "relative": "0-5",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-2005"
+      }
     }
-  },
-  {
-    "name": "up-one-level",
-    "description": "1 navigates one level up without descending further.",
-    "base": "/a/b",
-    "relative": "1",
-    "expect": {
-      "type": "pointer",
-      "rfc6901": "/a"
-    }
-  },
-  {
-    "name": "up-one-then-sibling",
-    "description": "1/c navigates up one level then to a sibling path.",
-    "base": "/a/b",
-    "relative": "1/c",
-    "expect": {
-      "type": "pointer",
-      "rfc6901": "/a/c"
-    }
-  },
-  {
-    "name": "up-to-root",
-    "description": "1 from a depth-1 pointer reaches the root.",
-    "base": "/a",
-    "relative": "1",
-    "expect": {
-      "type": "pointer",
-      "rfc6901": ""
-    }
-  },
-  {
-    "name": "up-two-then-down",
-    "description": "2/x/y navigates up two levels then descends.",
-    "base": "/a/b/c",
-    "relative": "2/x/y",
-    "expect": {
-      "type": "pointer",
-      "rfc6901": "/a/x/y"
-    }
-  },
-  {
-    "name": "key-query-at-current",
-    "description": "0# at a non-integer segment returns the segment as a Key.",
-    "base": "/a/b",
-    "relative": "0#",
-    "expect": {
-      "type": "key",
-      "key": "b"
-    }
-  },
-  {
-    "name": "index-query-at-current",
-    "description": "0# at an integer-valued segment returns an Index.",
-    "base": "/a/2",
-    "relative": "0#",
-    "expect": {
-      "type": "index",
-      "index": 2
-    }
-  },
-  {
-    "name": "index-adjust-increment",
-    "description": "0+1# increments the array index by 1.",
-    "base": "/a/2",
-    "relative": "0+1#",
-    "expect": {
-      "type": "index",
-      "index": 3
-    }
-  },
-  {
-    "name": "index-adjust-decrement",
-    "description": "0-1# decrements the array index by 1.",
-    "base": "/a/3",
-    "relative": "0-1#",
-    "expect": {
-      "type": "index",
-      "index": 2
-    }
-  },
-  {
-    "name": "error-too-many-levels-up",
-    "description": "Requesting more levels up than the pointer depth is an error.",
-    "base": "/a",
-    "relative": "5",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2002"
-    }
-  },
-  {
-    "name": "error-hash-at-root",
-    "description": "Using # when the traversed pointer is root is an error.",
-    "base": "/a",
-    "relative": "1#",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2006"
-    }
-  },
-  {
-    "name": "error-relative-malformed-syntax",
-    "description": "A relative pointer not starting with a non-negative integer is malformed.",
-    "base": "/a",
-    "relative": "x",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2001"
-    }
-  },
-  {
-    "name": "error-relative-non-ascii-digit",
-    "description": "A relative pointer starting with a non-ASCII digit (e.g. Arabic-Indic ٤) is malformed; the ABNF DIGIT rule is ASCII-only (%x30-39).",
-    "base": "/a",
-    "relative": "٤1",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2001"
-    }
-  },
-  {
-    "name": "error-relative-adjust-on-root",
-    "description": "An index adjustment when the traversed pointer is root is an error.",
-    "base": "/a",
-    "relative": "1+1",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2003"
-    }
-  },
-  {
-    "name": "error-relative-adjust-non-integer",
-    "description": "An index adjustment on a non-integer segment is an error.",
-    "base": "/foo",
-    "relative": "0+1",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2004"
-    }
-  },
-  {
-    "name": "error-relative-negative-index",
-    "description": "An index adjustment producing a negative index is an error.",
-    "base": "/3",
-    "relative": "0-5",
-    "expect": {
-      "type": "error",
-      "errorCode": "KP-2005"
-    }
-  }
-]
+  ]
+}

@@ -2,9 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kpointer.commonsware.com/conformance/syntax/relative-apply.schema.json",
   "title": "syntax/relative-apply conformance fixtures",
-  "description": "Each item tests applying a relative pointer to an absolute base pointer.",
-  "type": "array",
-  "items": { "$ref": "#/$defs/fixture" },
+  "description": "Versioned suite of relative-pointer apply test cases.",
+  "type": "object",
+  "required": ["version", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Conformance suite format version (semver)."
+    },
+    "cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fixture" },
+      "description": "Ordered list of test cases."
+    }
+  },
   "$defs": {
     "fixture": {
       "type": "object",

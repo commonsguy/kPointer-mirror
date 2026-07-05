@@ -22,6 +22,9 @@ import com.commonsware.kpointer.adapter.RebuildableKpaStruct
 import com.commonsware.kpointer.adapter.canonicalErrorCode
 import com.commonsware.kpointer.adapter.mutate
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
 /** Runs [AlgorithmMutateFixture]s and reports whether each fixture passes or fails. */
 internal object AlgorithmMutateConformanceRunner {
@@ -74,6 +77,12 @@ internal object AlgorithmMutateConformanceRunner {
     }
   }
 
-  /** Decodes a JSON string into a list of [AlgorithmMutateFixture]s. */
-  fun parseFixtures(json: String): List<AlgorithmMutateFixture> = fixtureJson.decodeFromString(json)
+  /** Decodes a JSON string (versioned suite envelope) into a list of [AlgorithmMutateFixture]s. */
+  fun parseFixtures(json: String): List<AlgorithmMutateFixture> {
+    val cases =
+      Json.parseToJsonElement(json).jsonObject["cases"]?.jsonArray
+        ?: error("algorithm/mutate fixture JSON missing 'cases' array")
+
+    return fixtureJson.decodeFromJsonElement(cases)
+  }
 }
