@@ -79,9 +79,10 @@ internal sealed interface SyntaxParseExpect {
   /**
    * Parsing is expected to fail.
    *
-   * @property errorKind The canonical `errorKind` the failure must match, or `null` to accept any failure.
+   * @property errorCode The canonical `errorCode` (e.g. `"KP-1001"`) the failure must match, or `null` to accept any
+   *   failure.
    */
-  @Serializable @SerialName("error") class Error(val errorKind: String? = null) : SyntaxParseExpect
+  @Serializable @SerialName("error") class Error(val errorCode: String? = null) : SyntaxParseExpect
 }
 
 /**
@@ -149,7 +150,8 @@ internal sealed interface RelativeApplyResult {
   /**
    * Applying the relative pointer is expected to fail.
    *
-   * @property errorKind The canonical `errorKind` the failure must match, or `null` to accept any failure.
+   * @property errorCode The canonical `errorCode` (e.g. `"KP-2001"`) the failure must match, or `null` to accept any
+   *   failure.
    */
-  @Serializable @SerialName("error") class Error(val errorKind: String? = null) : RelativeApplyResult
+  @Serializable @SerialName("error") class Error(val errorCode: String? = null) : RelativeApplyResult
 }

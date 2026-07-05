@@ -17,23 +17,22 @@
 package com.commonsware.kpointer.adapter
 
 /**
- * Returns the canonical error-kind string for this [KpaAccessError], as used in conformance fixture JSON files.
+ * Returns the canonical conformance error code for this [KpaAccessError], as used in conformance fixture JSON files.
  *
- * [MutateListIndexNotInteger] and [MutateListIndexOutOfRange] intentionally map to the same string
- * (`mutate-invalid-list-index`); the two exception types exist only to preserve their distinct standard-library
- * supertypes.
+ * [MutateListIndexNotInteger] and [MutateListIndexOutOfRange] intentionally map to the same code
+ * (`KP-4004`); the two exception types exist only to preserve their distinct standard-library supertypes.
  *
- * @return The canonical `errorKind` string for this failure.
+ * @return The canonical `errorCode` string (e.g. `"KP-3001"`) for this failure.
  * @receiver The adapter failure raised while resolving or mutating a document.
  */
-public fun KpaAccessError.canonicalErrorKind(): String =
+public fun KpaAccessError.canonicalErrorCode(): String =
   when (this) {
-    is ResolveThroughPrimitive -> "resolve-through-primitive"
-    is ResolveListIndexNotInteger -> "resolve-list-index-not-integer"
-    is MutateRoot -> "mutate-root"
-    is MutateRemoveAbsent -> "mutate-remove-absent"
-    is MutateThroughNonContainer -> "mutate-through-non-container"
-    is MutateListIndexNotInteger -> "mutate-invalid-list-index"
-    is MutateListIndexOutOfRange -> "mutate-invalid-list-index"
-    is MutateAppendTokenMisused -> "mutate-append-token-misused"
+    is ResolveThroughPrimitive -> "KP-3001"
+    is ResolveListIndexNotInteger -> "KP-3002"
+    is MutateRoot -> "KP-4001"
+    is MutateRemoveAbsent -> "KP-4002"
+    is MutateThroughNonContainer -> "KP-4003"
+    is MutateListIndexNotInteger -> "KP-4004"
+    is MutateListIndexOutOfRange -> "KP-4004"
+    is MutateAppendTokenMisused -> "KP-4005"
   }

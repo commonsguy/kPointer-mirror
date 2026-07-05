@@ -2,7 +2,8 @@
 
 This page is the authoritative reference for the shape of each fixture file in the
 [conformance suite](index.md). Read it alongside the JSON files in `conformance/` when writing a
-runner or adding new fixtures.
+runner or adding new fixtures. For the full list of `errorCode` values used in `{ "type": "error" }`
+expectations, see the [Error Codes](error-codes.md) page.
 
 ## `syntax/parsing.json`
 
@@ -38,8 +39,8 @@ Tests that a pointer string is parsed (or rejected) correctly.
   "depth": 0,         // normative — number of segments
   "isRoot": true }    // normative — equivalent to depth == 0
 
-// Parsing must fail
-{ "type": "error" }
+// Parsing must fail; errorCode is optional — see Error Codes page
+{ "type": "error", "errorCode": "KP-1001" }  // normative when present
 ```
 
 ---
@@ -70,8 +71,8 @@ Tests that a relative pointer string applied to an absolute base pointer produce
 // '#' query — resolved segment is a string key
 { "type": "key", "key": "b" }             // normative
 
-// Application must fail
-{ "type": "error" }
+// Application must fail; errorCode is optional — see Error Codes page
+{ "type": "error", "errorCode": "KP-2001" }  // normative when present
 ```
 
 ---
@@ -118,8 +119,8 @@ Tests that an absolute pointer resolves correctly against a document.
 // Pointer targeted a key/index that does not exist
 { "type": "absent" }                      // normative
 
-// Resolution must fail
-{ "type": "error" }
+// Resolution must fail; errorCode is optional — see Error Codes page
+{ "type": "error", "errorCode": "KP-3001" }  // normative when present
 ```
 
 The distinction between `absent` and `error` is normative — see
@@ -159,8 +160,8 @@ Mutations are applied in order. Each operates on the document produced by the pr
 // All mutations succeeded; this is the final document
 { "type": "document", "document": { … } }  // normative
 
-// One or more mutations must fail
-{ "type": "error" }
+// One or more mutations must fail; errorCode is optional — see Error Codes page
+{ "type": "error", "errorCode": "KP-4001" }  // normative when present
 ```
 
 ---

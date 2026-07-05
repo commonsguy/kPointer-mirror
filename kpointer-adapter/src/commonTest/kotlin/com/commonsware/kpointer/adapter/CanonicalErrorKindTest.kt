@@ -32,7 +32,7 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleStruct(persistentMapOf("a" to SimplePrimitive("x")))[KPointer.from("/a/b")]
       }
 
-    error.canonicalErrorKind() shouldBe "resolve-through-primitive"
+    error.canonicalErrorCode() shouldBe "KP-3001"
   }
 
   test("ResolveListIndexNotInteger") {
@@ -41,14 +41,14 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleList(persistentListOf(SimplePrimitive("a")))[KPointer.from("/foo")]
       }
 
-    error.canonicalErrorKind() shouldBe "resolve-list-index-not-integer"
+    error.canonicalErrorCode() shouldBe "KP-3002"
   }
 
   test("MutateRoot") {
     val error =
       shouldThrow<MutateRoot> { SimpleStruct(persistentMapOf("a" to SimplePrimitive("x"))).mutate { remove("") } }
 
-    error.canonicalErrorKind() shouldBe "mutate-root"
+    error.canonicalErrorCode() shouldBe "KP-4001"
   }
 
   test("MutateRemoveAbsent") {
@@ -57,7 +57,7 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleStruct(persistentMapOf("a" to SimplePrimitive("x"))).mutate { remove("/missing") }
       }
 
-    error.canonicalErrorKind() shouldBe "mutate-remove-absent"
+    error.canonicalErrorCode() shouldBe "KP-4002"
   }
 
   test("MutateThroughNonContainer") {
@@ -66,7 +66,7 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleStruct(persistentMapOf("a" to SimplePrimitive("x"))).mutate { "/a/b" to "y" }
       }
 
-    error.canonicalErrorKind() shouldBe "mutate-through-non-container"
+    error.canonicalErrorCode() shouldBe "KP-4003"
   }
 
   test("MutateListIndexNotInteger") {
@@ -75,7 +75,7 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleList(persistentListOf(SimplePrimitive("a"))).mutate { "/foo" to "x" }
       }
 
-    error.canonicalErrorKind() shouldBe "mutate-invalid-list-index"
+    error.canonicalErrorCode() shouldBe "KP-4004"
   }
 
   test("MutateListIndexOutOfRange") {
@@ -84,7 +84,7 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleList(persistentListOf(SimplePrimitive("a"))).mutate { "/5" to "x" }
       }
 
-    error.canonicalErrorKind() shouldBe "mutate-invalid-list-index"
+    error.canonicalErrorCode() shouldBe "KP-4004"
   }
 
   test("MutateAppendTokenMisused") {
@@ -93,6 +93,6 @@ val CanonicalErrorKindTestSuite by testSuite {
         SimpleList(persistentListOf(SimplePrimitive("a"))).mutate { remove("/-") }
       }
 
-    error.canonicalErrorKind() shouldBe "mutate-append-token-misused"
+    error.canonicalErrorCode() shouldBe "KP-4005"
   }
 }

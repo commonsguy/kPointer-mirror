@@ -50,6 +50,6 @@ internal sealed interface AlgorithmMutateExpect {
   /** All mutations succeeded and the resulting document matches [document]. */
   @Serializable @SerialName("document") data class Document(val document: SimpleDocElement) : AlgorithmMutateExpect
 
-  /** At least one mutation is expected to fail. [errorKind] is the canonical kind to match, or `null` for any. */
-  @Serializable @SerialName("error") data class Error(val errorKind: String? = null) : AlgorithmMutateExpect
+  /** At least one mutation is expected to fail. [errorCode] is the canonical code (e.g. `"KP-4001"`) to match, or `null` for any. */
+  @Serializable @SerialName("error") data class Error(val errorCode: String? = null) : AlgorithmMutateExpect
 }

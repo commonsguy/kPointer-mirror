@@ -58,6 +58,7 @@ nav = [
   ]},
   { "Porting" = [
     { "The Conformance Suite" = "porting/index.md" },
+    { "Error Codes" = "porting/error-codes.md" },
     { "Fixture Schemas" = "porting/fixture-schemas.md" },
     { "Writing a Workalike" = "porting/workalike.md" },
   ]},

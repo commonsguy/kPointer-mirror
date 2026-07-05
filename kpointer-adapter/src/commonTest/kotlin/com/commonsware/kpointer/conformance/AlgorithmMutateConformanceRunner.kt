@@ -19,7 +19,7 @@ package com.commonsware.kpointer.conformance
 import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.RebuildableKpaStruct
-import com.commonsware.kpointer.adapter.canonicalErrorKind
+import com.commonsware.kpointer.adapter.canonicalErrorCode
 import com.commonsware.kpointer.adapter.mutate
 import kotlinx.serialization.json.Json
 
@@ -52,7 +52,7 @@ internal object AlgorithmMutateConformanceRunner {
         } catch (e: RuntimeException) {
           return when (fixture.expect) {
             is AlgorithmMutateExpect.Error ->
-              checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KpaAccessError)?.canonicalErrorKind())
+              checkErrorCode(fixture.name, fixture.expect.errorCode, (e as? KpaAccessError)?.canonicalErrorCode())
             else ->
               ConformanceResult.Failed(name = fixture.name, expected = "success", actual = "<error: ${e.message}>")
           }
@@ -60,7 +60,7 @@ internal object AlgorithmMutateConformanceRunner {
     }
 
     return when (val expect = fixture.expect) {
-      is AlgorithmMutateExpect.Error -> checkErrorKind(fixture.name, expect.errorKind, null)
+      is AlgorithmMutateExpect.Error -> checkErrorCode(fixture.name, expect.errorCode, null)
       is AlgorithmMutateExpect.Document ->
         if (expect.document.matches(current)) {
           ConformanceResult.Passed(fixture.name)

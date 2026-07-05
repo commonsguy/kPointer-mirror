@@ -18,7 +18,7 @@ package com.commonsware.kpointer.conformance
 
 import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.KPointerException
-import com.commonsware.kpointer.canonicalErrorKind
+import com.commonsware.kpointer.canonicalErrorCode
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -53,7 +53,7 @@ val SyntaxParseCoreSuite by testSuite {
         is SyntaxParseExpect.Error -> {
           val error = outcome.exceptionOrNull().shouldBeInstanceOf<KPointerException>()
 
-          expect.errorKind?.let { error.canonicalErrorKind() shouldBe it }
+          expect.errorCode?.let { error.canonicalErrorCode() shouldBe it }
         }
       }
     }

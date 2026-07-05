@@ -20,27 +20,27 @@ import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.matchers.types.shouldBeInstanceOf
 
 val ErrorKindRunnerTestSuite by testSuite {
-  fun fixtureWith(errorKind: String?): AlgorithmResolveFixture =
+  fun fixtureWith(errorCode: String?): AlgorithmResolveFixture =
     AlgorithmResolveFixture(
       name = "resolve-through-primitive",
       document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
       pointer = "/a/nested",
-      expect = AlgorithmResolveExpect.Error(errorKind),
+      expect = AlgorithmResolveExpect.Error(errorCode),
     )
 
-  test("matching errorKind passes") {
-    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith("resolve-through-primitive"))
+  test("matching errorCode passes") {
+    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith("KP-3001"))
 
     result.shouldBeInstanceOf<ConformanceResult.Passed>()
   }
 
-  test("mismatched errorKind fails") {
-    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith("mutate-root"))
+  test("mismatched errorCode fails") {
+    val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith("KP-4001"))
 
     result.shouldBeInstanceOf<ConformanceResult.Failed>()
   }
 
-  test("null errorKind accepts any failure") {
+  test("null errorCode accepts any failure") {
     val result = AlgorithmResolveConformanceRunner.runFixture(fixtureWith(null))
 
     result.shouldBeInstanceOf<ConformanceResult.Passed>()

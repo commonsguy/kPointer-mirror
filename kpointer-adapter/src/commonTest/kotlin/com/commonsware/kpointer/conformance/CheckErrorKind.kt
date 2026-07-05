@@ -17,17 +17,17 @@
 package com.commonsware.kpointer.conformance
 
 /**
- * Decides a fixture outcome for an operation that failed as expected, honoring the fixture's optional `errorKind`.
+ * Decides a fixture outcome for an operation that failed as expected, honoring the fixture's optional `errorCode`.
  *
- * When [expected] is `null` the fixture accepts any failure. Otherwise the [actual] kind must equal [expected].
+ * When [expected] is `null` the fixture accepts any failure. Otherwise the [actual] code must equal [expected].
  */
-internal fun checkErrorKind(name: String, expected: String?, actual: String?): ConformanceResult =
+internal fun checkErrorCode(name: String, expected: String?, actual: String?): ConformanceResult =
   if (expected == null || expected == actual) {
     ConformanceResult.Passed(name)
   } else {
     ConformanceResult.Failed(
       name = name,
-      expected = "error kind '$expected'",
-      actual = "error kind '${actual ?: "<none>"}'",
+      expected = "error code '$expected'",
+      actual = "error code '${actual ?: "<none>"}'",
     )
   }

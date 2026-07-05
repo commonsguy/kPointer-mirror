@@ -77,7 +77,7 @@ val AlgorithmRunnerFailureSuite by testSuite {
         name = "test",
         document = doc,
         mutations = emptyList(),
-        expect = AlgorithmMutateExpect.Error(errorKind = "mutate-remove-absent"),
+        expect = AlgorithmMutateExpect.Error(errorCode = "KP-4002"),
       )
 
     AlgorithmMutateConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
@@ -89,7 +89,7 @@ val AlgorithmRunnerFailureSuite by testSuite {
         name = "test",
         document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
         mutations = listOf(AlgorithmMutation.Remove("/missing")),
-        expect = AlgorithmMutateExpect.Error(errorKind = "mutate-remove-absent"),
+        expect = AlgorithmMutateExpect.Error(errorCode = "KP-4002"),
       )
 
     AlgorithmMutateConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
@@ -101,7 +101,7 @@ val AlgorithmRunnerFailureSuite by testSuite {
         name = "test",
         document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
         mutations = listOf(AlgorithmMutation.Set("..foo", SimpleDocElement.StringElement("y"))),
-        expect = AlgorithmMutateExpect.Error(errorKind = null),
+        expect = AlgorithmMutateExpect.Error(errorCode = null),
       )
 
     AlgorithmMutateConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
@@ -180,7 +180,7 @@ val AlgorithmRunnerFailureSuite by testSuite {
         name = "test",
         document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
         pointer = "/a/nested",
-        expect = AlgorithmResolveExpect.Error(errorKind = "resolve-through-primitive"),
+        expect = AlgorithmResolveExpect.Error(errorCode = "KP-3001"),
       )
 
     AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
@@ -192,7 +192,7 @@ val AlgorithmRunnerFailureSuite by testSuite {
         name = "test",
         document = SimpleDocElement.StructElement(mapOf("a" to SimpleDocElement.StringElement("x"))),
         pointer = "/a",
-        expect = AlgorithmResolveExpect.Error(errorKind = "resolve-through-primitive"),
+        expect = AlgorithmResolveExpect.Error(errorCode = "KP-3001"),
       )
 
     AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Failed>()
@@ -216,7 +216,7 @@ val AlgorithmRunnerFailureSuite by testSuite {
         name = "test",
         document = SimpleDocElement.StringElement("x"),
         pointer = "/a",
-        expect = AlgorithmResolveExpect.Error(errorKind = null),
+        expect = AlgorithmResolveExpect.Error(errorCode = null),
       )
 
     AlgorithmResolveConformanceRunner.runFixture(fixture).shouldBeInstanceOf<ConformanceResult.Passed>()
@@ -337,12 +337,12 @@ val AlgorithmRunnerFailureSuite by testSuite {
       .matches(kpa) shouldBe false
   }
 
-  // ─── checkErrorKind ─────────────────────────────────────────────────────────
+  // ─── checkErrorCode ─────────────────────────────────────────────────────────
 
-  test("checkErrorKind: null actual with non-null expected") {
-    val result = checkErrorKind("test", "some-kind", null)
+  test("checkErrorCode: null actual with non-null expected") {
+    val result = checkErrorCode("test", "KP-1001", null)
 
     val failed = result.shouldBeInstanceOf<ConformanceResult.Failed>()
-    failed.actual shouldBe "error kind '<none>'"
+    failed.actual shouldBe "error code '<none>'"
   }
 }

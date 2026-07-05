@@ -252,7 +252,7 @@
       "fields": { "foo": { "type": "string", "value": "bar" } }
     },
     "mutations": [{ "type": "remove", "pointer": "/missing" }],
-    "expect": { "type": "error", "errorKind": "mutate-remove-absent" }
+    "expect": { "type": "error", "errorCode": "KP-4002" }
   },
   {
     "name": "error-set-root-pointer",
@@ -264,7 +264,7 @@
     "mutations": [
       { "type": "set", "pointer": "", "value": { "type": "string", "value": "x" } }
     ],
-    "expect": { "type": "error", "errorKind": "mutate-root" }
+    "expect": { "type": "error", "errorCode": "KP-4001" }
   },
   {
     "name": "error-remove-root-pointer",
@@ -274,7 +274,7 @@
       "fields": { "foo": { "type": "string", "value": "bar" } }
     },
     "mutations": [{ "type": "remove", "pointer": "" }],
-    "expect": { "type": "error", "errorKind": "mutate-root" }
+    "expect": { "type": "error", "errorCode": "KP-4001" }
   },
   {
     "name": "error-mutate-through-non-container",
@@ -286,7 +286,7 @@
     "mutations": [
       { "type": "set", "pointer": "/a/b", "value": { "type": "string", "value": "y" } }
     ],
-    "expect": { "type": "error", "errorKind": "mutate-through-non-container" }
+    "expect": { "type": "error", "errorCode": "KP-4003" }
   },
   {
     "name": "error-mutate-list-index-not-integer",
@@ -298,7 +298,7 @@
     "mutations": [
       { "type": "set", "pointer": "/arr/foo", "value": { "type": "string", "value": "y" } }
     ],
-    "expect": { "type": "error", "errorKind": "mutate-invalid-list-index" }
+    "expect": { "type": "error", "errorCode": "KP-4004" }
   },
   {
     "name": "error-mutate-list-index-out-of-range",
@@ -310,7 +310,7 @@
     "mutations": [
       { "type": "set", "pointer": "/arr/9", "value": { "type": "string", "value": "y" } }
     ],
-    "expect": { "type": "error", "errorKind": "mutate-invalid-list-index" }
+    "expect": { "type": "error", "errorCode": "KP-4004" }
   },
   {
     "name": "error-mutate-append-token-misused",
@@ -320,6 +320,6 @@
       "fields": { "arr": { "type": "list", "elements": [{ "type": "string", "value": "a" }] } }
     },
     "mutations": [{ "type": "remove", "pointer": "/arr/-" }],
-    "expect": { "type": "error", "errorKind": "mutate-append-token-misused" }
+    "expect": { "type": "error", "errorCode": "KP-4005" }
   }
 ]

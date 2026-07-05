@@ -96,7 +96,7 @@
     "relative": "5",
     "expect": {
       "type": "error",
-      "errorKind": "relative-levels-exceed-depth"
+      "errorCode": "KP-2002"
     }
   },
   {
@@ -106,7 +106,7 @@
     "relative": "1#",
     "expect": {
       "type": "error",
-      "errorKind": "relative-hash-on-root"
+      "errorCode": "KP-2006"
     }
   },
   {
@@ -116,7 +116,7 @@
     "relative": "x",
     "expect": {
       "type": "error",
-      "errorKind": "relative-malformed-syntax"
+      "errorCode": "KP-2001"
     }
   },
   {
@@ -126,7 +126,7 @@
     "relative": "٤1",
     "expect": {
       "type": "error",
-      "errorKind": "relative-malformed-syntax"
+      "errorCode": "KP-2001"
     }
   },
   {
@@ -136,7 +136,7 @@
     "relative": "1+1",
     "expect": {
       "type": "error",
-      "errorKind": "relative-adjust-on-root"
+      "errorCode": "KP-2003"
     }
   },
   {
@@ -146,7 +146,7 @@
     "relative": "0+1",
     "expect": {
       "type": "error",
-      "errorKind": "relative-adjust-non-integer"
+      "errorCode": "KP-2004"
     }
   },
   {
@@ -156,7 +156,7 @@
     "relative": "0-5",
     "expect": {
       "type": "error",
-      "errorKind": "relative-negative-index"
+      "errorCode": "KP-2005"
     }
   }
 ]

@@ -43,6 +43,6 @@ internal sealed interface AlgorithmResolveExpect {
   /** Resolution returned `null` (the key is absent from the document). */
   @Serializable @SerialName("absent") object Absent : AlgorithmResolveExpect
 
-  /** Resolution is expected to fail. [errorKind] is the canonical kind to match, or `null` for any. */
-  @Serializable @SerialName("error") data class Error(val errorKind: String? = null) : AlgorithmResolveExpect
+  /** Resolution is expected to fail. [errorCode] is the canonical code (e.g. `"KP-3001"`) to match, or `null` for any. */
+  @Serializable @SerialName("error") data class Error(val errorCode: String? = null) : AlgorithmResolveExpect
 }

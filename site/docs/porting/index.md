@@ -39,40 +39,22 @@ does not apply.
 | `key` / `index` | `relative-apply` | ✅ |
 | `element` | `resolve` | ✅ |
 | `document` | `mutate` | ✅ |
-| `type: "error"` (+ `errorKind`) | all | ✅ (see below) |
+| `type: "error"` (+ `errorCode`) | all | ✅ (see below) |
 
-## Error kinds
+## Error codes
 
-Every `{ "type": "error", … }` expectation may carry an `errorKind` — a language-neutral string
-naming *why* the operation failed. `errorKind` is **normative output**: a conforming implementation
-must fail with the named kind. *How* the failure materializes is unconstrained, such as a Kotlin exception
-hierarchy, a Rust `Result`/`enum`, or a TypeScript tagged error. When `errorKind` is absent or `null`,
-the fixture accepts any failure.
+Every `{ "type": "error", … }` expectation may carry an `errorCode` — a `KP-XXXX` string naming
+*which* specific failure the conforming implementation must raise. `errorCode` is **normative
+output**: a runner must fail with the named code. *How* the failure materializes is unconstrained.
+When `errorCode` is absent or `null`, the fixture accepts any failure.
 
-| `errorKind` | Layer | Normative? | Meaning |
-|-------------|-------|:----------:|---------|
-| `pointer-missing-leading-slash` | parse | ✅ | RFC 6901 string did not start with `/` |
-| `fragment-missing-hash` | parse | ✅ | Fragment string did not start with `#` |
-| `fragment-malformed-percent-encoding` | parse | ✅ | Truncated or invalid `%XX` in a fragment |
-| `dot-empty-segment` | parse | ⚠️ advisory | Dot-notation produced an empty segment; skip if dot-notation is unsupported |
-| `relative-malformed-syntax` | relative | ✅ | Relative pointer syntactically malformed (empty, no leading digit, leading zero, bad adjustment, trailing junk) |
-| `relative-levels-exceed-depth` | relative | ✅ | Requested more levels up than the base depth |
-| `relative-adjust-on-root` | relative | ✅ | Index adjustment applied at the root |
-| `relative-adjust-non-integer` | relative | ✅ | Index adjustment on a non-integer segment |
-| `relative-negative-index` | relative | ✅ | Index adjustment produced a negative index |
-| `relative-hash-on-root` | relative | ✅ | `#` used when the resolved pointer is root |
-| `resolve-through-primitive` | resolve | ✅ | Navigated through a primitive intermediate value |
-| `resolve-list-index-not-integer` | resolve | ✅ | Non-integer segment addressing a list |
-| `mutate-root` | mutate | ✅ | Set or remove targeted the root pointer |
-| `mutate-remove-absent` | mutate | ✅ | Removed a struct key that is not present |
-| `mutate-through-non-container` | mutate | ✅ | Navigated into an absent or primitive intermediate |
-| `mutate-invalid-list-index` | mutate | ✅ | List index is non-integer or out of range |
-| `mutate-append-token-misused` | mutate | ✅ | `-` used at an intermediate position or for removal |
+The full table of error codes — with layer, normative status, and meaning for each — is on the
+[Error Codes](error-codes.md) page.
 
 !!! note "Numeric overflow is deliberately unspecified"
 
     The relative-pointer draft declares no maximum for the levels-up prefix or the `+N`/`-N`
-    adjustment, so overflow is **port-specific**: no `errorKind`, no fixture. A port may choose its
+    adjustment, so overflow is **port-specific**: no error code, no fixture. A port may choose its
     own behavior for arbitrarily large numbers.
 
 ### Absent versus error

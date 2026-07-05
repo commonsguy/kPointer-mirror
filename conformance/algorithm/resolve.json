@@ -141,7 +141,7 @@
       "fields": { "foo": { "type": "string", "value": "bar" } }
     },
     "pointer": "/foo/nested",
-    "expect": { "type": "error", "errorKind": "resolve-through-primitive" }
+    "expect": { "type": "error", "errorCode": "KP-3001" }
   },
   {
     "name": "resolve-tilde-encoded-key",
@@ -184,7 +184,7 @@
     "description": "A non-integer segment addressing a list is an error.",
     "document": { "type": "list", "elements": [{ "type": "string", "value": "a" }] },
     "pointer": "/foo",
-    "expect": { "type": "error", "errorKind": "resolve-list-index-not-integer" }
+    "expect": { "type": "error", "errorCode": "KP-3002" }
   },
   {
     "name": "resolve-list-index-out-of-range-absent",

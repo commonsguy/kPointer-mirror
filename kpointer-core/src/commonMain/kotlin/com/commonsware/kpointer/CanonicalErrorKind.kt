@@ -17,25 +17,25 @@
 package com.commonsware.kpointer
 
 /**
- * Maps this core parse/relative failure to its canonical, language-neutral `errorKind` string.
+ * Maps this core parse/relative failure to its canonical conformance error code.
  *
  * This is the single place the Kotlin [KPointerException] subtypes are translated into the language-neutral vocabulary
  * that the shared conformance fixtures assert against. [RelativeMalformedSyntax] intentionally collapses every
- * syntactic relative-pointer failure into one kind (`relative-malformed-syntax`).
+ * syntactic relative-pointer failure into one code (`KP-2001`).
  *
- * @return The canonical `errorKind` string for this exception.
+ * @return The canonical `errorCode` string (e.g. `"KP-1001"`) for this exception.
  * @receiver The core exception raised while parsing a pointer string or applying a relative pointer.
  */
-public fun KPointerException.canonicalErrorKind(): String =
+public fun KPointerException.canonicalErrorCode(): String =
   when (this) {
-    is PointerMissingLeadingSlash -> "pointer-missing-leading-slash"
-    is FragmentMissingHash -> "fragment-missing-hash"
-    is FragmentMalformedPercentEncoding -> "fragment-malformed-percent-encoding"
-    is DotEmptySegment -> "dot-empty-segment"
-    is RelativeMalformedSyntax -> "relative-malformed-syntax"
-    is RelativeLevelsExceedDepth -> "relative-levels-exceed-depth"
-    is RelativeAdjustOnRoot -> "relative-adjust-on-root"
-    is RelativeAdjustNonInteger -> "relative-adjust-non-integer"
-    is RelativeNegativeIndex -> "relative-negative-index"
-    is RelativeHashOnRoot -> "relative-hash-on-root"
+    is PointerMissingLeadingSlash -> "KP-1001"
+    is FragmentMissingHash -> "KP-1002"
+    is FragmentMalformedPercentEncoding -> "KP-1003"
+    is DotEmptySegment -> "KP-1004"
+    is RelativeMalformedSyntax -> "KP-2001"
+    is RelativeLevelsExceedDepth -> "KP-2002"
+    is RelativeAdjustOnRoot -> "KP-2003"
+    is RelativeAdjustNonInteger -> "KP-2004"
+    is RelativeNegativeIndex -> "KP-2005"
+    is RelativeHashOnRoot -> "KP-2006"
   }

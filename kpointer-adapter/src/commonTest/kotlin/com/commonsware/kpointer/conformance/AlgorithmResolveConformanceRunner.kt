@@ -20,7 +20,7 @@ import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.adapter.KpaAccessError
 import com.commonsware.kpointer.adapter.KpaList
 import com.commonsware.kpointer.adapter.KpaStruct
-import com.commonsware.kpointer.adapter.canonicalErrorKind
+import com.commonsware.kpointer.adapter.canonicalErrorCode
 import com.commonsware.kpointer.adapter.get
 import kotlinx.serialization.json.Json
 
@@ -43,7 +43,7 @@ internal object AlgorithmResolveConformanceRunner {
       } catch (e: RuntimeException) {
         return when (fixture.expect) {
           is AlgorithmResolveExpect.Error ->
-            checkErrorKind(fixture.name, fixture.expect.errorKind, (e as? KpaAccessError)?.canonicalErrorKind())
+            checkErrorCode(fixture.name, fixture.expect.errorCode, (e as? KpaAccessError)?.canonicalErrorCode())
           else ->
             ConformanceResult.Failed(
               name = fixture.name,
@@ -54,7 +54,7 @@ internal object AlgorithmResolveConformanceRunner {
       }
 
     return when (val expect = fixture.expect) {
-      is AlgorithmResolveExpect.Error -> checkErrorKind(fixture.name, expect.errorKind, null)
+      is AlgorithmResolveExpect.Error -> checkErrorCode(fixture.name, expect.errorCode, null)
       is AlgorithmResolveExpect.Absent ->
         if (result == null) {
           ConformanceResult.Passed(fixture.name)
