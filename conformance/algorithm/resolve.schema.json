@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kpointer.commonsware.com/conformance/algorithm/resolve.schema.json",
+  "title": "algorithm/resolve conformance fixtures",
+  "description": "Each item tests resolving an absolute pointer against a document.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/fixture" },
+  "$defs": {
+    "fixture": {
+      "type": "object",
+      "required": ["name", "document", "pointer", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": { "type": "string" },
+        "document": { "$ref": "#/$defs/element" },
+        "pointer": {
+          "type": "string",
+          "description": "Absolute pointer in RFC 6901 form."
+        },
+        "expect": {
+          "oneOf": [
+            { "$ref": "#/$defs/expect-element" },
+            { "$ref": "#/$defs/expect-absent" },
+            { "$ref": "#/$defs/expect-error" }
+          ]
+        }
+      }
+    },
+    "expect-element": {
+      "type": "object",
+      "required": ["type", "element"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "element" },
+        "element": { "$ref": "#/$defs/element" }
+      }
+    },
+    "expect-absent": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "absent" }
+      }
+    },
+    "expect-error": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "error" },
+        "errorCode": {
+          "type": "string",
+          "pattern": "^KP-\\d{4}$"
+        }
+      }
+    },
+    "element": {
+      "oneOf": [
+        { "$ref": "#/$defs/string-element" },
+        { "$ref": "#/$defs/boolean-element" },
+        { "$ref": "#/$defs/long-element" },
+        { "$ref": "#/$defs/double-element" },
+        { "$ref": "#/$defs/null-element" },
+        { "$ref": "#/$defs/struct-element" },
+        { "$ref": "#/$defs/list-element" }
+      ]
+    },
+    "string-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "string" },
+        "value": { "type": "string" }
+      }
+    },
+    "boolean-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "boolean" },
+        "value": { "type": "boolean" }
+      }
+    },
+    "long-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "long" },
+        "value": { "type": "integer" }
+      }
+    },
+    "double-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "double" },
+        "value": { "type": "number" }
+      }
+    },
+    "null-element": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "null" }
+      }
+    },
+    "struct-element": {
+      "type": "object",
+      "required": ["type", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "struct" },
+        "fields": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/element" }
+        }
+      }
+    },
+    "list-element": {
+      "type": "object",
+      "required": ["type", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "list" },
+        "elements": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/element" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kpointer.commonsware.com/conformance/algorithm/mutate.schema.json",
+  "title": "algorithm/mutate conformance fixtures",
+  "description": "Each item tests applying a sequence of mutations to a document.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/fixture" },
+  "$defs": {
+    "fixture": {
+      "type": "object",
+      "required": ["name", "document", "mutations", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": { "type": "string" },
+        "document": { "$ref": "#/$defs/element" },
+        "mutations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/mutation" },
+          "description": "Ordered list of mutations; each operates on the result of the previous."
+        },
+        "expect": {
+          "oneOf": [
+            { "$ref": "#/$defs/expect-document" },
+            { "$ref": "#/$defs/expect-error" }
+          ]
+        }
+      }
+    },
+    "mutation": {
+      "oneOf": [
+        { "$ref": "#/$defs/mutation-set" },
+        { "$ref": "#/$defs/mutation-remove" }
+      ]
+    },
+    "mutation-set": {
+      "type": "object",
+      "required": ["type", "pointer", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "set" },
+        "pointer": { "type": "string" },
+        "value": { "$ref": "#/$defs/element" }
+      }
+    },
+    "mutation-remove": {
+      "type": "object",
+      "required": ["type", "pointer"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "remove" },
+        "pointer": { "type": "string" }
+      }
+    },
+    "expect-document": {
+      "type": "object",
+      "required": ["type", "document"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "document" },
+        "document": { "$ref": "#/$defs/element" }
+      }
+    },
+    "expect-error": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "error" },
+        "errorCode": {
+          "type": "string",
+          "pattern": "^KP-\\d{4}$"
+        }
+      }
+    },
+    "element": {
+      "oneOf": [
+        { "$ref": "#/$defs/string-element" },
+        { "$ref": "#/$defs/boolean-element" },
+        { "$ref": "#/$defs/long-element" },
+        { "$ref": "#/$defs/double-element" },
+        { "$ref": "#/$defs/null-element" },
+        { "$ref": "#/$defs/struct-element" },
+        { "$ref": "#/$defs/list-element" }
+      ]
+    },
+    "string-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "string" },
+        "value": { "type": "string" }
+      }
+    },
+    "boolean-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "boolean" },
+        "value": { "type": "boolean" }
+      }
+    },
+    "long-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "long" },
+        "value": { "type": "integer" }
+      }
+    },
+    "double-element": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "double" },
+        "value": { "type": "number" }
+      }
+    },
+    "null-element": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "null" }
+      }
+    },
+    "struct-element": {
+      "type": "object",
+      "required": ["type", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "struct" },
+        "fields": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/element" }
+        }
+      }
+    },
+    "list-element": {
+      "type": "object",
+      "required": ["type", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "list" },
+        "elements": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/element" }
+        }
+      }
+    }
+  }
+}

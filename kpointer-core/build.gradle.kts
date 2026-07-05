@@ -48,21 +48,38 @@ val generateConformanceFixtures =
 
     doLast {
       fun String.escapeKotlinString(): String =
-        replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+        replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t").replace("$", "\${\'\$\'}")
 
-      fun buildEntries(dir: java.io.File): String {
+      fun buildFixtureEntries(dir: java.io.File): String {
         if (!dir.exists()) return ""
 
         return buildString {
           dir
             .walk()
-            .filter { it.isFile && it.extension == "json" }
+            .filter { it.isFile && it.extension == "json" && !it.name.endsWith(".schema.json") }
             .sortedBy { it.name }
             .forEach { f ->
               appendLine("    \"${f.nameWithoutExtension}\" to \"${f.readText().escapeKotlinString()}\",")
             }
         }
       }
+
+      fun buildSchemaEntries(conformanceRoot: java.io.File): String =
+        buildString {
+          listOf("syntax", "algorithm").forEach { dirName ->
+            val dir = conformanceRoot.resolve(dirName)
+            if (dir.exists()) {
+              dir
+                .walk()
+                .filter { it.isFile && it.name.endsWith(".schema.json") }
+                .sortedBy { it.name }
+                .forEach { f ->
+                  val baseName = f.name.removeSuffix(".schema.json")
+                  appendLine("    \"$dirName/$baseName\" to \"${f.readText().escapeKotlinString()}\",")
+                }
+            }
+          }
+        }
 
       val out = outputDir.get().asFile.resolve("com/commonsware/kpointer/conformance/ConformanceFixtures.kt")
 
@@ -72,8 +89,14 @@ val generateConformanceFixtures =
           appendLine("package com.commonsware.kpointer.conformance")
           appendLine()
           appendLine("internal object ConformanceFixtures {")
+          appendLine("  internal val algorithm: Map<String, String> = mapOf(")
+          append(buildFixtureEntries(conformanceDir.dir("algorithm").asFile))
+          appendLine("  )")
+          appendLine("  internal val schemas: Map<String, String> = mapOf(")
+          append(buildSchemaEntries(conformanceDir.asFile))
+          appendLine("  )")
           appendLine("  internal val syntax: Map<String, String> = mapOf(")
-          append(buildEntries(conformanceDir.dir("syntax").asFile))
+          append(buildFixtureEntries(conformanceDir.dir("syntax").asFile))
           appendLine("  )")
           appendLine("}")
         }
@@ -122,6 +145,7 @@ kotlin {
       kotlin.srcDir(layout.buildDirectory.dir("generated/conformance/kotlin"))
 
       dependencies {
+        implementation(libs.json.schema.validator)
         implementation(libs.kotlinx.serialization)
         implementation(libs.testBalloon.core)
         implementation(libs.testBalloon.kotest)

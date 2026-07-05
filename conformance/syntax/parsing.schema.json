@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
+  "title": "syntax/parsing conformance fixtures",
+  "description": "Each item describes one parsing test case for kPointer.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/fixture" },
+  "$defs": {
+    "fixture": {
+      "type": "object",
+      "required": ["name", "input", "encoding", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Unique kebab-case identifier."
+        },
+        "description": { "type": "string" },
+        "input": {
+          "type": "string",
+          "description": "The pointer string to parse."
+        },
+        "encoding": {
+          "type": "string",
+          "enum": ["rfc6901", "fragment", "dotNotation", "auto"],
+          "description": "The encoding used to interpret the input string."
+        },
+        "expect": {
+          "oneOf": [
+            { "$ref": "#/$defs/expect-success" },
+            { "$ref": "#/$defs/expect-error" }
+          ]
+        }
+      }
+    },
+    "expect-success": {
+      "type": "object",
+      "required": ["type", "rfc6901", "fragment", "depth", "isRoot"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "success" },
+        "rfc6901": {
+          "type": "string",
+          "description": "Expected result of KPointer.toString()."
+        },
+        "fragment": {
+          "type": "string",
+          "description": "Expected result of KPointer.toFragment()."
+        },
+        "dotNotation": {
+          "type": ["string", "null"],
+          "description": "Expected KPointer.toDotNotation(); null means skip this check."
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Expected KPointer.depth."
+        },
+        "isRoot": {
+          "type": "boolean",
+          "description": "Expected KPointer.isRoot."
+        }
+      }
+    },
+    "expect-error": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "error" },
+        "errorCode": {
+          "type": "string",
+          "pattern": "^KP-\\d{4}$",
+          "description": "Canonical error code; absent means accept any failure."
+        }
+      }
+    }
+  }
+}

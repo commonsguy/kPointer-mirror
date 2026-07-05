@@ -5,6 +5,7 @@ android-minSdk = "24"
 detekt = "1.23.8"
 detektifier = "0.2.0"
 dokka = "2.2.0"
+json-schema-validator = "0.5.0"
 junit-junit4 = "4.13.2"
 kotlin = "2.3.21"
 kotlinx-immutable = "0.5.0"
@@ -23,6 +24,7 @@ yamlkt = "0.13.0"
 [libraries]
 detekt-rules-libraries = { group = "io.gitlab.arturbosch.detekt", name = "detekt-rules-libraries", version.ref = "detekt" }
 dokka-versioning-plugin = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
+json-schema-validator = { module = "io.github.optimumcode:json-schema-validator", version.ref = "json-schema-validator" }
 junit-junit4 = { module = "junit:junit", version.ref = "junit-junit4" }
 kotlinx-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-immutable" }
 kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }

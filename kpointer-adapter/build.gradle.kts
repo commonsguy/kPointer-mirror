@@ -48,7 +48,7 @@ val generateConformanceFixtures =
 
     doLast {
       fun String.escapeKotlinString(): String =
-        replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+        replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t").replace("$", "\${\'\$\'}")
 
       fun buildEntries(dir: java.io.File): String {
         if (!dir.exists()) return ""
@@ -56,7 +56,7 @@ val generateConformanceFixtures =
         return buildString {
           dir
             .walk()
-            .filter { it.isFile && it.extension == "json" }
+            .filter { it.isFile && it.extension == "json" && !it.name.endsWith(".schema.json") }
             .sortedBy { it.name }
             .forEach { f ->
               appendLine("    \"${f.nameWithoutExtension}\" to \"${f.readText().escapeKotlinString()}\",")
