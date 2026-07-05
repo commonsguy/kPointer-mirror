@@ -16,21 +16,17 @@
 
 package com.commonsware.kpointer.conformance
 
-import com.commonsware.kpointer.KPointer
 import de.infix.testBalloon.framework.core.testSuite
-import io.kotest.matchers.shouldBe
 
-/**
- * Drives every `conformance/syntax/relative-compute.json` fixture directly against [KPointer.minus], so the portable
- * corpus exercises relative-pointer computation.
- */
-val RelativeComputeCoreSuite by testSuite {
+/** Drives every `conformance/syntax/relative-compute.json` fixture through [RelativeComputeConformanceRunner]. */
+val RelativeComputeConformanceSuite by testSuite {
   loadRelativeComputeFixtures().forEach { fx ->
     test("syntax/relative-compute: ${fx.name}") {
-      val from = KPointer.fromKPointer(fx.from)
-      val to = KPointer.fromKPointer(fx.to)
-
-      (from - to) shouldBe fx.expectedRelative
+      when (val result = RelativeComputeConformanceRunner.runFixture(fx)) {
+        is ConformanceResult.Passed -> Unit
+        is ConformanceResult.Failed ->
+          throw AssertionError("Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}")
+      }
     }
   }
 }

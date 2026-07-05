@@ -14,16 +14,15 @@
  limitations under the License.
 */
 
-package com.commonsware.kpointer.conformance
+package com.commonsware.kpointer.cli
 
-/** The outcome of running a single conformance fixture. */
-internal sealed interface ConformanceResult {
-  /** The name of the fixture that produced this result. */
-  val name: String
+import com.github.ajalt.clikt.core.main
 
-  /** The fixture passed: the actual output matched the expected outcome. */
-  data class Passed(override val name: String) : ConformanceResult
-
-  /** The fixture failed: the actual output did not match the expected outcome. */
-  data class Failed(override val name: String, val expected: String, val actual: String) : ConformanceResult
+/**
+ * Entry point for the kPointer CLI.
+ *
+ * @param args command-line arguments passed by the JVM launcher.
+ */
+fun main(args: Array<String>) {
+  KPointerCommand().main(args)
 }

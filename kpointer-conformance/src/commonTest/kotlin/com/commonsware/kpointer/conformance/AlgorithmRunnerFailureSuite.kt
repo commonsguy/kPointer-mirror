@@ -337,6 +337,20 @@ val AlgorithmRunnerFailureSuite by testSuite {
       .matches(kpa) shouldBe false
   }
 
+  // ─── parseFixtures errors ────────────────────────────────────────────────────
+
+  test("algorithmMutate: parseFixtures throws when cases array is missing") {
+    val outcome = runCatching { AlgorithmMutateConformanceRunner.parseFixtures("""{"version":"0.1.0"}""") }
+
+    outcome.isFailure shouldBe true
+  }
+
+  test("algorithmResolve: parseFixtures throws when cases array is missing") {
+    val outcome = runCatching { AlgorithmResolveConformanceRunner.parseFixtures("""{"version":"0.1.0"}""") }
+
+    outcome.isFailure shouldBe true
+  }
+
   // ─── checkErrorCode ─────────────────────────────────────────────────────────
 
   test("checkErrorCode: null actual with non-null expected") {

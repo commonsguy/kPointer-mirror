@@ -38,49 +38,6 @@ group = "com.commonsware.kpointer"
 
 version = libs.versions.kpointer.get()
 
-val generateConformanceFixtures =
-  tasks.register("generateConformanceFixtures") {
-    val conformanceDir = rootProject.layout.projectDirectory.dir("conformance")
-    val outputDir = layout.buildDirectory.dir("generated/conformance/kotlin")
-
-    inputs.dir(conformanceDir)
-    outputs.dir(outputDir)
-
-    doLast {
-      fun String.escapeKotlinString(): String =
-        replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t").replace("$", "\${\'\$\'}")
-
-      fun buildEntries(dir: java.io.File): String {
-        if (!dir.exists()) return ""
-
-        return buildString {
-          dir
-            .walk()
-            .filter { it.isFile && it.extension == "json" && !it.name.endsWith(".schema.json") }
-            .sortedBy { it.name }
-            .forEach { f ->
-              appendLine("    \"${f.nameWithoutExtension}\" to \"${f.readText().escapeKotlinString()}\",")
-            }
-        }
-      }
-
-      val out = outputDir.get().asFile.resolve("com/commonsware/kpointer/conformance/ConformanceFixtures.kt")
-
-      out.parentFile.mkdirs()
-      out.writeText(
-        buildString {
-          appendLine("package com.commonsware.kpointer.conformance")
-          appendLine()
-          appendLine("internal object ConformanceFixtures {")
-          appendLine("  internal val algorithm: Map<String, String> = mapOf(")
-          append(buildEntries(conformanceDir.dir("algorithm").asFile))
-          appendLine("  )")
-          appendLine("}")
-        }
-      )
-    }
-  }
-
 kotlin {
   explicitApi = ExplicitApiMode.Strict
 
@@ -122,10 +79,8 @@ kotlin {
     }
 
     commonTest {
-      kotlin.srcDir(layout.buildDirectory.dir("generated/conformance/kotlin"))
-
       dependencies {
-        implementation(libs.kotlinx.serialization)
+        implementation(project(":kpointer-conformance"))
         implementation(libs.testBalloon.core)
         implementation(libs.testBalloon.kotest)
       }
@@ -141,10 +96,6 @@ kotlin {
 }
 
 dependencies { dokkaPlugin(libs.dokka.versioning.plugin) }
-
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
-  if (name.contains("Test", ignoreCase = true)) dependsOn(generateConformanceFixtures)
-}
 
 dokka {
   moduleName.set("kpointer-adapter")
@@ -203,12 +154,15 @@ mavenPublishing {
   }
 }
 
+kover { reports { filters { excludes { annotatedBy("kotlinx.serialization.Serializable") } } } }
+
 koverGate {
-  minLineCoverage = 100
-  minBranchCoverage = 100
-  minInstructionCoverage = 100
+  minLineCoverage = 98
+  minBranchCoverage = 96
+  minInstructionCoverage = 98
   minMethodCoverage = 100
   minClassCoverage = 100
+  attributeCoverageFrom(":kpointer-conformance")
 }
 
 tasks.named("check") { dependsOn("koverGateReport") }

@@ -4,9 +4,14 @@
   "title": "syntax/relative-apply conformance fixtures",
   "description": "Versioned suite of relative-pointer apply test cases.",
   "type": "object",
-  "required": ["version", "cases"],
+  "required": ["schema", "version", "cases"],
   "additionalProperties": false,
   "properties": {
+    "schema": {
+      "type": "string",
+      "const": "https://kpointer.commonsware.com/conformance/syntax/relative-apply.schema.json",
+      "description": "Schema identifier for dispatcher routing."
+    },
     "version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",

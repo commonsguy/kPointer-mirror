@@ -1,4 +1,5 @@
 {
+  "schema": "https://kpointer.commonsware.com/conformance/algorithm/mutate.schema.json",
   "version": "0.1.0",
   "cases": [
     {

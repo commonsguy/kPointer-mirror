@@ -19,8 +19,8 @@ package com.commonsware.kpointer.adapter
 /**
  * Returns the canonical conformance error code for this [KpaAccessError], as used in conformance fixture JSON files.
  *
- * [MutateListIndexNotInteger] and [MutateListIndexOutOfRange] intentionally map to the same code
- * (`KP-4004`); the two exception types exist only to preserve their distinct standard-library supertypes.
+ * [MutateListIndexNotInteger] and [MutateListIndexOutOfRange] intentionally map to the same code (`KP-4004`); the two
+ * exception types exist only to preserve their distinct standard-library supertypes.
  *
  * @return The canonical `errorCode` string (e.g. `"KP-3001"`) for this failure.
  * @receiver The adapter failure raised while resolving or mutating a document.

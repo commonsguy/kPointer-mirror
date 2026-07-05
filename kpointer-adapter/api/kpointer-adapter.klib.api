@@ -302,7 +302,7 @@ final object com.commonsware.kpointer.adapter/SimpleElementFactory : com.commons
     final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/RebuildableKpaStruct // com.commonsware.kpointer.adapter/SimpleElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
 }
 
-final fun (com.commonsware.kpointer.adapter/KpaAccessError).com.commonsware.kpointer.adapter/canonicalErrorKind(): kotlin/String // com.commonsware.kpointer.adapter/canonicalErrorKind|canonicalErrorKind@com.commonsware.kpointer.adapter.KpaAccessError(){}[0]
+final fun (com.commonsware.kpointer.adapter/KpaAccessError).com.commonsware.kpointer.adapter/canonicalErrorCode(): kotlin/String // com.commonsware.kpointer.adapter/canonicalErrorCode|canonicalErrorCode@com.commonsware.kpointer.adapter.KpaAccessError(){}[0]
 final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.adapter/booleanAt(com.commonsware.kpointer/KPointer): kotlin/Boolean? // com.commonsware.kpointer.adapter/booleanAt|booleanAt@com.commonsware.kpointer.adapter.KpaList(com.commonsware.kpointer.KPointer){}[0]
 final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.adapter/booleanAt(kotlin/String): kotlin/Boolean? // com.commonsware.kpointer.adapter/booleanAt|booleanAt@com.commonsware.kpointer.adapter.KpaList(kotlin.String){}[0]
 final fun (com.commonsware.kpointer.adapter/KpaList).com.commonsware.kpointer.adapter/doubleAt(com.commonsware.kpointer/KPointer): kotlin/Double? // com.commonsware.kpointer.adapter/doubleAt|doubleAt@com.commonsware.kpointer.adapter.KpaList(com.commonsware.kpointer.KPointer){}[0]

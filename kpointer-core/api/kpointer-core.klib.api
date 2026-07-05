@@ -114,4 +114,4 @@ final value class com.commonsware.kpointer/KPointer { // com.commonsware.kpointe
 
 sealed class com.commonsware.kpointer/KPointerException : kotlin/IllegalArgumentException // com.commonsware.kpointer/KPointerException|null[0]
 
-final fun (com.commonsware.kpointer/KPointerException).com.commonsware.kpointer/canonicalErrorKind(): kotlin/String // com.commonsware.kpointer/canonicalErrorKind|canonicalErrorKind@com.commonsware.kpointer.KPointerException(){}[0]
+final fun (com.commonsware.kpointer/KPointerException).com.commonsware.kpointer/canonicalErrorCode(): kotlin/String // com.commonsware.kpointer/canonicalErrorCode|canonicalErrorCode@com.commonsware.kpointer.KPointerException(){}[0]

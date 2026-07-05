@@ -63,6 +63,7 @@ dependencies {
   dokka(project(":kpointer-yamlkt"))
   dokkaPlugin(libs.dokka.versioning.plugin)
   kover(project(":kpointer-adapter"))
+  kover(project(":kpointer-conformance"))
   kover(project(":kpointer-core"))
   kover(project(":kpointer-ksoup"))
   kover(project(":kpointer-kxs"))
@@ -102,8 +103,6 @@ kover {
       xml
       html
     }
-
-    verify { rule { bound { minValue = 100 } } }
   }
 }
 

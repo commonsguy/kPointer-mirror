@@ -62,7 +62,7 @@ internal sealed interface SyntaxParseExpect {
    * @property rfc6901 The expected result of [com.commonsware.kpointer.KPointer.toString].
    * @property fragment The expected result of [com.commonsware.kpointer.KPointer.toFragment].
    * @property dotNotation The expected result of [com.commonsware.kpointer.KPointer.toDotNotation], or `null` to skip
-   *   this check (e.g. when a segment contains a literal dot).
+   *   this check.
    * @property depth The expected [com.commonsware.kpointer.KPointer.depth].
    * @property isRoot The expected [com.commonsware.kpointer.KPointer.isRoot].
    */

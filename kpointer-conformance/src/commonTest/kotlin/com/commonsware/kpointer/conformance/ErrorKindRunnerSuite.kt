@@ -19,7 +19,7 @@ package com.commonsware.kpointer.conformance
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.matchers.types.shouldBeInstanceOf
 
-val ErrorKindRunnerTestSuite by testSuite {
+val ErrorKindRunnerSuite by testSuite {
   fun fixtureWith(errorCode: String?): AlgorithmResolveFixture =
     AlgorithmResolveFixture(
       name = "resolve-through-primitive",

@@ -1,5 +1,5 @@
 public final class com/commonsware/kpointer/CanonicalErrorKindKt {
-	public static final fun canonicalErrorKind (Lcom/commonsware/kpointer/KPointerException;)Ljava/lang/String;
+	public static final fun canonicalErrorCode (Lcom/commonsware/kpointer/KPointerException;)Ljava/lang/String;
 }
 
 public final class com/commonsware/kpointer/DotEmptySegment : com/commonsware/kpointer/KPointerException {

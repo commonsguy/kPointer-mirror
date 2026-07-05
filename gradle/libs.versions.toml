@@ -1,5 +1,6 @@
 [versions]
 agp = "8.13.2"
+clikt = "5.1.0"
 android-compileSdk = "36"
 android-minSdk = "24"
 detekt = "1.23.8"
@@ -16,12 +17,14 @@ kpointer = "0.2.0"
 ksoup = "0.2.6"
 ktfmt-gradle = "0.26.0"
 poko = "0.22.1"
+shadow = "9.4.2"
 sort-dependencies = "0.19.0"
 testBalloon = "1.0.0-K2.3.20"
 vanniktechMavenPublish = "0.37.0"
 yamlkt = "0.13.0"
 
 [libraries]
+clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
 detekt-rules-libraries = { group = "io.gitlab.arturbosch.detekt", name = "detekt-rules-libraries", version.ref = "detekt" }
 dokka-versioning-plugin = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
 json-schema-validator = { module = "io.github.optimumcode:json-schema-validator", version.ref = "json-schema-validator" }
@@ -44,6 +47,7 @@ ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt-gradle" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 koverGate = { id = "com.commonsware.kovergate", version.ref = "koverGate" }
 poko = { id = "dev.drewhamilton.poko", version.ref = "poko" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 sort-dependencies = { id = "com.squareup.sort-dependencies", version.ref = "sort-dependencies" }
 testBalloon = { id = "de.infix.testBalloon", version.ref = "testBalloon" }
 vanniktech-mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechMavenPublish" }
