@@ -161,12 +161,16 @@ sortDependencies {
   check(true)
 }
 
-tasks.check { dependsOn("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport") }
+tasks.check {
+  dependsOn("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport")
+  subprojects.forEach { dependsOn("${it.path}:check") }
+}
 
 tasks.register("cleanup") {
   description = "Perform mechanical reformatting, then check the project"
-  dependsOn("ktfmtFormat", "sortDependencies")
-  finalizedBy("check")
+  dependsOn("ktfmtFormat", "sortDependencies", "check")
 }
+
+tasks.named("check") { mustRunAfter("ktfmtFormat", "sortDependencies") }
 
 versionCatalogUpdate { versionSelector(VersionSelectors.PREFER_STABLE) }

@@ -180,6 +180,16 @@ koverGate {
 
 tasks.named("check") { dependsOn("koverGateReport") }
 
+// The linuxX64 test binary links the native variant of json-schema-validator (via its
+// karacteristics transitive dependency), which requires libunistring from the Linux sysroot.
+// The macOS Kotlin/Native "essentials" LLVM distribution does not ship that library, so the
+// cross-link fails on non-Linux hosts. This dependency is unique to this module's test source
+// set, so no other module is affected. Skip the link and test on non-Linux hosts; CI on Linux
+// still exercises them.
+if (!org.gradle.internal.os.OperatingSystem.current().isLinux) {
+  tasks.matching { it.name == "linkDebugTestLinuxX64" || it.name == "linuxX64Test" }.configureEach { enabled = false }
+}
+
 val hostTest by tasks.registering {
   description = "Runs all non-browser tests"
   listOf(
