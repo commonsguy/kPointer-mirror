@@ -14,11 +14,12 @@ Tests that a pointer string is parsed (or rejected) correctly.
   "version": "0.1.0",   // suite format version
   "cases": [
     {
-      "name": "unique-kebab-case-id",        // required
-      "description": "Human-readable note.", // optional
-      "input": "<pointer string>",           // required
-      "encoding": "<encoding>",              // required; see below
-      "expect": { … }                        // required; see below
+      "name": "unique-kebab-case-id",           // required
+      "description": "Human-readable note.",    // optional
+      "requiresCapability": "dotNotation",      // optional — see Capabilities; absent = always run
+      "input": "<pointer string>",              // required
+      "encoding": "<encoding>",                 // required; see below
+      "expect": { … }                           // required; see below
     }
   ]
 }
@@ -40,7 +41,7 @@ Tests that a pointer string is parsed (or rejected) correctly.
 { "type": "success",
   "rfc6901": "",      // normative — canonical RFC 6901 string
   "fragment": "#",    // normative — URI fragment string
-  "dotNotation": ".", // advisory — omit check if unsupported; absent = skip
+  "dotNotation": ".", // advisory — requires the dotNotation capability; absent = skip
   "depth": 0,         // normative — number of segments
   "isRoot": true }    // normative — equivalent to depth == 0
 
@@ -230,8 +231,9 @@ Rules:
 
 ## Dot-notation rules (advisory)
 
-Dot-notation is a kPointer extension, not defined in any RFC. Implementations that do not support it
-should skip `dotNotation` expectation fields in `syntax/parsing` fixtures.
+Dot-notation is a kPointer extension, not defined in any RFC. Runners that do not support it should
+declare the `dotNotation` capability absent; the dispatch layer then skips dot-notation cases and
+suppresses the `dotNotation` output field check automatically. See [Capabilities](capabilities.md).
 
 - `.` (a bare dot, or any string composed entirely of dots) → root pointer.
 - `"foo"` → one segment `["foo"]`.

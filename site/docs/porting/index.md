@@ -41,7 +41,7 @@ does not apply.
 | `rfc6901` | `parsing`, `relative-apply` | ✅ |
 | `fragment` | `parsing` | ✅ |
 | `depth`, `isRoot` | `parsing` | ✅ |
-| `dotNotation` | `parsing` | ⚠️ advisory (skip if unsupported; absent = skip) |
+| `dotNotation` | `parsing` | ⚠️ advisory — requires the `dotNotation` capability (see [Capabilities](capabilities.md)); absent = skip |
 | `key` / `index` | `relative-apply` | ✅ |
 | `element` | `resolve` | ✅ |
 | `document` | `mutate` | ✅ |
@@ -146,9 +146,10 @@ All edge cases are covered by fixtures.
 A minimal runner, per fixture category:
 
 1. Deserialize the fixture JSON into typed objects using the [fixture schemas](fixture-schemas.md).
-2. Build the input (parse the pointer string, build the document from the typed elements, …).
-3. Execute the operation under test.
-4. Compare against the `expect` field; report pass/fail using the fixture `name` as the test-case id.
+2. Declare which optional features your implementation supports — see [Capabilities](capabilities.md).
+3. Build the input (parse the pointer string, build the document from the typed elements, …).
+4. Execute the operation under test.
+5. Compare against the `expect` field; report pass/fail/skip using the fixture `name` as the test-case id.
 
 The `name` field is a stable, kebab-case identifier suitable as a test name in any framework.
 

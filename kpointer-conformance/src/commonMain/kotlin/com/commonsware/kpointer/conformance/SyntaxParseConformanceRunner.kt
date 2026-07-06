@@ -28,10 +28,33 @@ import kotlinx.serialization.json.jsonObject
 internal object SyntaxParseConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
 
-  /** Runs a single [SyntaxParseFixture] and returns the outcome. */
-  @Suppress("detekt:ReturnCount")
-  fun runFixture(fixture: SyntaxParseFixture): ConformanceResult {
+  /**
+   * Runs a single [SyntaxParseFixture] and returns the outcome.
+   *
+   * If [fixture]'s `requiresCapability` names a feature absent from [capabilities], returns [ConformanceResult.Skipped]
+   * without running the fixture. When [capabilities] omits `dotNotation`, the `dotNotation` field in a success
+   * expectation is not checked even if it is present.
+   */
+  @Suppress("detekt:CyclomaticComplexMethod", "detekt:LongMethod", "detekt:ReturnCount")
+  fun runFixture(
+    fixture: SyntaxParseFixture,
+    capabilities: ConformanceCapabilities = ConformanceCapabilities.ALL,
+  ): ConformanceResult {
     val name = fixture.name
+    val requiredCap = fixture.requiresCapability
+
+    if (requiredCap != null) {
+      val supported =
+        when (requiredCap) {
+          "dotNotation" -> capabilities.dotNotation
+          else -> true
+        }
+
+      if (!supported) {
+        return ConformanceResult.Skipped(name = name, reason = "capability '$requiredCap' not declared")
+      }
+    }
+
     val outcome = runCatching {
       when (fixture.encoding) {
         SyntaxEncoding.RFC6901 -> KPointer.fromKPointer(fixture.input)
@@ -68,7 +91,7 @@ internal object SyntaxParseConformanceRunner {
         }
 
         val dotNotation = expect.dotNotation
-        if (dotNotation != null && pointer.toDotNotation() != dotNotation) {
+        if (dotNotation != null && capabilities.dotNotation && pointer.toDotNotation() != dotNotation) {
           return ConformanceResult.Failed(
             name = name,
             expected = "dotNotation=$dotNotation",

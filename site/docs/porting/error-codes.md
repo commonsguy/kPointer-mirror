@@ -13,7 +13,7 @@ tagged error, etc.). When `errorCode` is absent or `null`, the fixture accepts a
 | `KP-1001` | parse | ✅ | RFC 6901 string did not start with `/` |
 | `KP-1002` | parse | ✅ | Fragment string did not start with `#` |
 | `KP-1003` | parse | ✅ | Truncated or invalid `%XX` in a fragment |
-| `KP-1004` | parse | ⚠️ advisory | Dot-notation produced an empty segment; skip if dot-notation is unsupported |
+| `KP-1004` | parse | ⚠️ advisory | Dot-notation produced an empty segment; requires the `dotNotation` capability — see [Capabilities](capabilities.md) |
 | `KP-2001` | relative | ✅ | Relative pointer syntactically malformed (empty, no leading digit, leading zero, bad adjustment, trailing junk) |
 | `KP-2002` | relative | ✅ | Requested more levels up than the base depth |
 | `KP-2003` | relative | ✅ | Index adjustment applied at the root |
@@ -54,5 +54,7 @@ conformance-fixture boundary. The typical pattern is:
 3. In your test runner, call that function on the actual error and compare it to the fixture's
    `errorCode` field.
 
-When `errorCode` is `null`, skip the comparison and accept any failure — this is how advisory
-codes (like `KP-1004` for dot-notation) are handled in runners that do not support that feature.
+When `errorCode` is `null`, skip the comparison and accept any failure. Advisory codes such as
+`KP-1004` are handled through the [Capabilities](capabilities.md) mechanism: when a runner does
+not declare the `dotNotation` capability, cases that require it are skipped entirely rather than
+run with a relaxed assertion.

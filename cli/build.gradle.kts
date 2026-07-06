@@ -73,7 +73,6 @@ kover {
     filters {
       excludes {
         annotatedBy("kotlinx.serialization.Serializable")
-        classes("com.commonsware.kpointer.cli.MainKt")
       }
     }
   }

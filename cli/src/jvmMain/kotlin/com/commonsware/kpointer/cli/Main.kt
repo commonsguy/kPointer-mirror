@@ -23,6 +23,7 @@ import com.github.ajalt.clikt.core.main
  *
  * @param args command-line arguments passed by the JVM launcher.
  */
+@Suppress("detekt:LibraryEntitiesShouldNotBePublic")
 fun main(args: Array<String>) {
   KPointerCommand().main(args)
 }

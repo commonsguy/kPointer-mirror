@@ -34,6 +34,11 @@
           "pattern": "^[a-z][a-z0-9-]*$"
         },
         "description": { "type": "string" },
+        "requiresCapability": {
+          "type": "string",
+          "enum": ["dotNotation"],
+          "description": "The capability a runner must declare to be accountable for this case; absent means the case is mandatory for all runners."
+        },
         "base": {
           "type": "string",
           "description": "Absolute base pointer in RFC 6901 form."

@@ -30,7 +30,7 @@ internal object RelativeApplyConformanceRunner {
   private val fixtureJson: Json = Json { ignoreUnknownKeys = false }
 
   /** Runs a single [RelativeApplyFixture] and returns the outcome. */
-  @Suppress("detekt:ReturnCount")
+  @Suppress("detekt:CyclomaticComplexMethod", "detekt:LongMethod", "detekt:ReturnCount")
   fun runFixture(fixture: RelativeApplyFixture): ConformanceResult {
     val name = fixture.name
     val base = KPointer.fromKPointer(fixture.base)

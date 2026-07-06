@@ -48,6 +48,69 @@ private val PASSING_FIXTURE_JSON =
   """
     .trimIndent()
 
+private val DOT_NOTATION_FIXTURE_JSON =
+  """
+  {
+    "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
+    "version": "0.1.0",
+    "cases": [
+      {
+        "name": "root-from-dot-notation",
+        "requiresCapability": "dotNotation",
+        "input": ".",
+        "encoding": "dotNotation",
+        "expect": {
+          "type": "success",
+          "rfc6901": "",
+          "fragment": "#",
+          "dotNotation": ".",
+          "depth": 0,
+          "isRoot": true
+        }
+      }
+    ]
+  }
+  """
+    .trimIndent()
+
+private val FAILING_WITH_SKIP_FIXTURE_JSON =
+  """
+  {
+    "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
+    "version": "0.1.0",
+    "cases": [
+      {
+        "name": "wrong-rfc6901",
+        "input": "/foo",
+        "encoding": "rfc6901",
+        "expect": {
+          "type": "success",
+          "rfc6901": "/bar",
+          "fragment": "#/foo",
+          "dotNotation": "foo",
+          "depth": 1,
+          "isRoot": false
+        }
+      },
+      {
+        "name": "root-from-dot-notation",
+        "requiresCapability": "dotNotation",
+        "input": ".",
+        "encoding": "dotNotation",
+        "expect": {
+          "type": "success",
+          "rfc6901": "",
+          "fragment": "#",
+          "dotNotation": ".",
+          "depth": 0,
+          "isRoot": true
+        }
+      }
+    ]
+  }
+  """
+    .trimIndent()
+
 private val FAILING_FIXTURE_JSON =
   """
   {
@@ -131,5 +194,44 @@ val ConformanceCommandSuite by testSuite {
     val result = KPointerCommand().test(listOf("conformance"))
 
     result.statusCode shouldBe 1
+  }
+
+  test("--no-dot-notation skips dot-notation cases and exits 0") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val file = dir.resolve("fixture.json")
+
+    file.writeText(DOT_NOTATION_FIXTURE_JSON)
+
+    val result = KPointerCommand().test(listOf("conformance", "--no-dot-notation", file.toString()))
+
+    result.statusCode shouldBe 0
+    result.stdout shouldContain "skipped"
+    dir.toFile().deleteRecursively()
+  }
+
+  test("--no-dot-notation skipped count appears in full-report summary") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val file = dir.resolve("fixture.json")
+
+    file.writeText(DOT_NOTATION_FIXTURE_JSON)
+
+    val result = KPointerCommand().test(listOf("conformance", "--no-dot-notation", "--full-report", file.toString()))
+
+    result.statusCode shouldBe 0
+    result.stdout shouldContain "\"skipped\": 1"
+    dir.toFile().deleteRecursively()
+  }
+
+  test("failing run with --no-dot-notation shows skipped count in error summary") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val file = dir.resolve("fixture.json")
+
+    file.writeText(FAILING_WITH_SKIP_FIXTURE_JSON)
+
+    val result = KPointerCommand().test(listOf("conformance", "--no-dot-notation", file.toString()))
+
+    result.statusCode shouldBe 1
+    result.stderr shouldContain "skipped"
+    dir.toFile().deleteRecursively()
   }
 }

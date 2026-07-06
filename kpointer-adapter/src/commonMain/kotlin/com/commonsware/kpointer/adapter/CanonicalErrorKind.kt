@@ -25,6 +25,7 @@ package com.commonsware.kpointer.adapter
  * @return The canonical `errorCode` string (e.g. `"KP-3001"`) for this failure.
  * @receiver The adapter failure raised while resolving or mutating a document.
  */
+@Suppress("detekt:LibraryEntitiesShouldNotBePublic")
 public fun KpaAccessError.canonicalErrorCode(): String =
   when (this) {
     is ResolveThroughPrimitive -> "KP-3001"

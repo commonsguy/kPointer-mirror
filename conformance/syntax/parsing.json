@@ -166,6 +166,7 @@
     {
       "name": "root-from-dot-notation",
       "description": "A bare dot string is the root pointer in dot notation.",
+      "requiresCapability": "dotNotation",
       "input": ".",
       "encoding": "dotNotation",
       "expect": {
@@ -180,6 +181,7 @@
     {
       "name": "simple-key-from-dot-notation",
       "description": "A single identifier is a one-segment pointer in dot notation.",
+      "requiresCapability": "dotNotation",
       "input": "foo",
       "encoding": "dotNotation",
       "expect": {
@@ -194,6 +196,7 @@
     {
       "name": "two-segments-from-dot-notation",
       "description": "Dot-separated identifiers become a two-segment pointer.",
+      "requiresCapability": "dotNotation",
       "input": "foo.bar",
       "encoding": "dotNotation",
       "expect": {
@@ -236,6 +239,7 @@
     {
       "name": "auto-dispatch-dot-notation",
       "description": "Auto-dispatch falls back to dot notation for anything else.",
+      "requiresCapability": "dotNotation",
       "input": "x",
       "encoding": "auto",
       "expect": {
@@ -270,6 +274,7 @@
     {
       "name": "error-dot-notation-empty-segment",
       "description": "Trailing dot in dot notation produces an empty segment and must be rejected.",
+      "requiresCapability": "dotNotation",
       "input": "foo.",
       "encoding": "dotNotation",
       "expect": {

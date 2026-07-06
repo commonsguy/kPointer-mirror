@@ -24,6 +24,8 @@ import kotlinx.serialization.Serializable
  *
  * @property name Unique fixture identifier.
  * @property description Optional human-readable description.
+ * @property requiresCapability If non-null, the name of the capability a runner must declare to be accountable for this
+ *   case; `null` means the case is mandatory for all runners.
  * @property input The pointer string to parse.
  * @property encoding The encoding used to interpret [input].
  * @property expect The expected outcome of parsing [input].
@@ -32,6 +34,7 @@ import kotlinx.serialization.Serializable
 internal class SyntaxParseFixture(
   val name: String,
   val description: String? = null,
+  val requiresCapability: String? = null,
   val input: String,
   val encoding: SyntaxEncoding,
   val expect: SyntaxParseExpect,
@@ -91,6 +94,8 @@ internal sealed interface SyntaxParseExpect {
  *
  * @property name Unique fixture identifier.
  * @property description Optional human-readable description.
+ * @property requiresCapability If non-null, the name of the capability a runner must declare to be accountable for this
+ *   case; `null` means the case is mandatory for all runners.
  * @property from The RFC 6901 string of the starting pointer.
  * @property to The RFC 6901 string of the target pointer.
  * @property expectedRelative The expected relative JSON pointer string produced by `from - to`.
@@ -99,6 +104,7 @@ internal sealed interface SyntaxParseExpect {
 internal class RelativeComputeFixture(
   val name: String,
   val description: String? = null,
+  val requiresCapability: String? = null,
   val from: String,
   val to: String,
   val expectedRelative: String,
@@ -110,6 +116,8 @@ internal class RelativeComputeFixture(
  *
  * @property name Unique fixture identifier.
  * @property description Optional human-readable description.
+ * @property requiresCapability If non-null, the name of the capability a runner must declare to be accountable for this
+ *   case; `null` means the case is mandatory for all runners.
  * @property base The RFC 6901 base pointer string.
  * @property relative The relative JSON pointer string to apply.
  * @property expect The expected [RelativeApplyResult].
@@ -118,6 +126,7 @@ internal class RelativeComputeFixture(
 internal class RelativeApplyFixture(
   val name: String,
   val description: String? = null,
+  val requiresCapability: String? = null,
   val base: String,
   val relative: String,
   val expect: RelativeApplyResult,

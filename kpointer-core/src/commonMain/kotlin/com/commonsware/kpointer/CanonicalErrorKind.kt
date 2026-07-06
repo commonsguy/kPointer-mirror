@@ -26,6 +26,7 @@ package com.commonsware.kpointer
  * @return The canonical `errorCode` string (e.g. `"KP-1001"`) for this exception.
  * @receiver The core exception raised while parsing a pointer string or applying a relative pointer.
  */
+@Suppress("detekt:LibraryEntitiesShouldNotBePublic")
 public fun KPointerException.canonicalErrorCode(): String =
   when (this) {
     is PointerMissingLeadingSlash -> "KP-1001"

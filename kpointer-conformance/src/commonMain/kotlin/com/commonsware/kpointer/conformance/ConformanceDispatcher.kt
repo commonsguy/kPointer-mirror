@@ -39,11 +39,18 @@ public object ConformanceDispatcher {
    * Dispatches [json] to the appropriate runner based on the `"schema"` property in the envelope.
    *
    * @param json Raw JSON text of a conformance fixture file.
+   * @param capabilities The capability profile for the runner; cases whose `requiresCapability` is absent from this
+   *   profile are reported as [ConformanceResult.Skipped] rather than executed. Defaults to
+   *   [ConformanceCapabilities.ALL] (all capabilities enabled), which matches the behavior of the kPointer reference
+   *   implementation.
    * @return A [ConformanceFileResult] containing the schema URL, suite version, and per-fixture results.
    * @throws IllegalStateException if the `"schema"` or `"version"` property is missing, or if the schema URL is not
    *   recognized.
    */
-  public fun dispatch(json: String): ConformanceFileResult {
+  public fun dispatch(
+    json: String,
+    capabilities: ConformanceCapabilities = ConformanceCapabilities.ALL,
+  ): ConformanceFileResult {
     val envelope = Json.parseToJsonElement(json).jsonObject
     val schema = envelope["schema"]?.jsonPrimitive?.content ?: error("fixture JSON missing 'schema' property")
     val version = envelope["version"]?.jsonPrimitive?.content ?: error("fixture JSON missing 'version' property")
@@ -51,7 +58,9 @@ public object ConformanceDispatcher {
     val cases =
       when (schema) {
         SCHEMA_PARSING ->
-          SyntaxParseConformanceRunner.parseFixtures(json).map { SyntaxParseConformanceRunner.runFixture(it) }
+          SyntaxParseConformanceRunner.parseFixtures(json).map {
+            SyntaxParseConformanceRunner.runFixture(it, capabilities)
+          }
         SCHEMA_RELATIVE_APPLY ->
           RelativeApplyConformanceRunner.parseFixtures(json).map { RelativeApplyConformanceRunner.runFixture(it) }
         SCHEMA_RELATIVE_COMPUTE ->

@@ -16,6 +16,7 @@
 
 package com.commonsware.kpointer.cli
 
+import com.commonsware.kpointer.conformance.ConformanceCapabilities
 import com.commonsware.kpointer.conformance.ConformanceDispatcher
 import com.commonsware.kpointer.conformance.ConformanceResult
 import com.github.ajalt.clikt.core.CliktCommand
@@ -24,6 +25,7 @@ import com.github.ajalt.clikt.core.ProgramResult
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.arguments.help
 import com.github.ajalt.clikt.parameters.arguments.multiple
+import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.help
 import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.options.optionalValue
@@ -49,6 +51,11 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
       .path(mustExist = false)
       .multiple()
 
+  private val noDotNotation: Boolean by
+    option("--no-dot-notation")
+      .flag()
+      .help("Declare no support for dot-notation; dot-notation cases are skipped rather than tested.")
+
   private val fullReport: String? by
     option("--full-report", metavar = "PATH")
       .optionalValue("")
@@ -58,18 +65,21 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
           "Suppresses human-readable output."
       )
 
+  @Suppress("detekt:LongMethod")
   override fun run() {
     val inputs = paths.ifEmpty { listOf(defaultRoot) }
     val files = ConformancePathResolver.resolveJsonFiles(inputs)
+    val capabilities = ConformanceCapabilities(dotNotation = !noDotNotation)
 
     var total = 0
     var passedCount = 0
+    var skippedCount = 0
     val failures = mutableListOf<Triple<String, Path, ConformanceResult.Failed>>()
     val reportFiles = mutableListOf<ReportFile>()
 
     files.forEach { file ->
       val text = Files.readString(file)
-      val fileResult = ConformanceDispatcher.dispatch(text)
+      val fileResult = ConformanceDispatcher.dispatch(text, capabilities)
       val reportCases = mutableListOf<ReportCase>()
 
       fileResult.cases.forEach { result ->
@@ -86,6 +96,11 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
             reportCases.add(
               ReportCase(name = result.name, status = "fail", expected = result.expected, actual = result.actual)
             )
+          }
+
+          is ConformanceResult.Skipped -> {
+            skippedCount++
+            reportCases.add(ReportCase(name = result.name, status = "skip"))
           }
         }
       }
@@ -109,7 +124,8 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
         ConformanceReport(
           reportFormat = "1.0",
           tool = ReportTool(name = "kPointer", version = version),
-          summary = ReportSummary(total = total, passed = passedCount, failed = failed, skipped = 0, ok = ok),
+          summary =
+            ReportSummary(total = total, passed = passedCount, failed = failed, skipped = skippedCount, ok = ok),
           files = reportFiles,
         )
 
@@ -123,11 +139,13 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
       }
     } else {
       if (ok) {
-        echo("${total}/${total} tests passed.")
+        val skippedMsg = if (skippedCount > 0) ", $skippedCount skipped" else ""
+        echo("${passedCount}/${total} tests passed$skippedMsg.")
         return
       }
 
-      echo("${passedCount}/${total} tests passed, $failed failed.", err = true)
+      val skippedMsg = if (skippedCount > 0) ", $skippedCount skipped" else ""
+      echo("${passedCount}/${total} tests passed, $failed failed$skippedMsg.", err = true)
       echo("", err = true)
 
       failures.forEach { (name, file, result) ->

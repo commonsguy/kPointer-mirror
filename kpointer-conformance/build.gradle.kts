@@ -26,6 +26,7 @@ plugins {
   alias(libs.plugins.kotlinMultiplatform)
   alias(libs.plugins.kover)
   alias(libs.plugins.koverGate)
+  alias(libs.plugins.poko)
   alias(libs.plugins.testBalloon)
 }
 

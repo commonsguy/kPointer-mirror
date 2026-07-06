@@ -23,6 +23,7 @@ package com.commonsware.kpointer.conformance
  * @property version The suite version string from the fixture file envelope.
  * @property cases Per-fixture results, in fixture-file order.
  */
+@Suppress("detekt:LibraryEntitiesShouldNotBePublic")
 public class ConformanceFileResult(
   /** The `$id` URL of the JSON Schema that governs this fixture file. */
   public val schema: String,

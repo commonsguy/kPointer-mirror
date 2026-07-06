@@ -24,11 +24,15 @@ import kotlinx.serialization.Serializable
  *
  * The runner constructs a [com.commonsware.kpointer.adapter.KpaElement] tree from [document], resolves [pointer]
  * against it, and compares the result to [expect].
+ *
+ * @property requiresCapability If non-null, the name of the capability a runner must declare to be accountable for this
+ *   case; `null` means the case is mandatory for all runners.
  */
 @Serializable
 internal data class AlgorithmResolveFixture(
   val name: String,
   val description: String? = null,
+  val requiresCapability: String? = null,
   val document: SimpleDocElement,
   val pointer: String,
   val expect: AlgorithmResolveExpect,

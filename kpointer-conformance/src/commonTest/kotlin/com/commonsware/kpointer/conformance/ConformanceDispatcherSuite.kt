@@ -90,4 +90,12 @@ val ConformanceDispatcherSuite by testSuite {
     result.isFailure shouldBe true
     result.exceptionOrNull()?.message?.contains("missing 'version'") shouldBe true
   }
+
+  test("dispatches syntax/parsing with noDotNotation skips tagged cases and passes others") {
+    val json = ConformanceFixtures.syntax["parsing"] ?: error("parsing fixtures not found")
+    val result = ConformanceDispatcher.dispatch(json, ConformanceCapabilities(dotNotation = false))
+
+    result.cases.any { it is ConformanceResult.Skipped } shouldBe true
+    result.cases.none { it is ConformanceResult.Failed } shouldBe true
+  }
 }

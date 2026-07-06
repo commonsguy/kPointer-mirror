@@ -26,6 +26,7 @@ val SyntaxParseConformanceSuite by testSuite {
         is ConformanceResult.Passed -> Unit
         is ConformanceResult.Failed ->
           throw AssertionError("Fixture '${result.name}' failed: expected=${result.expected} actual=${result.actual}")
+        is ConformanceResult.Skipped -> Unit
       }
     }
   }
