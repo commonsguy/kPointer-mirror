@@ -166,11 +166,13 @@ tasks.check {
   subprojects.forEach { dependsOn("${it.path}:check") }
 }
 
+val formatTasks = listOf("ktfmtFormat", "sortDependencies")
+
 tasks.register("cleanup") {
   description = "Perform mechanical reformatting, then check the project"
-  dependsOn("ktfmtFormat", "sortDependencies", "check")
+  dependsOn(formatTasks + "check")
 }
 
-tasks.named("check") { mustRunAfter("ktfmtFormat", "sortDependencies") }
+tasks.named("check") { mustRunAfter(formatTasks) }
 
 versionCatalogUpdate { versionSelector(VersionSelectors.PREFER_STABLE) }
