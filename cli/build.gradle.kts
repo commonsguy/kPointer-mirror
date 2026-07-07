@@ -41,6 +41,9 @@ kotlin {
     jvmMain {
       dependencies {
         implementation(project(":kpointer-conformance"))
+        implementation(project(":kpointer-ksoup"))
+        implementation(project(":kpointer-kxs"))
+        implementation(project(":kpointer-yamlkt"))
         implementation(libs.clikt)
         implementation(libs.kotlinx.serialization)
       }
@@ -68,15 +71,7 @@ tasks.withType<Jar>().named("shadowJar") {
   }
 }
 
-kover {
-  reports {
-    filters {
-      excludes {
-        annotatedBy("kotlinx.serialization.Serializable")
-      }
-    }
-  }
-}
+kover { reports { filters { excludes { annotatedBy("kotlinx.serialization.Serializable") } } } }
 
 koverGate {
   minLineCoverage = 100

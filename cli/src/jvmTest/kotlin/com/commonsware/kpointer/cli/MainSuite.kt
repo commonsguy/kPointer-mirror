@@ -46,7 +46,8 @@ val MainSuite by testSuite {
           }
         ]
       }
-      """.trimIndent()
+      """
+        .trimIndent()
     )
 
     main(arrayOf("conformance", file.toString()))

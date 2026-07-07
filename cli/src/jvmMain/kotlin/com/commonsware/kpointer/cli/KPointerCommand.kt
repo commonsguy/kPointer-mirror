@@ -21,15 +21,19 @@ import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.core.subcommands
 import com.github.ajalt.clikt.parameters.options.versionOption
 
-/** Root command for the kPointer CLI. Delegates work to its registered subcommands ([ConformanceCommand]). */
+/**
+ * Root command for the kPointer CLI. Delegates work to its registered subcommands ([ConformanceCommand],
+ * [ResolveCommand]).
+ */
 internal class KPointerCommand : CliktCommand(name = "kpointer") {
   init {
     versionOption(KPointerCommand::class.java.getPackage()?.implementationVersion ?: "dev")
-    subcommands(ConformanceCommand())
+    subcommands(ConformanceCommand(), ResolveCommand())
   }
 
   override fun help(context: Context): String =
-    "kPointer CLI. Use 'kpointer conformance' to execute conformance fixtures."
+    "kPointer CLI. Use 'kpointer conformance' to run conformance fixtures, " +
+      "or 'kpointer resolve' to resolve a pointer against a document."
 
   override fun run() = Unit
 }

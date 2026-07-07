@@ -64,20 +64,12 @@ Cases tagged with an unmet `requiresCapability` are returned as `ConformanceResu
 
 ## CLI usage
 
-The `kpointer conformance` command exposes capability flags:
+The `kpointer conformance` command exposes capability flags. See the [CLI Reference](../cli.md) for
+the full option list, output format, and exit codes. The capability-relevant flag is:
 
-```
-kpointer conformance --no-dot-notation <path>
-```
-
-With `--no-dot-notation`, cases that require `dotNotation` are skipped and the summary reports the
-skipped count:
-
-```
-3/4 tests passed, 1 skipped.
-```
-
-Skipped cases also appear in `--full-report` JSON output with `"status": "skip"`.
+| Flag | Effect |
+|------|--------|
+| `--no-dot-notation` | Cases that require `dotNotation` are skipped; the summary reports the skipped count. |
 
 ## Implementing capability gating in a custom runner
 
