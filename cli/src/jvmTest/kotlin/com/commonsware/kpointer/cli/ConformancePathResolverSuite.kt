@@ -52,6 +52,20 @@ val ConformancePathResolverSuite by testSuite {
     dir.toFile().deleteRecursively()
   }
 
+  test("manifest.json is excluded from directory walk") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture.writeText("{}")
+    manifest.writeText("{}")
+
+    val result = ConformancePathResolver.resolveJsonFiles(listOf(dir))
+
+    result shouldContainExactly listOf(fixture)
+    dir.toFile().deleteRecursively()
+  }
+
   test("non-JSON files and subdirectories are excluded from directory walk") {
     val dir = Files.createTempDirectory("kpointer-test")
     val fixture = dir.resolve("fixture.json")

@@ -234,4 +234,179 @@ val ConformanceCommandSuite by testSuite {
     result.stderr shouldContain "skipped"
     dir.toFile().deleteRecursively()
   }
+
+  test("manifest-backed directory with matching fixtures validates and passes silently") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture.writeText(PASSING_FIXTURE_JSON)
+    manifest.writeText(
+      """
+      {
+        "manifestFormat": "1.0",
+        "suiteVersion": "0.1.0",
+        "files": [
+          { "path": "fixture.json", "version": "0.1.0", "caseCount": 1 }
+        ]
+      }
+      """
+        .trimIndent()
+    )
+
+    val result = KPointerCommand().test(listOf("conformance", dir.toString()))
+
+    result.statusCode shouldBe 0
+    result.stdout shouldContain "1/1 tests passed."
+    result.stderr shouldBe ""
+    dir.toFile().deleteRecursively()
+  }
+
+  test("manifest mismatch from a deleted fixture exits 4 and reports the missing file") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture1 = dir.resolve("fixture1.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture1.writeText(PASSING_FIXTURE_JSON)
+    manifest.writeText(
+      """
+      {
+        "manifestFormat": "1.0",
+        "suiteVersion": "0.1.0",
+        "files": [
+          { "path": "fixture1.json", "version": "0.1.0", "caseCount": 1 },
+          { "path": "fixture2.json", "version": "0.1.0", "caseCount": 1 }
+        ]
+      }
+      """
+        .trimIndent()
+    )
+
+    val result = KPointerCommand().test(listOf("conformance", dir.toString()))
+
+    result.statusCode shouldBe 4
+    result.stderr shouldContain "MANIFEST MISMATCH"
+    result.stderr shouldContain "missing:    fixture2.json"
+    dir.toFile().deleteRecursively()
+  }
+
+  test("manifest mismatch from a wrong case count exits 4 and reports the count mismatch") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture.writeText(PASSING_FIXTURE_JSON)
+    manifest.writeText(
+      """
+      {
+        "manifestFormat": "1.0",
+        "suiteVersion": "0.1.0",
+        "files": [
+          { "path": "fixture.json", "version": "0.1.0", "caseCount": 2 }
+        ]
+      }
+      """
+        .trimIndent()
+    )
+
+    val result = KPointerCommand().test(listOf("conformance", dir.toString()))
+
+    result.statusCode shouldBe 4
+    result.stderr shouldContain "MANIFEST MISMATCH"
+    result.stderr shouldContain "count mismatch: fixture.json (expected 2, actual 1)"
+    dir.toFile().deleteRecursively()
+  }
+
+  test("single-file run skips manifest validation even when a mismatched manifest.json is a sibling") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture.writeText(PASSING_FIXTURE_JSON)
+    manifest.writeText(
+      """
+      {
+        "manifestFormat": "1.0",
+        "suiteVersion": "0.1.0",
+        "files": [
+          { "path": "fixture.json", "version": "0.1.0", "caseCount": 2 }
+        ]
+      }
+      """
+        .trimIndent()
+    )
+
+    val result = KPointerCommand().test(listOf("conformance", fixture.toString()))
+
+    result.statusCode shouldBe 0
+    result.stderr shouldBe ""
+    dir.toFile().deleteRecursively()
+  }
+
+  test("manifest-less directory skips validation without error") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+
+    fixture.writeText(PASSING_FIXTURE_JSON)
+
+    val result = KPointerCommand().test(listOf("conformance", dir.toString()))
+
+    result.statusCode shouldBe 0
+    result.stderr shouldBe ""
+    dir.toFile().deleteRecursively()
+  }
+
+  test("full-report with a matching manifest reports validated and ok") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture.writeText(PASSING_FIXTURE_JSON)
+    manifest.writeText(
+      """
+      {
+        "manifestFormat": "1.0",
+        "suiteVersion": "0.1.0",
+        "files": [
+          { "path": "fixture.json", "version": "0.1.0", "caseCount": 1 }
+        ]
+      }
+      """
+        .trimIndent()
+    )
+
+    val result = KPointerCommand().test(listOf("conformance", "--full-report", dir.toString()))
+
+    result.statusCode shouldBe 0
+    result.stdout shouldContain "\"validated\": true"
+    result.stdout shouldContain "\"ok\": true"
+    dir.toFile().deleteRecursively()
+  }
+
+  test("full-report with a mismatched manifest reports validated, not ok, and exits 4") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val manifest = dir.resolve("manifest.json")
+
+    fixture.writeText(PASSING_FIXTURE_JSON)
+    manifest.writeText(
+      """
+      {
+        "manifestFormat": "1.0",
+        "suiteVersion": "0.1.0",
+        "files": [
+          { "path": "fixture.json", "version": "0.1.0", "caseCount": 2 }
+        ]
+      }
+      """
+        .trimIndent()
+    )
+
+    val result = KPointerCommand().test(listOf("conformance", "--full-report", dir.toString()))
+
+    result.statusCode shouldBe 4
+    result.stdout shouldContain "\"validated\": true"
+    result.stdout shouldContain "\"countMismatches\""
+    dir.toFile().deleteRecursively()
+  }
 }

@@ -123,6 +123,10 @@ val updateAbi by tasks.registering {
   subprojects.forEach { dependsOn("${it.path}:updateKotlinAbi") }
 }
 
+val generateConformanceManifest by tasks.registering { dependsOn(":kpointer-conformance:generateConformanceManifest") }
+
+val checkConformanceManifest by tasks.registering { dependsOn(":kpointer-conformance:checkConformanceManifest") }
+
 val detektAll by
   tasks.registering(Detekt::class) {
     description = "Run detekt analysis on entire project"
@@ -162,7 +166,7 @@ sortDependencies {
 }
 
 tasks.check {
-  dependsOn("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport")
+  dependsOn("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport", checkConformanceManifest)
   subprojects.forEach { dependsOn("${it.path}:check") }
 }
 

@@ -179,7 +179,7 @@ koverGate {
   minClassCoverage = 100
 }
 
-tasks.named("check") { dependsOn("koverGateReport") }
+tasks.named("check") { dependsOn("koverGateReport", "checkConformanceManifest") }
 
 // The linuxX64 test binary links the native variant of json-schema-validator (via its
 // karacteristics transitive dependency), which requires libunistring from the Linux sysroot.
@@ -208,3 +208,47 @@ val hostTest by tasks.registering {
       }
     }
 }
+
+val conformanceManifestRootDir = rootProject.layout.projectDirectory.dir("conformance")
+val conformanceManifestFile = conformanceManifestRootDir.file("manifest.json")
+val conformanceManifestMainClass = "com.commonsware.kpointer.conformance.GenerateManifestMainKt"
+
+val generateConformanceManifest =
+  tasks.register<JavaExec>("generateConformanceManifest") {
+    description = "Regenerate conformance/manifest.json from the fixture files"
+    group = "verification"
+    classpath(tasks.named("jvmJar"), configurations.named("jvmRuntimeClasspath"))
+    mainClass.set(conformanceManifestMainClass)
+    inputs.dir(conformanceManifestRootDir)
+    outputs.file(conformanceManifestFile)
+    args(conformanceManifestRootDir.asFile.path, libs.versions.kpointer.get(), conformanceManifestFile.asFile.path)
+  }
+
+val checkConformanceManifest =
+  tasks.register<JavaExec>("checkConformanceManifest") {
+    description = "Verify that conformance/manifest.json matches the fixture files"
+    group = "verification"
+    classpath(tasks.named("jvmJar"), configurations.named("jvmRuntimeClasspath"))
+    mainClass.set(conformanceManifestMainClass)
+
+    val generatedManifest = layout.buildDirectory.file("tmp/checkConformanceManifest/manifest.json")
+    val committedManifestFile = conformanceManifestFile.asFile
+
+    inputs.dir(conformanceManifestRootDir)
+    outputs.file(generatedManifest)
+    args(conformanceManifestRootDir.asFile.path, libs.versions.kpointer.get(), generatedManifest.get().asFile.path)
+
+    doLast {
+      if (!committedManifestFile.exists()) {
+        throw GradleException(
+          "conformance/manifest.json is missing; run ./gradlew generateConformanceManifest and commit the result."
+        )
+      }
+
+      if (committedManifestFile.readText() != generatedManifest.get().asFile.readText()) {
+        throw GradleException(
+          "conformance/manifest.json is out of date; run ./gradlew generateConformanceManifest and commit the result."
+        )
+      }
+    }
+  }

@@ -25,7 +25,8 @@ import kotlin.io.path.isRegularFile
 
 /**
  * Resolves a list of user-supplied filesystem paths into a flat, de-duplicated list of `.json` files. Files are kept
- * as-is; directories are walked recursively and every regular file with the `.json` extension is collected.
+ * as-is; directories are walked recursively and every regular file with the `.json` extension is collected, excluding
+ * `*.schema.json` files and `manifest.json` (neither of which is itself a fixture).
  */
 internal object ConformancePathResolver {
   /**
@@ -50,7 +51,11 @@ internal object ConformancePathResolver {
   private fun walkJsonFiles(dir: Path, accumulator: MutableSet<Path>) {
     Files.walk(dir).use { stream ->
       stream
-        .filter { it.isRegularFile() && it.extension == "json" && !it.fileName.toString().endsWith(".schema.json") }
+        .filter {
+          val name = it.fileName.toString()
+
+          it.isRegularFile() && it.extension == "json" && !name.endsWith(".schema.json") && name != "manifest.json"
+        }
         .sorted()
         .forEach { accumulator.add(it) }
     }

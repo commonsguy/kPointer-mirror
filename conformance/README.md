@@ -22,6 +22,8 @@ runner — is at:
 
 ```
 conformance/
+  manifest.json          # Generated inventory of every fixture file below — do not hand-edit
+  manifest.schema.json
   syntax/
     parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
     relative-apply.json   # Applying a relative pointer string to an absolute pointer
@@ -30,3 +32,8 @@ conformance/
     resolve.json          # Resolving an absolute pointer against a document
     mutate.json           # Applying set/remove mutations to a document
 ```
+
+`manifest.json` is regenerated with `./gradlew generateConformanceManifest` and verified with
+`checkConformanceManifest` (wired into `check`); never edit it by hand. See
+[the manifest section](https://kpointer.commonsware.com/porting/#the-manifest) of the porting docs
+for its format and purpose.

@@ -21,6 +21,8 @@ idioms you will need to map.
 
 ```
 conformance/
+  manifest.json          # Generated inventory of every fixture file below (see "The manifest")
+  manifest.schema.json
   syntax/
     parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
     relative-apply.json   # Applying a relative pointer to an absolute pointer
@@ -29,6 +31,40 @@ conformance/
     resolve.json          # Resolving an absolute pointer against a document
     mutate.json           # Applying set/remove mutations to a document
 ```
+
+## The manifest
+
+`manifest.json` is a **generated, out-of-band integrity index** of the suite — a suite version
+plus, per fixture file, its version and case count:
+
+```jsonc
+{
+  "manifestFormat": "1.0",
+  "suiteVersion": "0.2.0",
+  "files": [
+    { "path": "algorithm/mutate.json", "version": "0.1.0", "caseCount": 17 },
+    { "path": "algorithm/resolve.json", "version": "0.1.0", "caseCount": 19 }
+    // …
+  ]
+}
+```
+
+It exists to guard against a runner's *silent green on nothing* failure mode: a runner that globs
+fixture files and loads three instead of five cannot detect the two it missed on its own, because a
+file it never opened cannot assert anything about itself. The manifest lives *outside* the glob and
+answers "did I see everything I was supposed to?" `path` is relative to the manifest's own directory
+(`conformance/`), so the manifest stays valid if you vendor the `conformance/` tree into your own
+repository. `files` is sorted by `path`.
+
+It is **generated, never hand-authored** — the kPointer repository regenerates it with
+`./gradlew generateConformanceManifest` and verifies it with `checkConformanceManifest` (part of
+`check`), the same generate/verify pattern used for the ABI dumps. If you are writing a runner, treat
+it as a read-only guard: after discovering fixture files under a directory, compare your own
+`{ path → caseCount }` inventory against `manifest.json`'s `files` (when present) and treat any
+missing file, unexpected file, or case-count mismatch as a suite-integrity failure distinct from an
+ordinary case failure — this is exactly what the [`kpointer conformance` CLI](../cli.md#manifest-validation)
+does, including its distinct exit code. A companion `manifest.schema.json` documents the envelope
+shape for schema-driven deserialization, matching the fixture schemas above.
 
 ## Normative versus advisory
 

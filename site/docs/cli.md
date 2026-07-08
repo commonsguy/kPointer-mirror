@@ -20,7 +20,8 @@ kpointer conformance [OPTIONS] [PATH...]
 ```
 
 Each `PATH` may be a JSON fixture file or a directory; directories are searched recursively for
-`*.json` files. When no `PATH` is given, the tool defaults to `./conformance`.
+`*.json` files (excluding `*.schema.json` and `manifest.json`, which are not fixtures). When no
+`PATH` is given, the tool defaults to `./conformance`.
 
 #### Options
 
@@ -59,8 +60,28 @@ FAILED: empty-segment-key
 
 | Code | Meaning |
 |------|---------|
-| `0` | All run cases passed (skipped cases do not count as failures). |
-| `1` | One or more cases failed. |
+| `0` | All run cases passed (skipped cases do not count as failures), and any in-scope manifest matched. |
+| `1` | One or more cases failed, and any in-scope manifest matched. |
+| `4` | A `manifest.json` was in scope and did not match the discovered fixtures. Takes priority over `1`: a silently-skipped file makes the pass count untrustworthy, so this fires even when every case that *did* run passed. |
+
+#### Manifest validation
+
+When a directory argument (including the implicit default `./conformance`) **directly contains a
+`manifest.json`**, the tool validates the fixtures discovered under that directory against it —
+see [the conformance suite's manifest](porting/index.md#the-manifest) for the file's format and
+purpose. Individual file arguments and directories without a `manifest.json` are never validated;
+there is no opt-out flag.
+
+On a match, human-mode output is unchanged. On a mismatch, a block is appended to stderr:
+
+```
+MANIFEST MISMATCH:
+  missing:    algorithm/resolve.json
+  unexpected: syntax/scratch.json
+  count mismatch: syntax/parsing.json (expected 22, actual 21)
+```
+
+and the process exits `4` (see the exit codes table above).
 
 #### Machine-readable report (`--full-report`)
 
@@ -89,12 +110,25 @@ The JSON report has the following shape:
         { "name": "dot-root", "status": "skip" }
       ]
     }
-  ]
+  ],
+  "manifest": {
+    "validated": true,
+    "ok": false,
+    "missingFiles": ["algorithm/resolve.json"],
+    "unexpectedFiles": [],
+    "countMismatches": [{ "path": "syntax/parsing.json", "expected": 22, "actual": 21 }]
+  }
 }
 ```
 
 `status` is one of `"pass"`, `"fail"`, or `"skip"`. Failed cases include `expected` and `actual`
-strings; skipped and passed cases omit those fields. `summary.ok` is `true` when `failed == 0`.
+strings; skipped and passed cases omit those fields.
+
+`manifest.validated` is `false`, with every other `manifest` property `null`, when no in-scope
+directory input directly contained a `manifest.json`. When `true`, `manifest.ok` reflects whether
+the discovered fixtures matched it exactly. `summary.ok` is `true` only when `failed == 0` **and**
+(`manifest.validated` is `false` or `manifest.ok` is `true`) — a manifest mismatch flips
+`summary.ok` to `false` even when every case that ran passed.
 
 ---
 
