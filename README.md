@@ -13,8 +13,17 @@ Full documentation can be found at [the kPointer Web site](https://kpointer.comm
 | `kpointer-kxs` | Read and mutate `kotlinx.serialization` JSON structures via JSON Pointers |
 | `kpointer-yamlkt` | Read and mutate YamlKt `YamlMap` and `YamlList` structures via JSON Pointers |
 | `kpointer-ksoup` | Read KSoup HTML and XML documents (elements and attributes) via JSON Pointers |
+| `cli` | Command-line tool for running the conformance suite against any implementation and for ad-hoc pointer resolution |
 
-See [kpointer.commonsware.com/usage/](https://kpointer.commonsware.com/usage/) for dependency coordinates and usage guides.
+See [kpointer.commonsware.com/usage/](https://kpointer.commonsware.com/usage/) for dependency coordinates and usage guides,
+and [kpointer.commonsware.com/cli/](https://kpointer.commonsware.com/cli/) for the CLI reference.
+
+## Conformance suite
+
+The `conformance/` directory holds a language-agnostic conformance suite that any JSON Pointer
+implementation can test itself against — see [kpointer.commonsware.com/porting/](https://kpointer.commonsware.com/porting/).
+It's also published as a versioned, downloadable ZIP; see
+[kpointer.commonsware.com/porting/distribution/](https://kpointer.commonsware.com/porting/distribution/).
 
 ## Migrating from cw-json
 

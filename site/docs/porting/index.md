@@ -4,7 +4,7 @@ kPointer ships a **language-agnostic conformance suite** in the `conformance/` d
 repository. Each fixture file is a versioned JSON object containing an array of test cases:
 
 ```json
-{ "version": "0.1.0", "cases": [ … ] }
+{ "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json", "version": "0.1.0", "cases": [ … ] }
 ```
 
 A conformance runner in *any* language can deserialize these fixtures and check its own
@@ -40,7 +40,7 @@ plus, per fixture file, its version and case count:
 ```jsonc
 {
   "manifestFormat": "1.0",
-  "suiteVersion": "0.2.0",
+  "suiteVersion": "0.1.0",
   "files": [
     { "path": "algorithm/mutate.json", "version": "0.1.0", "caseCount": 17 },
     { "path": "algorithm/resolve.json", "version": "0.1.0", "caseCount": 19 }
