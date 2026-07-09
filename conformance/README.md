@@ -18,6 +18,12 @@ runner — is at:
 
 **[kpointer.commonsware.com/porting/](https://kpointer.commonsware.com/porting/)**
 
+A versioned, downloadable ZIP of the whole suite (fixtures + schemas + `manifest.json` + this
+README) is published at
+[kpointer.commonsware.com/porting/distribution/](https://kpointer.commonsware.com/porting/distribution/),
+alongside a suite-specific
+[changelog](https://kpointer.commonsware.com/porting/changelog/).
+
 ## Directory layout
 
 ```

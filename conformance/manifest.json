@@ -1,6 +1,6 @@
 {
     "manifestFormat": "1.0",
-    "suiteVersion": "0.2.0",
+    "suiteVersion": "0.1.0",
     "files": [
         {
             "path": "algorithm/mutate.json",

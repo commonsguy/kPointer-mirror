@@ -8,6 +8,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **The conformance suite is now a versioned, distributable artifact.** Its schema `$id`s resolve
+  live on this site, and the whole suite ships as a downloadable, checksummed ZIP per version. See
+  [Distribution](porting/distribution.md) and the [Conformance Changelog](porting/changelog.md).
 - **Portable conformance testing across the reference modules.** `kpointer-core` now drives its own
   tests from the portable `conformance/syntax/*` fixtures, and `kpointer-adapter` from
   `conformance/algorithm/*`, each against its own public API. A green 100% koverGate on either module

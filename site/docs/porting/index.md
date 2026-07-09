@@ -191,3 +191,6 @@ The `name` field is a stable, kebab-case identifier suitable as a test name in a
 
 Next: [Writing a Workalike](workalike.md) covers the Kotlin idioms you will meet in the reference and
 how to map them into your target language.
+
+The suite is also published as a versioned, downloadable ZIP — see [Distribution](distribution.md)
+— with its own [Changelog](changelog.md) tracking suite-level changes independently of the library.

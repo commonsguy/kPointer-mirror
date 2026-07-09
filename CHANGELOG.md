@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The conformance suite is now a distributable, versioned artifact in its own right, tracked by a
+  new `conformanceSuite` catalog entry (independent of the library's `kpointer` version) and its own
+  [`conformance/CHANGELOG.md`](conformance/CHANGELOG.md). Every schema's `$id` now resolves at
+  `https://kpointer.commonsware.com/conformance/...` (the suite tree is mirrored into the Zensical
+  site via `copyConformanceToSite`/`checkConformanceSite`), and the whole suite — fixtures, schemas,
+  `manifest.json`, and its `README.md` — is downloadable as a versioned, checksummed ZIP via
+  `packageConformance`/`checksumConformancePackage`. A new commonTest asserts every fixture file's
+  `version` matches `suiteVersion`. See the site's [Distribution](https://kpointer.commonsware.com/porting/distribution/)
+  and [Conformance Changelog](https://kpointer.commonsware.com/porting/changelog/) pages.
 - `kpointer-adapter` now drives its own tests from the portable `conformance/algorithm/*` fixtures
   (resolve and mutate) against its public adapter API, so a green 100% koverGate on
   `kpointer-adapter` is a proxy for "every adapter branch is exercised by a portable fixture."

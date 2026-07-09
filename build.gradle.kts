@@ -127,6 +127,97 @@ val generateConformanceManifest by tasks.registering { dependsOn(":kpointer-conf
 
 val checkConformanceManifest by tasks.registering { dependsOn(":kpointer-conformance:checkConformanceManifest") }
 
+// The conformance suite's schemas declare "$id" URLs under https://kpointer.commonsware.com/conformance/, so the
+// tree is mirrored into the Zensical site at that exact path; Zensical serves non-Markdown files verbatim, which
+// makes every "$id" resolve once the site is deployed. This directory is generated (git-ignored); it is rebuilt by
+// copyConformanceToSite.
+val conformanceSourceDir: java.io.File = rootProject.layout.projectDirectory.dir("conformance").asFile
+val conformanceSiteDir: java.io.File = rootProject.layout.projectDirectory.dir("site/docs/conformance").asFile
+
+val copyConformanceToSite by
+  tasks.registering(Sync::class) {
+    description = "Mirror conformance/ into the Zensical site so its schema \$id URLs resolve"
+    group = "documentation"
+    from(conformanceSourceDir)
+    into(conformanceSiteDir)
+    // dist/ holds the committed, versioned ZIPs (see packageConformance); it is not part of the
+    // conformance/ source tree, so Sync must be told not to delete it as an "extraneous" file.
+    preserve { include("dist/**") }
+  }
+
+val checkConformanceSite by tasks.registering {
+  description = "Verify that the published conformance site tree matches the source conformance/ directory"
+  group = "verification"
+  dependsOn(copyConformanceToSite)
+
+  // Captured as plain locals (not top-level script properties) so the doLast action below does not need to
+  // serialize a reference back to this build script, which the configuration cache disallows.
+  val sourceDir = conformanceSourceDir
+  val siteDir = conformanceSiteDir
+
+  doLast {
+    val sourceFiles = sourceDir.walk().filter { it.isFile }.map { it.relativeTo(sourceDir).path }.toSet()
+    // dist/ holds the committed, versioned ZIPs; it is not part of the conformance/ source tree
+    // (see the matching "preserve" exclusion on copyConformanceToSite), so it is excluded here too.
+    val siteFiles =
+      siteDir
+        .walk()
+        .filter { it.isFile }
+        .map { it.relativeTo(siteDir).path }
+        .filterNot { it.startsWith("dist${java.io.File.separatorChar}") }
+        .toSet()
+    val missing = sourceFiles - siteFiles
+    val unexpected = siteFiles - sourceFiles
+    val mismatched =
+      (sourceFiles intersect siteFiles).filter {
+        !sourceDir.resolve(it).readBytes().contentEquals(siteDir.resolve(it).readBytes())
+      }
+
+    if (missing.isNotEmpty() || unexpected.isNotEmpty() || mismatched.isNotEmpty()) {
+      throw GradleException(
+        buildString {
+          appendLine("site/docs/conformance/ does not match conformance/; run ./gradlew copyConformanceToSite.")
+          if (missing.isNotEmpty()) appendLine("  missing: ${missing.sorted().joinToString()}")
+          if (unexpected.isNotEmpty()) appendLine("  unexpected: ${unexpected.sorted().joinToString()}")
+          if (mismatched.isNotEmpty()) appendLine("  mismatched content: ${mismatched.sorted().joinToString()}")
+        }
+      )
+    }
+  }
+}
+
+// Versioned, self-contained distribution artifact for the conformance suite: fixtures, schemas,
+// manifest.json, and conformance/README.md bundled into a single ZIP, named after the suite version
+// so a porter can pin to it. Committed under site/docs/conformance/dist/ (see .gitignore) so every
+// released version survives future site deploys.
+val conformanceDistDir = rootProject.layout.projectDirectory.dir("site/docs/conformance/dist").asFile
+
+val packageConformance by
+  tasks.registering(Zip::class) {
+    description = "Package the conformance suite into a versioned, deterministic ZIP archive"
+    group = "distribution"
+    archiveFileName.set("kpointer-conformance-${libs.versions.conformanceSuite.get()}.zip")
+    destinationDirectory.set(conformanceDistDir)
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+    from(conformanceSourceDir)
+  }
+
+val checksumConformancePackage by tasks.registering {
+  description = "Emit a .sha256 sidecar for the packaged conformance ZIP"
+  group = "distribution"
+  dependsOn(packageConformance)
+
+  val zipFileProvider = packageConformance.flatMap { it.archiveFile }
+
+  doLast {
+    val zipFile = zipFileProvider.get().asFile
+    val digest = java.security.MessageDigest.getInstance("SHA-256")
+    val hash = digest.digest(zipFile.readBytes()).joinToString("") { "%02x".format(it) }
+    zipFile.resolveSibling("${zipFile.name}.sha256").writeText("$hash  ${zipFile.name}\n")
+  }
+}
+
 val detektAll by
   tasks.registering(Detekt::class) {
     description = "Run detekt analysis on entire project"
@@ -166,7 +257,14 @@ sortDependencies {
 }
 
 tasks.check {
-  dependsOn("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport", checkConformanceManifest)
+  dependsOn(
+    "checkSortDependencies",
+    "ktfmtCheck",
+    "detekt",
+    "koverGateReport",
+    checkConformanceManifest,
+    checkConformanceSite,
+  )
   subprojects.forEach { dependsOn("${it.path}:check") }
 }
 

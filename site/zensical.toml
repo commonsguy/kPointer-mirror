@@ -62,6 +62,8 @@ nav = [
     { "Error Codes" = "porting/error-codes.md" },
     { "Fixture Schemas" = "porting/fixture-schemas.md" },
     { "Writing a Workalike" = "porting/workalike.md" },
+    { "Distribution" = "porting/distribution.md" },
+    { "Conformance Changelog" = "porting/changelog.md" },
   ]},
   { "API Reference" = "api-reference.md" },
   { "CLI Reference" = "cli.md" },

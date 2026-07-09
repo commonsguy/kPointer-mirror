@@ -21,3 +21,5 @@ xcuserdata
 /site/site/
 /site/.cache/
 /site/docs/api/
+/site/docs/conformance/*
+!/site/docs/conformance/dist/

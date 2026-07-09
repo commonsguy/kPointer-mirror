@@ -38,8 +38,10 @@ val generateConformanceFixtures =
   tasks.register("generateConformanceFixtures") {
     val conformanceDir = rootProject.layout.projectDirectory.dir("conformance")
     val outputDir = layout.buildDirectory.dir("generated/conformance/kotlin")
+    val suiteVersion = libs.versions.conformanceSuite.get()
 
     inputs.dir(conformanceDir)
+    inputs.property("suiteVersion", suiteVersion)
     outputs.dir(outputDir)
 
     doLast {
@@ -90,6 +92,8 @@ val generateConformanceFixtures =
           appendLine("package com.commonsware.kpointer.conformance")
           appendLine()
           appendLine("internal object ConformanceFixtures {")
+          appendLine("  internal const val suiteVersion: String = \"${suiteVersion.escapeKotlinString()}\"")
+          appendLine()
           appendLine("  internal val algorithm: Map<String, String> = mapOf(")
           append(buildFixtureEntries(conformanceDir.dir("algorithm").asFile))
           appendLine("  )")
@@ -221,7 +225,11 @@ val generateConformanceManifest =
     mainClass.set(conformanceManifestMainClass)
     inputs.dir(conformanceManifestRootDir)
     outputs.file(conformanceManifestFile)
-    args(conformanceManifestRootDir.asFile.path, libs.versions.kpointer.get(), conformanceManifestFile.asFile.path)
+    args(
+      conformanceManifestRootDir.asFile.path,
+      libs.versions.conformanceSuite.get(),
+      conformanceManifestFile.asFile.path,
+    )
   }
 
 val checkConformanceManifest =
@@ -236,7 +244,11 @@ val checkConformanceManifest =
 
     inputs.dir(conformanceManifestRootDir)
     outputs.file(generatedManifest)
-    args(conformanceManifestRootDir.asFile.path, libs.versions.kpointer.get(), generatedManifest.get().asFile.path)
+    args(
+      conformanceManifestRootDir.asFile.path,
+      libs.versions.conformanceSuite.get(),
+      generatedManifest.get().asFile.path,
+    )
 
     doLast {
       if (!committedManifestFile.exists()) {
