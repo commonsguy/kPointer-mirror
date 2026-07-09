@@ -53,6 +53,10 @@ final class com.commonsware.kpointer/FragmentMissingHash : com.commonsware.kpoin
     constructor <init>(kotlin/String) // com.commonsware.kpointer/FragmentMissingHash.<init>|<init>(kotlin.String){}[0]
 }
 
+final class com.commonsware.kpointer/PointerInvalidTildeEscape : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/PointerInvalidTildeEscape|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/PointerInvalidTildeEscape.<init>|<init>(kotlin.String){}[0]
+}
+
 final class com.commonsware.kpointer/PointerMissingLeadingSlash : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/PointerMissingLeadingSlash|null[0]
     constructor <init>(kotlin/String) // com.commonsware.kpointer/PointerMissingLeadingSlash.<init>|<init>(kotlin.String){}[0]
 }

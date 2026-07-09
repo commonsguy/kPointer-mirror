@@ -70,13 +70,16 @@ Two decisions the fixtures depend on, both easy to get subtly wrong:
 - **Parse digits as ASCII only.** Segment-index and relative-pointer integers are parsed strictly as
   ASCII `0`–`9`. Do **not** use a locale-aware or Unicode-digit parser: strings containing
   non-ASCII digits (e.g. Arabic-Indic or full-width numerals) must be **rejected**, not silently
-  accepted. The reference restricts this deliberately, and `error-relative-non-ascii-digit` pins it.
-  Many standard-library integer parsers accept Unicode digits by default — check yours, and constrain
-  it.
+  accepted. The reference restricts this deliberately, and `error-relative-non-ascii-digit` (relative
+  pointers) and `resolve-list-index-non-ascii-digit` (list indices, RFC 6902's `array-index` grammar)
+  pin it. Many standard-library integer parsers accept Unicode digits by default — check yours, and
+  constrain it.
 
 Relatedly, leading-zero and empty-integer rules (`"01"` rejected, no-leading-digit rejected) are part
 of the grammar, not the number parser — enforce them in the grammar as the reference does, so they
-hold regardless of how permissive your integer parser is.
+hold regardless of how permissive your integer parser is. This applies to list indices too:
+`resolve-list-index-leading-zero` and `error-mutate-list-index-leading-zero` pin that `"01"` is
+rejected, not silently parsed as `1`.
 
 ## Suggested porting order
 

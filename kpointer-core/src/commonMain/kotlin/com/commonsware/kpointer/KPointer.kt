@@ -128,8 +128,9 @@ public value class KPointer internal constructor(private val segments: Immutable
      * @param path The path string, which must be empty or start with '/'. Per RFC 6901, segments are encoded (~0 for ~,
      *   ~1 for /).
      * @return A KPointer instance representing the parsed path.
-     * @throws IllegalArgumentException if the path does not start with '/' (unless empty). Relative JSON Pointer
-     *   strings (which start with a digit) are rejected; use [plus] instead.
+     * @throws IllegalArgumentException if the path does not start with '/' (unless empty), or if a segment contains a
+     *   `~` not immediately followed by `0` or `1` (including a trailing `~`). Relative JSON Pointer strings (which
+     *   start with a digit) are rejected; use [plus] instead.
      */
     public fun fromKPointer(path: String): KPointer {
       if (path.isEmpty()) return ROOT
@@ -427,7 +428,28 @@ private fun encodeSegment(segment: String) =
     }
     .joinToString(separator = "")
 
-private fun decodeSegment(segment: String) = segment.replace("~1", "/").replace("~0", "~")
+private fun decodeSegment(segment: String): String {
+  val decoded = StringBuilder(segment.length)
+  var i = 0
+
+  while (i < segment.length) {
+    val c = segment[i]
+
+    if (c == '~') {
+      when (segment.getOrNull(i + 1)) {
+        '0' -> decoded.append('~')
+        '1' -> decoded.append('/')
+        else -> throw PointerInvalidTildeEscape("'~' must be followed by '0' or '1' in segment '$segment', at index $i")
+      }
+      i += 2
+    } else {
+      decoded.append(c)
+      i++
+    }
+  }
+
+  return decoded.toString()
+}
 
 private data class ParsedRelativePointer(
   val levelsUp: Int,

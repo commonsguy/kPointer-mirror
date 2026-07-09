@@ -291,6 +291,26 @@
         "type": "error",
         "errorCode": "KP-1003"
       }
+    },
+    {
+      "name": "error-tilde-invalid-escape",
+      "description": "'~' followed by anything other than '0' or '1' is not a valid RFC 6901 escape sequence.",
+      "input": "/a~2b",
+      "encoding": "rfc6901",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1005"
+      }
+    },
+    {
+      "name": "error-tilde-trailing",
+      "description": "A trailing '~' with no following character is not a valid RFC 6901 escape sequence.",
+      "input": "/a~",
+      "encoding": "rfc6901",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1005"
+      }
     }
   ]
 }

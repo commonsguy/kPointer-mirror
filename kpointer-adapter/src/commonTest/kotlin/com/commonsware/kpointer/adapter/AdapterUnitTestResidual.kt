@@ -315,4 +315,46 @@ val AdapterUnitTestResidualSuite by testSuite {
 
     shouldThrow<IllegalArgumentException> { list.mutate { remove("") } }
   }
+
+  // ─── Array-index grammar (RFC 6902): leading zeros, non-ASCII digits, and sign characters are rejected ───
+
+  test("KpaList.get: leading-zero index throws ResolveListIndexNotInteger") {
+    val list = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b")))
+
+    shouldThrow<ResolveListIndexNotInteger> { list[KPointer.from("/01")] }
+  }
+
+  test("KpaList.get: non-ASCII digit index throws ResolveListIndexNotInteger") {
+    val list = SimpleList(persistentListOf(SimplePrimitive("a")))
+
+    shouldThrow<ResolveListIndexNotInteger> { list[KPointer.from("/٤")] }
+  }
+
+  test("KpaList.get: '+'-prefixed index throws ResolveListIndexNotInteger") {
+    val list = SimpleList(persistentListOf(SimplePrimitive("a")))
+
+    shouldThrow<ResolveListIndexNotInteger> { list[KPointer.from("/+1")] }
+  }
+
+  test("applyToList: leading-zero index throws MutateListIndexNotInteger") {
+    val list = SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b")))
+
+    shouldThrow<MutateListIndexNotInteger> {
+      applyToList(list, KPointer.from("/01"), SimplePrimitive("new"), SimpleElementFactory)
+    }
+  }
+
+  test("KpaList.get: empty segment throws ResolveListIndexNotInteger") {
+    val list = SimpleList(persistentListOf(SimplePrimitive("a")))
+
+    shouldThrow<ResolveListIndexNotInteger> { list[KPointer.from("/")] }
+  }
+
+  // ─── KpaStructExtensions.kt: get() absent-intermediate key resolves to absent, not an error ───
+
+  test("KpaStruct.get: absent intermediate key resolves to null (absent)") {
+    val struct = SimpleStruct(persistentMapOf("a" to SimplePrimitive("x")))
+
+    struct[KPointer.from("/missing/deeper")] shouldBe null
+  }
 }

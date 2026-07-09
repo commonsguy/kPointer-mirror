@@ -20,6 +20,7 @@ import com.commonsware.kpointer.DotEmptySegment
 import com.commonsware.kpointer.FragmentMalformedPercentEncoding
 import com.commonsware.kpointer.FragmentMissingHash
 import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.PointerInvalidTildeEscape
 import com.commonsware.kpointer.PointerMissingLeadingSlash
 import com.commonsware.kpointer.RelativeAdjustNonInteger
 import com.commonsware.kpointer.RelativeAdjustOnRoot
@@ -41,6 +42,10 @@ val KPointerExceptionTestSuite by testSuite {
     }
 
     test("dot notation empty segment") { shouldThrow<DotEmptySegment> { KPointer.fromDotNotation("foo..bar") } }
+
+    test("invalid tilde escape") { shouldThrow<PointerInvalidTildeEscape> { KPointer.fromKPointer("/a~2b") } }
+
+    test("trailing tilde") { shouldThrow<PointerInvalidTildeEscape> { KPointer.fromKPointer("/a~") } }
   }
 
   testSuite("relative errors throw specific subtypes") {

@@ -33,6 +33,7 @@ public fun KPointerException.canonicalErrorCode(): String =
     is FragmentMissingHash -> "KP-1002"
     is FragmentMalformedPercentEncoding -> "KP-1003"
     is DotEmptySegment -> "KP-1004"
+    is PointerInvalidTildeEscape -> "KP-1005"
     is RelativeMalformedSyntax -> "KP-2001"
     is RelativeLevelsExceedDepth -> "KP-2002"
     is RelativeAdjustOnRoot -> "KP-2003"

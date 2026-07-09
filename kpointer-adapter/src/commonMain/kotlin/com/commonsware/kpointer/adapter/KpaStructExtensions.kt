@@ -21,8 +21,8 @@ package com.commonsware.kpointer.adapter
 import com.commonsware.kpointer.KPointer
 
 /**
- * Returns the [KpaElement] at the path identified by [pointer], or `null` if a key along the path is absent. Returns
- * the receiver if [pointer] is the root pointer.
+ * Returns the [KpaElement] at the path identified by [pointer], or `null` if a key along the path is absent — whether
+ * the absent key is the final segment or an intermediate one. Returns the receiver if [pointer] is the root pointer.
  *
  * Throws [IllegalStateException] if an intermediate segment lands on a [KpaPrimitive].
  *
@@ -38,6 +38,7 @@ public operator fun KpaStruct.get(pointer: KPointer): KpaElement? =
       val (base, remainder) = pointer.pop()
 
       when (val nested = get(base)) {
+        null -> null
         is KpaStruct -> nested[remainder]
         is KpaList -> nested[remainder]
         else -> throw ResolveThroughPrimitive("cannot reference $pointer into a primitive")

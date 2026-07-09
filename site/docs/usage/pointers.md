@@ -180,8 +180,13 @@ RFC 6901 has a few corners that are easy to get wrong. kPointer handles them per
 | `"/a~1b"` | `["a/b"]` | `~1` decodes to `/`. |
 | `"/a~0b"` | `["a~b"]` | `~0` decodes to `~`. |
 | `"/a~01b"` | `["a~1b"]` | Decode order matters: `~0`→`~` first, then the literal `1`, giving `~1` — **not** `/`. |
+| `"/a~2b"`, `"/a~"` | *(throws)* | `~` must be immediately followed by `0` or `1`; any other following character — or none, at the end of a segment — is rejected. |
 | `"/0"` | `["0"]` | A numeric-looking segment is just the string `"0"`; whether it means "index 0" or "key 0" is decided by the *document* at resolution time, not by the pointer. |
 
-The last two rows are the classic landmines. `~01` must be decoded left to right as escape sequences
-(`~0` → `~`), **not** by first expanding `~1` → `/`; doing the latter would wrongly yield `/`. And a
-numeric segment carries no array-vs-object intent on its own — a `KPointer` is purely syntactic.
+The last three rows are the classic landmines. `~01` must be decoded left to right as escape
+sequences (`~0` → `~`), **not** by first expanding `~1` → `/`; doing the latter would wrongly yield
+`/`. An invalid `~` escape is rejected during parsing, before any document is involved. And a
+numeric segment carries no array-vs-object intent on its own — a `KPointer` is purely syntactic;
+whether `"0"` is treated as an array index is decided when an adapter resolves it against a
+document, using the RFC 6902 `array-index` grammar (`"0"`, or a non-zero ASCII digit followed by
+ASCII digits — no leading zeros, no non-ASCII digits, no sign).

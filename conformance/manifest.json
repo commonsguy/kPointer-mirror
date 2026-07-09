@@ -5,17 +5,17 @@
         {
             "path": "algorithm/mutate.json",
             "version": "0.1.0",
-            "caseCount": 17
+            "caseCount": 18
         },
         {
             "path": "algorithm/resolve.json",
             "version": "0.1.0",
-            "caseCount": 19
+            "caseCount": 22
         },
         {
             "path": "syntax/parsing.json",
             "version": "0.1.0",
-            "caseCount": 22
+            "caseCount": 24
         },
         {
             "path": "syntax/relative-apply.json",

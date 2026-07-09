@@ -14,6 +14,7 @@ tagged error, etc.). When `errorCode` is absent or `null`, the fixture accepts a
 | `KP-1002` | parse | ✅ | Fragment string did not start with `#` |
 | `KP-1003` | parse | ✅ | Truncated or invalid `%XX` in a fragment |
 | `KP-1004` | parse | ⚠️ advisory | Dot-notation produced an empty segment; requires the `dotNotation` capability — see [Capabilities](capabilities.md) |
+| `KP-1005` | parse | ✅ | `~` not immediately followed by `0` or `1` (including a trailing `~`) — an invalid RFC 6901 escape sequence |
 | `KP-2001` | relative | ✅ | Relative pointer syntactically malformed (empty, no leading digit, leading zero, bad adjustment, trailing junk) |
 | `KP-2002` | relative | ✅ | Requested more levels up than the base depth |
 | `KP-2003` | relative | ✅ | Index adjustment applied at the root |
@@ -21,11 +22,11 @@ tagged error, etc.). When `errorCode` is absent or `null`, the fixture accepts a
 | `KP-2005` | relative | ✅ | Index adjustment produced a negative index |
 | `KP-2006` | relative | ✅ | `#` used when the resolved pointer is root |
 | `KP-3001` | resolve | ✅ | Navigated through a primitive intermediate value |
-| `KP-3002` | resolve | ✅ | Non-integer segment addressing a list |
+| `KP-3002` | resolve | ✅ | Segment addressing a list does not match the RFC 6902 `array-index` grammar (non-digit, non-ASCII digit, leading zero, or a leading sign) |
 | `KP-4001` | mutate | ✅ | Set or remove targeted the root pointer |
 | `KP-4002` | mutate | ✅ | Removed a struct key that is not present |
 | `KP-4003` | mutate | ✅ | Navigated into an absent or primitive intermediate |
-| `KP-4004` | mutate | ✅ | List index is non-integer or out of range |
+| `KP-4004` | mutate | ✅ | List index does not match the RFC 6902 `array-index` grammar, or is out of range |
 | `KP-4005` | mutate | ✅ | `-` used at an intermediate position or for removal |
 
 !!! note "Numeric overflow is deliberately unspecified"

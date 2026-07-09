@@ -79,6 +79,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   primitives. Text nodes and mutation are not supported in this release. Targets JVM, Android, iOS, Linux x64,
   and JS.
 
+### Fixed
+
+- An invalid RFC 6901 tilde escape (`~` not followed by `0` or `1`, including a trailing `~`) is now
+  rejected with a new `PointerInvalidTildeEscape` exception (`KP-1005`) instead of being silently
+  passed through unescaped.
+- List-index segments in `kpointer-adapter` (`KpaList.get`, and mutation via `set`/`remove`) are now
+  parsed per RFC 6902's `array-index` grammar: leading zeros (`"01"`), non-ASCII digits (e.g.
+  Arabic-Indic), and a leading sign (`"+1"`) are rejected rather than silently accepted, matching the
+  strictness already documented for relative-pointer segments.
+- `KpaStruct.get` now resolves to absent (`null`) when a struct key is missing partway through a
+  pointer, rather than throwing `ResolveThroughPrimitive` — consistent with an out-of-range
+  intermediate list index, which already resolved to absent.
+
 ### Changed
 
 - `KpaStruct` and `KpaList` no longer declare a `factory` property. The factory is now on the new

@@ -59,6 +59,14 @@ public class FragmentMalformedPercentEncoding(message: String) : KPointerExcepti
 public class DotEmptySegment(message: String) : KPointerException(message)
 
 /**
+ * A JSON Pointer segment contained a `~` not immediately followed by `0` or `1` (including a trailing `~`), an invalid
+ * escape sequence per RFC 6901's `escaped` grammar rule.
+ *
+ * @param message A human-readable description of the failure.
+ */
+public class PointerInvalidTildeEscape(message: String) : KPointerException(message)
+
+/**
  * A Relative JSON Pointer string was syntactically malformed (empty, no leading non-negative integer, a leading-zero
  * number, a malformed index adjustment, or unexpected trailing characters).
  *

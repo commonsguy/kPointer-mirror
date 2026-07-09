@@ -428,6 +428,63 @@
       "expect": {
         "type": "absent"
       }
+    },
+    {
+      "name": "resolve-absent-intermediate-key",
+      "description": "A struct key that is absent partway through the pointer resolves to absent, not an error — consistent with an out-of-range list index at an intermediate position.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "foo": {
+            "type": "string",
+            "value": "bar"
+          }
+        }
+      },
+      "pointer": "/missing/deeper",
+      "expect": {
+        "type": "absent"
+      }
+    },
+    {
+      "name": "resolve-list-index-leading-zero",
+      "description": "A leading-zero list index ('01') does not match the RFC 6902 array-index grammar and is an error, not a lenient parse of 1.",
+      "document": {
+        "type": "list",
+        "elements": [
+          {
+            "type": "string",
+            "value": "a"
+          },
+          {
+            "type": "string",
+            "value": "b"
+          }
+        ]
+      },
+      "pointer": "/01",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-3002"
+      }
+    },
+    {
+      "name": "resolve-list-index-non-ascii-digit",
+      "description": "A non-ASCII digit (e.g. Arabic-Indic) in a list index is rejected — the array-index grammar is ASCII-only.",
+      "document": {
+        "type": "list",
+        "elements": [
+          {
+            "type": "string",
+            "value": "a"
+          }
+        ]
+      },
+      "pointer": "/٤",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-3002"
+      }
     }
   ]
 }

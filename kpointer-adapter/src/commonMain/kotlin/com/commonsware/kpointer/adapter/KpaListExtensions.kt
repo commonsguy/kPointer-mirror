@@ -39,8 +39,7 @@ public operator fun KpaList.get(pointer: KPointer): KpaElement? {
 
   val (base, remainder) = pointer.pop()
   val index =
-    base.toIntOrNull()?.takeIf { it >= 0 }
-      ?: throw ResolveListIndexNotInteger("invalid array index $base found in pointer $pointer")
+    base.toArrayIndexOrNull() ?: throw ResolveListIndexNotInteger("invalid array index $base found in pointer $pointer")
 
   return when {
     index >= size -> null
@@ -87,14 +86,26 @@ internal fun applyToList(
 }
 
 private fun listIndex(segment: String, items: List<KpaElement>): Int {
-  val index =
-    segment.toIntOrNull()?.takeIf { it >= 0 } ?: throw MutateListIndexNotInteger("invalid array index: $segment")
+  val index = segment.toArrayIndexOrNull() ?: throw MutateListIndexNotInteger("invalid array index: $segment")
 
   if (index >= items.size) {
     throw MutateListIndexOutOfRange("array index out of range: $index in list of size ${items.size}")
   }
 
   return index
+}
+
+/**
+ * Parses this string as an RFC 6902 `array-index` (`"0"`, or an ASCII non-zero digit followed by ASCII digits) and
+ * returns the resulting non-negative integer, or `null` if this string does not match that grammar.
+ *
+ * Unlike [String.toIntOrNull], this rejects leading zeros (`"01"`), non-ASCII digits (e.g. Arabic-Indic), and a leading
+ * sign (`"+1"`) — all of which [String.toIntOrNull] otherwise accepts.
+ */
+private fun String.toArrayIndexOrNull(): Int? {
+  val isValidGrammar = isNotEmpty() && all { it in '0'..'9' } && (length == 1 || this[0] != '0')
+
+  return if (isValidGrammar) toIntOrNull() else null
 }
 
 internal fun removeFromList(list: KpaList, pointer: KPointer, factory: KpaElementFactory): RebuildableKpaList {

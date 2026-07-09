@@ -110,10 +110,11 @@ The full table of error codes — with layer, normative status, and meaning for 
 Missing items are treated more gently than are trying to do the impossible:
 
 - A resolution that simply **does not find** a value returns **absent** (`null` / `undefined`) — this
-  covers **both** a missing struct key **and** an out-of-range list index. Throwing for either is a
-  conformance failure.
+  covers **both** a missing struct key **and** an out-of-range list index, whether the miss occurs at
+  the final segment or an intermediate one. Throwing for either is a conformance failure.
 - Only a **structural fault** is an error: navigating *through* a primitive, or addressing a list
-  with a non-integer segment.
+  with a segment that does not match the RFC 6902 `array-index` grammar (see
+  [Coverage matrix](#coverage-matrix--rfc-6901-edge-cases) below).
 
 ## The element type system
 
@@ -160,6 +161,7 @@ missing fixture**.
 | `~0` decodes to `~` | `{"a~b":1}`, `"/a~0b"` → `1` | `tilde-zero-escape`, `resolve-tilde-encoded-key` |
 | `~1` decodes to `/` | `{"a/b":1}`, `"/a~1b"` → `1` | `tilde-one-escape`, `resolve-tilde-encoded-key` |
 | `~01` decodes as `~0`+`1`, yielding key `a~1b` not `a/b` | `{"a~1b":1,"a/b":2}`, `"/a~01b"` → `1` | `tilde-zero-one-ordering`, `resolve-tilde-zero-one-ordering` |
+| `~` not followed by `0` or `1` (or trailing `~`) is an **error** | `"/a~2b"`, `"/a~"` → error | `error-tilde-invalid-escape`, `error-tilde-trailing` |
 | `"/"` is one empty-string segment, not the root | `{"":1}`, `"/"` → `1` (depth 1, not root) | `empty-segment-key` |
 | Trailing slash produces a second empty-string segment | `{"foo":{"":1}}`, `"/foo/"` → `1` | `trailing-slash-two-segments` |
 | `double` matching uses total ordering: `-0.0 ≠ 0.0` | `-0.0` resolves to `-0.0`, not `0.0` | `resolve-negative-zero-double` |
@@ -167,6 +169,8 @@ missing fixture**.
 | Numeric segment on a **list** is an integer index | `["a","b"]`, `"/1"` → `"b"` | `resolve-list-element-from-list`, `resolve-list-element-from-struct` |
 | Numeric segment on a **struct** is a literal key, not an index | `{"0":"x"}`, `"/0"` → `"x"` | `resolve-numeric-key-on-struct` |
 | Non-integer segment on a list is an **error**, not absent | `["a"]`, `"/foo"` → error (not null) | `resolve-list-index-not-integer`, `error-mutate-list-index-not-integer` |
+| List index must match the RFC 6902 `array-index` grammar: no leading zero, ASCII digits only | `["a","b"]`, `"/01"` → error (not `"b"`) | `resolve-list-index-leading-zero`, `resolve-list-index-non-ascii-digit`, `error-mutate-list-index-leading-zero` |
+| A struct key absent partway through the pointer resolves to **absent**, like an out-of-range intermediate list index | `{"foo":"bar"}`, `"/missing/deeper"` → absent (not error) | `resolve-absent-intermediate-key` |
 | `"-"` as final segment on a **list**: appends | `["a"]`, set `"/-"` to `"b"` → `["a","b"]` | `append-list-element` |
 | `"-"` used for removal or at an intermediate position: error | `["a"]`, remove `"/-"` → error | `error-mutate-append-token-misused` |
 | `"-"` as final segment on a **struct**: literal key, not an error | `{"x":"a"}`, set `"/-"` to `"b"` → `{"x":"a","-":"b"}` | `set-dash-key-on-struct` |

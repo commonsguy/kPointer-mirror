@@ -46,6 +46,15 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   child tag names; attributes win on a clash; a repeated child tag becomes a `KpaList`. Text nodes and
   mutation are not supported in this release. Targets JVM, Android, iOS, Linux x64, and JS.
 
+### Fixed
+
+- An invalid RFC 6901 tilde escape (e.g. `~2`, or a trailing `~`) is now rejected (`KP-1005`) instead
+  of being silently passed through.
+- List indices are now parsed per RFC 6902's `array-index` grammar: leading zeros, non-ASCII digits,
+  and a leading sign are rejected rather than silently accepted.
+- Resolving through a struct key that is absent partway through a pointer now returns absent, matching
+  the existing behavior for an out-of-range intermediate list index.
+
 ### Changed
 
 - `KpaStruct` / `KpaList` no longer declare `factory`; it moved to the `Rebuildable*` sub-interfaces.

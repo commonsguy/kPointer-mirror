@@ -617,6 +617,42 @@
         "type": "error",
         "errorCode": "KP-4005"
       }
+    },
+    {
+      "name": "error-mutate-list-index-leading-zero",
+      "description": "A leading-zero list index ('01') does not match the RFC 6902 array-index grammar and is an error during mutation, not a lenient parse of 1.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "arr": {
+            "type": "list",
+            "elements": [
+              {
+                "type": "string",
+                "value": "a"
+              },
+              {
+                "type": "string",
+                "value": "b"
+              }
+            ]
+          }
+        }
+      },
+      "mutations": [
+        {
+          "type": "set",
+          "pointer": "/arr/01",
+          "value": {
+            "type": "string",
+            "value": "z"
+          }
+        }
+      ],
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-4004"
+      }
     }
   ]
 }
