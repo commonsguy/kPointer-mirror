@@ -30,6 +30,8 @@ alongside a suite-specific
 conformance/
   manifest.json          # Generated inventory of every fixture file below — do not hand-edit
   manifest.schema.json
+  error-codes.json        # Machine-readable registry of every canonical KP-XXXX error code
+  error-codes.schema.json
   syntax/
     parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
     relative-apply.json   # Applying a relative pointer string to an absolute pointer
@@ -43,6 +45,11 @@ conformance/
 `checkConformanceManifest` (wired into `check`); never edit it by hand. See
 [the manifest section](https://kpointer.commonsware.com/porting/#the-manifest) of the porting docs
 for its format and purpose.
+
+`error-codes.json` is hand-authored but pinned by a unit test asserting it exactly matches the set
+of `errorCode` values actually used across `syntax/*` and `algorithm/*`, so it cannot silently drift
+from the fixtures. See [the error codes page](https://kpointer.commonsware.com/porting/error-codes/)
+for the human-readable version.
 
 ## License
 

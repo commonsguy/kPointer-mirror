@@ -13,6 +13,11 @@
             "caseCount": 22
         },
         {
+            "path": "error-codes.json",
+            "version": "0.1.0",
+            "caseCount": 18
+        },
+        {
             "path": "syntax/parsing.json",
             "version": "0.1.0",
             "caseCount": 24

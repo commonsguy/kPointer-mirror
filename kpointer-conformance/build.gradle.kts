@@ -105,6 +105,14 @@ val generateConformanceFixtures =
           appendLine("  internal val syntax: Map<String, String> = mapOf(")
           append(buildFixtureEntries(conformanceDir.dir("syntax").asFile))
           appendLine("  )")
+          appendLine()
+          appendLine(
+            "  internal val errorCodes: String = \"${conformanceDir.file("error-codes.json").asFile.readText().escapeKotlinString()}\""
+          )
+          appendLine()
+          appendLine(
+            "  internal val errorCodesSchema: String = \"${conformanceDir.file("error-codes.schema.json").asFile.readText().escapeKotlinString()}\""
+          )
           appendLine("}")
         }
       )

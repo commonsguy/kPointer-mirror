@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kpointer.commonsware.com/conformance/error-codes.schema.json",
+  "title": "kPointer canonical error code catalogue",
+  "description": "Machine-readable registry of every canonical KP-XXXX error code a conforming implementation may need to raise, with its layer, normative status, and meaning. Reuses the suite's fixture envelope shape (schema/version/cases) so existing manifest and distribution tooling picks it up without change; each 'case' here is one catalogue entry, not a runnable test case.",
+  "type": "object",
+  "required": ["schema", "version", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "https://kpointer.commonsware.com/conformance/error-codes.schema.json",
+      "description": "Schema identifier for dispatcher routing."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Conformance suite format version (semver)."
+    },
+    "cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" },
+      "description": "Every canonical error code, one entry per code."
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["code", "layer", "normative", "meaning"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^KP-[0-9]{4}$",
+          "description": "The canonical error code."
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["parse", "relative", "resolve", "mutate"],
+          "description": "The layer of the pointer stack where the failure occurs."
+        },
+        "normative": {
+          "type": "boolean",
+          "description": "Whether every conforming implementation must raise this code (true), or whether it is advisory and gated by a capability (false)."
+        },
+        "meaning": {
+          "type": "string",
+          "description": "A human-readable description of the failure this code names."
+        }
+      }
+    }
+  }
+}

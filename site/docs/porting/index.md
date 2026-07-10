@@ -23,6 +23,8 @@ idioms you will need to map.
 conformance/
   manifest.json          # Generated inventory of every fixture file below (see "The manifest")
   manifest.schema.json
+  error-codes.json        # Machine-readable registry of every canonical KP-XXXX error code
+  error-codes.schema.json
   syntax/
     parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
     relative-apply.json   # Applying a relative pointer to an absolute pointer
@@ -91,7 +93,9 @@ output**: a runner must fail with the named code. *How* the failure materializes
 When `errorCode` is absent or `null`, the fixture accepts any failure.
 
 The full table of error codes — with layer, normative status, and meaning for each — is on the
-[Error Codes](error-codes.md) page.
+[Error Codes](error-codes.md) page, and in machine-readable form as `conformance/error-codes.json`
+(schema: `error-codes.schema.json`). A unit test pins the registry to exactly the set of `errorCode`
+values actually used across `syntax/*` and `algorithm/*`, so the two cannot drift apart.
 
 !!! note "Numeric overflow is deliberately unspecified"
 

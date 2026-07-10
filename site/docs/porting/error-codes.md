@@ -6,6 +6,14 @@ Every `{ "type": "error", … }` expectation in a conformance fixture may carry 
 materializes is unconstrained (a Kotlin exception hierarchy, a Rust `Result`/`enum`, a TypeScript
 tagged error, etc.). When `errorCode` is absent or `null`, the fixture accepts any failure.
 
+The table below is also published as machine-readable data at `conformance/error-codes.json`
+(schema: `conformance/error-codes.schema.json`), so a porter can generate an error enum or validate
+fixtures against known codes without scraping this page or running any Kotlin. It ships in the same
+[distribution ZIP](distribution.md) as the fixtures. A unit test in `kpointer-conformance` asserts
+the registry contains exactly the set of `errorCode` values used across `syntax/*` and
+`algorithm/*` — no more, no fewer — so a typo'd code in a fixture, or a stale entry in the registry,
+fails the build instead of passing schema validation silently.
+
 ## Error code table
 
 | Code | Layer | Normative? | Meaning |

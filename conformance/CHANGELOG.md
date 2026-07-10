@@ -15,22 +15,26 @@ Initial published version of the suite.
 ### Added
 
 - Five fixture files across two categories:
-  - `syntax/parsing.json` (22 cases) — RFC 6901 parsing, fragment, dot-notation, and auto-dispatch
+  - `syntax/parsing.json` (24 cases) — RFC 6901 parsing, fragment, dot-notation, and auto-dispatch
     encodings.
   - `syntax/relative-apply.json` (16 cases) — applying a relative pointer string to an absolute
     pointer.
   - `syntax/relative-compute.json` (8 cases) — computing the relative pointer string between two
     absolute pointers.
-  - `algorithm/resolve.json` (19 cases) — resolving an absolute pointer against a typed document.
-  - `algorithm/mutate.json` (17 cases) — applying `set`/`remove` mutations to a typed document.
+  - `algorithm/resolve.json` (22 cases) — resolving an absolute pointer against a typed document.
+  - `algorithm/mutate.json` (18 cases) — applying `set`/`remove` mutations to a typed document.
 - A generated, out-of-band `manifest.json` (format `1.0`) recording the suite version and, per
   fixture file, its own version and case count — guards against a runner silently loading fewer
   files than it should.
 - A single optional capability, `dotNotation`, gating dot-notation parsing/output cases via the
   `requiresCapability` fixture field.
-- A 14-entry canonical `errorCode` taxonomy (`KP-1001`–`KP-4005`) spanning the parse, relative,
+- An 18-entry canonical `errorCode` taxonomy (`KP-1001`–`KP-4005`) spanning the parse, relative,
   resolve, and mutate layers, each case's `error` expectation optionally naming the specific code a
   conforming implementation must raise.
+- A machine-readable `error-codes.json` registry of that taxonomy (schema: `error-codes.schema.json`)
+  — code, layer, normative status, and meaning per entry — so a porter can generate an error enum or
+  validate fixtures against known codes without scraping documentation. A unit test pins it to
+  exactly the set of `errorCode` values used across `syntax/*` and `algorithm/*`.
 - A typed element system (`string`/`boolean`/`long`/`double`/`null`/`struct`/`list`) for
   algorithm-layer fixtures, so JSON's native ambiguities (integer vs. float, null vs. absent) do not
   leak into the conformance data itself.

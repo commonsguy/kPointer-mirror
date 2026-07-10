@@ -27,7 +27,8 @@ val ConformanceSuiteVersionSuite by testSuite {
   test("every fixture file's version matches the suite version") {
     val entries =
       ConformanceFixtures.algorithm.mapKeys { (name, _) -> "algorithm/$name.json" } +
-        ConformanceFixtures.syntax.mapKeys { (name, _) -> "syntax/$name.json" }
+        ConformanceFixtures.syntax.mapKeys { (name, _) -> "syntax/$name.json" } +
+        mapOf("error-codes.json" to ConformanceFixtures.errorCodes)
 
     val manifest = ConformanceManifestBuilder.build(entries, suiteVersion = ConformanceFixtures.suiteVersion)
 

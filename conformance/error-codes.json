@@ -1,0 +1,114 @@
+{
+  "schema": "https://kpointer.commonsware.com/conformance/error-codes.schema.json",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "code": "KP-1001",
+      "layer": "parse",
+      "normative": true,
+      "meaning": "RFC 6901 pointer string did not start with '/'"
+    },
+    {
+      "code": "KP-1002",
+      "layer": "parse",
+      "normative": true,
+      "meaning": "URI fragment string did not start with '#'"
+    },
+    {
+      "code": "KP-1003",
+      "layer": "parse",
+      "normative": true,
+      "meaning": "Truncated or invalid %XX percent-encoding in a fragment"
+    },
+    {
+      "code": "KP-1004",
+      "layer": "parse",
+      "normative": false,
+      "meaning": "Dot-notation input produced an empty segment; advisory, gated by the dotNotation capability"
+    },
+    {
+      "code": "KP-1005",
+      "layer": "parse",
+      "normative": true,
+      "meaning": "'~' not immediately followed by '0' or '1' (including a trailing '~'), an invalid RFC 6901 escape sequence"
+    },
+    {
+      "code": "KP-2001",
+      "layer": "relative",
+      "normative": true,
+      "meaning": "Relative pointer syntactically malformed (empty, no leading digit, leading zero, bad adjustment, or trailing junk)"
+    },
+    {
+      "code": "KP-2002",
+      "layer": "relative",
+      "normative": true,
+      "meaning": "Relative pointer requested more levels up than the base pointer's depth"
+    },
+    {
+      "code": "KP-2003",
+      "layer": "relative",
+      "normative": true,
+      "meaning": "Relative pointer index adjustment applied at the root"
+    },
+    {
+      "code": "KP-2004",
+      "layer": "relative",
+      "normative": true,
+      "meaning": "Relative pointer index adjustment applied to a non-integer segment"
+    },
+    {
+      "code": "KP-2005",
+      "layer": "relative",
+      "normative": true,
+      "meaning": "Relative pointer index adjustment produced a negative index"
+    },
+    {
+      "code": "KP-2006",
+      "layer": "relative",
+      "normative": true,
+      "meaning": "'#' suffix used when the resolved pointer is root"
+    },
+    {
+      "code": "KP-3001",
+      "layer": "resolve",
+      "normative": true,
+      "meaning": "Resolution navigated through a primitive intermediate value"
+    },
+    {
+      "code": "KP-3002",
+      "layer": "resolve",
+      "normative": true,
+      "meaning": "Segment addressing a list does not match the RFC 6902 array-index grammar (non-digit, non-ASCII digit, leading zero, or a leading sign)"
+    },
+    {
+      "code": "KP-4001",
+      "layer": "mutate",
+      "normative": true,
+      "meaning": "Set or remove mutation targeted the root pointer"
+    },
+    {
+      "code": "KP-4002",
+      "layer": "mutate",
+      "normative": true,
+      "meaning": "Remove mutation targeted a struct key that is not present"
+    },
+    {
+      "code": "KP-4003",
+      "layer": "mutate",
+      "normative": true,
+      "meaning": "Mutation navigated into an absent or primitive intermediate"
+    },
+    {
+      "code": "KP-4004",
+      "layer": "mutate",
+      "normative": true,
+      "meaning": "List index does not match the RFC 6902 array-index grammar, or is out of range"
+    },
+    {
+      "code": "KP-4005",
+      "layer": "mutate",
+      "normative": true,
+      "meaning": "'-' append token used at an intermediate position, or for removal"
+    }
+  ]
+}
