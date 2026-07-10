@@ -43,3 +43,14 @@ conformance/
 `checkConformanceManifest` (wired into `check`); never edit it by hand. See
 [the manifest section](https://kpointer.commonsware.com/porting/#the-manifest) of the porting docs
 for its format and purpose.
+
+## License
+
+Everything in this directory (or ZIP archive) that makes up the kPointer conformance suite is licensed under
+[the Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/)
+(CC BY 4.0) — separately from the Apache 2.0 license covering the rest of the kPointer repository.
+You may copy, redistribute, and adapt these files, including for commercial purposes, provided you
+give appropriate credit, e.g.:
+
+> kPointer Conformance Suite by [CommonsWare](https://commonsware.com/), from
+> <https://kpointer.commonsware.com/>, licensed under CC BY 4.0.
