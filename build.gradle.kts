@@ -256,25 +256,33 @@ sortDependencies {
   check(true)
 }
 
-tasks.check {
-  dependsOn(
-    "checkSortDependencies",
-    "ktfmtCheck",
-    "detekt",
-    "koverGateReport",
-    checkConformanceManifest,
-    checkConformanceSite,
-  )
-  subprojects.forEach { dependsOn("${it.path}:check") }
+tasks.check { dependsOn(checkConformanceManifest, checkConformanceSite) }
+
+val hostCheck by tasks.registering {
+  description =
+    "Runs all non-browser verification: formatting, dependency sorting, detekt, ABI, coverage, and conformance"
+  group = "verification"
+  dependsOn(hostTest, checkAbi, checkConformanceManifest, checkConformanceSite)
+
+  // Mirrors what each subproject's own `check` already wires in via plugin defaults (ktfmtCheck,
+  // detekt, checkSortDependencies) or an explicit per-module dependsOn (koverGateReport) — everything
+  // `check` pulls in except `allTests`, which is what drags in the browser targets.
+  val checkTaskNames = listOf("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport")
+
+  checkTaskNames.forEach { name -> if (name in tasks.names) dependsOn(name) }
+
+  subprojects.forEach { sub ->
+    checkTaskNames.forEach { name -> if (name in sub.tasks.names) dependsOn("${sub.path}:$name") }
+  }
 }
 
 val formatTasks = listOf("ktfmtFormat", "sortDependencies")
 
 tasks.register("cleanup") {
   description = "Perform mechanical reformatting, then check the project"
-  dependsOn(formatTasks + "check")
+  dependsOn(formatTasks + "hostCheck")
 }
 
-tasks.named("check") { mustRunAfter(formatTasks) }
+tasks.named("hostCheck") { mustRunAfter(formatTasks) }
 
 versionCatalogUpdate { versionSelector(VersionSelectors.PREFER_STABLE) }
