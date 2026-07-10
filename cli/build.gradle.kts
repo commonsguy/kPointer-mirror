@@ -30,6 +30,40 @@ group = "com.commonsware.kpointer"
 
 version = libs.versions.kpointer.get()
 
+// Embeds conformance/full-report.schema.json as a Kotlin string constant so jvmTest can validate the CLI's own
+// --full-report output against its published schema without a filesystem-relative-path dependency at test time.
+val generateFullReportSchemaFixture =
+  tasks.register("generateFullReportSchemaFixture") {
+    val schemaFile = rootProject.layout.projectDirectory.file("conformance/full-report.schema.json")
+    val outputDir = layout.buildDirectory.dir("generated/conformance/kotlin")
+
+    inputs.file(schemaFile)
+    outputs.dir(outputDir)
+
+    doLast {
+      fun String.escapeKotlinString(): String =
+        replace("\\", "\\\\")
+          .replace("\"", "\\\"")
+          .replace("\n", "\\n")
+          .replace("\r", "\\r")
+          .replace("\t", "\\t")
+          .replace("$", "\${\'$\'}")
+
+      val out = outputDir.get().asFile.resolve("com/commonsware/kpointer/cli/FullReportSchemaFixture.kt")
+
+      out.parentFile.mkdirs()
+      out.writeText(
+        buildString {
+          appendLine("package com.commonsware.kpointer.cli")
+          appendLine()
+          appendLine("internal object FullReportSchemaFixture {")
+          appendLine("  internal val schema: String = \"${schemaFile.asFile.readText().escapeKotlinString()}\"")
+          appendLine("}")
+        }
+      )
+    }
+  }
+
 kotlin {
   jvm {
     compilations.all { compileTaskProvider.configure { compilerOptions { jvmTarget.set(JvmTarget.JVM_11) } } }
@@ -50,12 +84,19 @@ kotlin {
     }
 
     jvmTest {
+      kotlin.srcDir(layout.buildDirectory.dir("generated/conformance/kotlin"))
+
       dependencies {
+        implementation(libs.json.schema.validator)
         implementation(libs.testBalloon.core)
         implementation(libs.testBalloon.kotest)
       }
     }
   }
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+  if (name.contains("Test", ignoreCase = true)) dependsOn(generateFullReportSchemaFixture)
 }
 
 tasks.register("hostTest") { dependsOn("jvmTest") }

@@ -25,6 +25,7 @@ conformance/
   manifest.schema.json
   error-codes.json        # Machine-readable registry of every canonical KP-XXXX error code
   error-codes.schema.json
+  full-report.schema.json # Schema for the kpointer CLI's `--full-report` JSON output
   syntax/
     parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
     relative-apply.json   # Applying a relative pointer to an absolute pointer

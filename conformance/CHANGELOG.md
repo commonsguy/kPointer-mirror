@@ -35,6 +35,11 @@ Initial published version of the suite.
   — code, layer, normative status, and meaning per entry — so a porter can generate an error enum or
   validate fixtures against known codes without scraping documentation. A unit test pins it to
   exactly the set of `errorCode` values used across `syntax/*` and `algorithm/*`.
+- A JSON Schema for the `kpointer` CLI's `--full-report` output, `full-report.schema.json`, so a
+  tool in another language can validate its own report output — or interoperate with tooling built
+  against the reference report shape — without scraping the CLI docs. A unit test in the `cli`
+  module validates real `--full-report` output, including failure, skip, and manifest-mismatch
+  cases, against this schema.
 - A typed element system (`string`/`boolean`/`long`/`double`/`null`/`struct`/`list`) for
   algorithm-layer fixtures, so JSON's native ambiguities (integer vs. float, null vs. absent) do not
   leak into the conformance data itself.

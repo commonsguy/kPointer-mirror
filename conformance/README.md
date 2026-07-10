@@ -32,6 +32,7 @@ conformance/
   manifest.schema.json
   error-codes.json        # Machine-readable registry of every canonical KP-XXXX error code
   error-codes.schema.json
+  full-report.schema.json # Schema for the kpointer CLI's `--full-report` JSON output
   syntax/
     parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
     relative-apply.json   # Applying a relative pointer string to an absolute pointer
@@ -50,6 +51,12 @@ for its format and purpose.
 of `errorCode` values actually used across `syntax/*` and `algorithm/*`, so it cannot silently drift
 from the fixtures. See [the error codes page](https://kpointer.commonsware.com/porting/error-codes/)
 for the human-readable version.
+
+`full-report.schema.json` documents the JSON shape of `kpointer conformance --full-report`, so a
+runner written in another language can validate its own report output — or interoperate with tooling
+built against the reference report shape — without scraping [the CLI docs](https://kpointer.commonsware.com/cli/).
+A unit test in the `cli` module validates real `--full-report` output against this schema on every
+build.
 
 ## License
 

@@ -130,6 +130,14 @@ the discovered fixtures matched it exactly. `summary.ok` is `true` only when `fa
 (`manifest.validated` is `false` or `manifest.ok` is `true`) — a manifest mismatch flips
 `summary.ok` to `false` even when every case that ran passed.
 
+This shape is published as a JSON Schema at `conformance/full-report.schema.json` (schema `$id`:
+`https://kpointer.commonsware.com/conformance/full-report.schema.json`), part of the same
+[conformance distribution](porting/distribution.md) as the fixtures. A tool in another language that
+consumes or produces reports in this shape — for diffing, CI gating, or cross-runner comparison —
+can validate against it directly instead of parsing this page. A unit test in the `cli` module
+validates real `--full-report` output, including failure, skip, and manifest-mismatch cases, against
+this schema.
+
 ---
 
 ### `kpointer resolve`

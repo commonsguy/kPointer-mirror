@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kpointer.commonsware.com/conformance/full-report.schema.json",
+  "title": "kPointer CLI --full-report",
+  "description": "Machine-readable report emitted by `kpointer conformance --full-report`.",
+  "type": "object",
+  "properties": {
+    "reportFormat": { "const": "1.0" },
+    "tool": {
+      "type": "object",
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } },
+      "required": ["name", "version"],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 },
+        "ok": { "type": "boolean" }
+      },
+      "required": ["total", "passed", "failed", "skipped", "ok"],
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "schema": { "type": "string" },
+          "version": { "type": "string" },
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "status": { "enum": ["pass", "fail", "skip"] },
+                "expected": { "type": "string" },
+                "actual": { "type": "string" }
+              },
+              "required": ["name", "status"],
+              "additionalProperties": false,
+              "if": { "properties": { "status": { "const": "fail" } } },
+              "then": { "required": ["expected", "actual"] },
+              "else": {
+                "properties": {
+                  "expected": false,
+                  "actual": false
+                }
+              }
+            }
+          }
+        },
+        "required": ["path", "schema", "version", "cases"],
+        "additionalProperties": false
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "properties": { "validated": { "type": "boolean" } },
+      "required": ["validated"],
+      "if": { "properties": { "validated": { "const": true } } },
+      "then": {
+        "properties": {
+          "validated": true,
+          "ok": { "type": "boolean" },
+          "missingFiles": { "type": "array", "items": { "type": "string" } },
+          "unexpectedFiles": { "type": "array", "items": { "type": "string" } },
+          "countMismatches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": { "type": "string" },
+                "expected": { "type": "integer" },
+                "actual": { "type": "integer" }
+              },
+              "required": ["path", "expected", "actual"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["ok", "missingFiles", "unexpectedFiles", "countMismatches"],
+        "additionalProperties": false
+      },
+      "else": { "properties": { "validated": { "const": false } }, "additionalProperties": false }
+    }
+  },
+  "required": ["reportFormat", "tool", "summary", "files", "manifest"],
+  "additionalProperties": false
+}
