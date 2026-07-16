@@ -311,6 +311,75 @@
         "type": "error",
         "errorCode": "KP-1005"
       }
+    },
+    {
+      "name": "non-ascii-bmp-key",
+      "description": "A segment made of BMP non-ASCII characters (CJK) is stored and round-tripped verbatim, never transcoded or normalized.",
+      "input": "/中文",
+      "encoding": "rfc6901",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/中文",
+        "fragment": "#/%E4%B8%AD%E6%96%87",
+        "dotNotation": "中文",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "astral-key-emoji",
+      "description": "A segment containing an astral-plane character (represented as a UTF-16 surrogate pair) round-trips through RFC 6901, fragment percent-encoding of its 4-byte UTF-8 form, and dot notation without splitting the surrogate pair.",
+      "input": "/😀",
+      "encoding": "rfc6901",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/😀",
+        "fragment": "#/%F0%9F%98%80",
+        "dotNotation": "😀",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "percent-encoded-fragment-astral",
+      "description": "A fragment whose percent-encoded bytes decode to an astral-plane character (a 4-byte UTF-8 sequence) reassembles the correct UTF-16 surrogate pair.",
+      "input": "#/%F0%9F%98%80",
+      "encoding": "fragment",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/😀",
+        "fragment": "#/%F0%9F%98%80",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "nfc-precomposed-key",
+      "description": "A precomposed (NFC) accented letter is one code point and must not be normalized to or conflated with its decomposed (NFD) equivalent — see nfd-decomposed-key.",
+      "input": "/é",
+      "encoding": "rfc6901",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/é",
+        "fragment": "#/%C3%A9",
+        "dotNotation": "é",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "nfd-decomposed-key",
+      "description": "A base letter followed by a combining acute accent (NFD, two code points) is a distinct segment string from the precomposed nfc-precomposed-key case — implementations must not normalize either form.",
+      "input": "/é",
+      "encoding": "rfc6901",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/é",
+        "fragment": "#/e%CC%81",
+        "dotNotation": "é",
+        "depth": 1,
+        "isRoot": false
+      }
     }
   ]
 }

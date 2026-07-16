@@ -23,7 +23,7 @@ import io.kotest.matchers.shouldBe
 val ConformanceDispatcherSuite by testSuite {
   test("dispatches syntax/parsing fixtures") {
     val json = ConformanceFixtures.syntax["parsing"] ?: error("parsing fixtures not found")
-    val result = ConformanceDispatcher.dispatch(json)
+    val result = ConformanceDispatcher.dispatch(json) ?: error("expected a dispatch result")
 
     result.schema shouldBe "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json"
     result.version shouldBe "0.1.0"
@@ -33,7 +33,7 @@ val ConformanceDispatcherSuite by testSuite {
 
   test("dispatches syntax/relative-apply fixtures") {
     val json = ConformanceFixtures.syntax["relative-apply"] ?: error("relative-apply fixtures not found")
-    val result = ConformanceDispatcher.dispatch(json)
+    val result = ConformanceDispatcher.dispatch(json) ?: error("expected a dispatch result")
 
     result.schema shouldBe "https://kpointer.commonsware.com/conformance/syntax/relative-apply.schema.json"
     result.cases.shouldNotBeEmpty()
@@ -42,7 +42,7 @@ val ConformanceDispatcherSuite by testSuite {
 
   test("dispatches syntax/relative-compute fixtures") {
     val json = ConformanceFixtures.syntax["relative-compute"] ?: error("relative-compute fixtures not found")
-    val result = ConformanceDispatcher.dispatch(json)
+    val result = ConformanceDispatcher.dispatch(json) ?: error("expected a dispatch result")
 
     result.schema shouldBe "https://kpointer.commonsware.com/conformance/syntax/relative-compute.schema.json"
     result.cases.shouldNotBeEmpty()
@@ -51,7 +51,7 @@ val ConformanceDispatcherSuite by testSuite {
 
   test("dispatches algorithm/resolve fixtures") {
     val json = ConformanceFixtures.algorithm["resolve"] ?: error("resolve fixtures not found")
-    val result = ConformanceDispatcher.dispatch(json)
+    val result = ConformanceDispatcher.dispatch(json) ?: error("expected a dispatch result")
 
     result.schema shouldBe "https://kpointer.commonsware.com/conformance/algorithm/resolve.schema.json"
     result.cases.shouldNotBeEmpty()
@@ -60,11 +60,17 @@ val ConformanceDispatcherSuite by testSuite {
 
   test("dispatches algorithm/mutate fixtures") {
     val json = ConformanceFixtures.algorithm["mutate"] ?: error("mutate fixtures not found")
-    val result = ConformanceDispatcher.dispatch(json)
+    val result = ConformanceDispatcher.dispatch(json) ?: error("expected a dispatch result")
 
     result.schema shouldBe "https://kpointer.commonsware.com/conformance/algorithm/mutate.schema.json"
     result.cases.shouldNotBeEmpty()
     result.cases.all { it is ConformanceResult.Passed } shouldBe true
+  }
+
+  test("quietly skips the error-codes registry file, returning null") {
+    val result = ConformanceDispatcher.dispatch(ConformanceFixtures.errorCodes)
+
+    result shouldBe null
   }
 
   test("throws on missing schema property") {
@@ -93,7 +99,8 @@ val ConformanceDispatcherSuite by testSuite {
 
   test("dispatches syntax/parsing with noDotNotation skips tagged cases and passes others") {
     val json = ConformanceFixtures.syntax["parsing"] ?: error("parsing fixtures not found")
-    val result = ConformanceDispatcher.dispatch(json, ConformanceCapabilities(dotNotation = false))
+    val result =
+      ConformanceDispatcher.dispatch(json, ConformanceCapabilities(dotNotation = false)) ?: error("expected a result")
 
     result.cases.any { it is ConformanceResult.Skipped } shouldBe true
     result.cases.none { it is ConformanceResult.Failed } shouldBe true

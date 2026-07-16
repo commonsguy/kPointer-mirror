@@ -55,6 +55,7 @@ nav = [
     { "Working with YAML" = "usage/yaml.md" },
     { "Working with XML and HTML" = "usage/xml-html.md" },
     { "Writing a Custom Adapter" = "usage/custom-adapters.md" },
+    { "Conformance-Testing a Custom Adapter" = "usage/conformance-testing-adapters.md" },
   ]},
   { "Porting" = [
     { "The Conformance Suite" = "porting/index.md" },

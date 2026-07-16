@@ -96,7 +96,7 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
 
     files.forEach { file ->
       val text = Files.readString(file)
-      val fileResult = ConformanceDispatcher.dispatch(text, capabilities)
+      val fileResult = ConformanceDispatcher.dispatch(text, capabilities) ?: return@forEach
       val reportCases = mutableListOf<ReportCase>()
 
       fileResult.cases.forEach { result ->

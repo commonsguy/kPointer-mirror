@@ -17,17 +17,21 @@
 @file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
 
 import com.android.build.api.dsl.androidLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
 import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
   alias(libs.plugins.android.kotlin.multiplatform.library)
+  alias(libs.plugins.dokka)
   alias(libs.plugins.kotlin.serialization)
   alias(libs.plugins.kotlinMultiplatform)
   alias(libs.plugins.kover)
   alias(libs.plugins.koverGate)
   alias(libs.plugins.poko)
   alias(libs.plugins.testBalloon)
+  alias(libs.plugins.vanniktech.mavenPublish)
 }
 
 group = "com.commonsware.kpointer"
@@ -122,6 +126,8 @@ val generateConformanceFixtures =
 kotlin {
   explicitApi = ExplicitApiMode.Strict
 
+  @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class) abiValidation { enabled.set(true) }
+
   jvm { compilations.all { compileTaskProvider.configure { compilerOptions { jvmTarget.set(JvmTarget.JVM_11) } } } }
 
   androidLibrary {
@@ -179,6 +185,65 @@ kotlin {
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
   if (name.contains("Test", ignoreCase = true)) dependsOn(generateConformanceFixtures)
+}
+
+dependencies { dokkaPlugin(libs.dokka.versioning.plugin) }
+
+dokka {
+  moduleName.set("kpointer-conformance")
+
+  dokkaSourceSets.configureEach {
+    reportUndocumented.set(true)
+    skipEmptyPackages.set(true)
+    skipDeprecated.set(false)
+
+    val ref = providers.gradleProperty("DOKKA_REF").orNull ?: "branch/main"
+    val repoUrl = "https://codeberg.org/commonsguy/kPointer/src/$ref/kpointer-conformance/src/commonMain/kotlin"
+
+    sourceLink {
+      localDirectory.set(project.file("src/commonMain/kotlin"))
+      remoteUrl(repoUrl)
+      remoteLineSuffix.set("#L")
+    }
+  }
+}
+
+mavenPublishing {
+  publishToMavenCentral()
+
+  signAllPublications()
+
+  coordinates(group.toString(), "kpointer-conformance", version.toString())
+
+  configure(KotlinMultiplatform(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml")))
+
+  pom {
+    name = "kPointer"
+    description = "Conformance test suite runner for RFC 6901 JSON Pointer implementations"
+    inceptionYear = "2026"
+    url = "https://codeberg.org/commonsguy/kPointer"
+
+    licenses {
+      license {
+        name.set("The Apache License, Version 2.0")
+        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+      }
+    }
+
+    developers {
+      developer {
+        id = "commonsguy"
+        name = "Mark Murphy"
+        url = "https://commonsware.com"
+      }
+    }
+
+    scm {
+      url = "https://codeberg.org/commonsguy/kPointer"
+      connection = "scm:git:https://codeberg.org/commonsguy/kPointer.git"
+      developerConnection = "scm:git:ssh://codeberg.org/commonsguy/kPointer.git"
+    }
+  }
 }
 
 kover { reports { filters { excludes { annotatedBy("kotlinx.serialization.Serializable") } } } }

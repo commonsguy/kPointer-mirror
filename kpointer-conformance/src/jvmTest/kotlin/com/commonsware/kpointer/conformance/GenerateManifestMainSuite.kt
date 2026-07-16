@@ -20,6 +20,7 @@ import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import java.io.File
 import java.nio.file.Files
 
@@ -49,6 +50,22 @@ val GenerateManifestMainSuite by testSuite {
     output.readText() shouldContain "\"suiteVersion\": \"1.2.3\""
     output.readText() shouldContain "\"path\": \"syntax/parsing.json\""
     output.readText() shouldContain "\"caseCount\": 2"
+    dir.deleteRecursively()
+  }
+
+  test("excludes .example.json golden files, which do not have a version/cases shape") {
+    val dir = Files.createTempDirectory("kpointer-test").toFile()
+
+    File(dir, "parsing.json").writeText("""{"version":"0.1.0","cases":[{}]}""")
+    File(dir, "full-report.example.json").writeText("""{"reportFormat":"1.0","tool":{"name":"kPointer"}}""")
+
+    val output = File(dir, "output/manifest.json")
+
+    main(arrayOf(dir.path, "1.2.3", output.path))
+
+    output.exists() shouldBe true
+    output.readText() shouldContain "\"path\": \"parsing.json\""
+    output.readText() shouldNotContain "full-report.example.json"
     dir.deleteRecursively()
   }
 

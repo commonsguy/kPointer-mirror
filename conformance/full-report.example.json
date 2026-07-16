@@ -1,0 +1,434 @@
+{
+    "reportFormat": "1.0",
+    "tool": {
+        "name": "kPointer",
+        "version": "0.2.0"
+    },
+    "summary": {
+        "total": 95,
+        "passed": 95,
+        "failed": 0,
+        "skipped": 0,
+        "ok": true
+    },
+    "files": [
+        {
+            "path": "conformance/syntax/parsing.json",
+            "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
+            "version": "0.1.0",
+            "cases": [
+                {
+                    "name": "root-from-rfc6901",
+                    "status": "pass"
+                },
+                {
+                    "name": "simple-key-from-rfc6901",
+                    "status": "pass"
+                },
+                {
+                    "name": "two-segments-from-rfc6901",
+                    "status": "pass"
+                },
+                {
+                    "name": "empty-segment-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "trailing-slash-two-segments",
+                    "status": "pass"
+                },
+                {
+                    "name": "tilde-zero-escape",
+                    "status": "pass"
+                },
+                {
+                    "name": "tilde-one-escape",
+                    "status": "pass"
+                },
+                {
+                    "name": "tilde-zero-one-ordering",
+                    "status": "pass"
+                },
+                {
+                    "name": "root-from-fragment",
+                    "status": "pass"
+                },
+                {
+                    "name": "simple-key-from-fragment",
+                    "status": "pass"
+                },
+                {
+                    "name": "percent-encoded-fragment",
+                    "status": "pass"
+                },
+                {
+                    "name": "percent-encoded-fragment-multi-segment",
+                    "status": "pass"
+                },
+                {
+                    "name": "root-from-dot-notation",
+                    "status": "pass"
+                },
+                {
+                    "name": "simple-key-from-dot-notation",
+                    "status": "pass"
+                },
+                {
+                    "name": "two-segments-from-dot-notation",
+                    "status": "pass"
+                },
+                {
+                    "name": "auto-dispatch-rfc6901",
+                    "status": "pass"
+                },
+                {
+                    "name": "auto-dispatch-fragment",
+                    "status": "pass"
+                },
+                {
+                    "name": "auto-dispatch-dot-notation",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-rfc6901-no-leading-slash",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-fragment-no-hash",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-dot-notation-empty-segment",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-fragment-malformed-percent-encoding",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-tilde-invalid-escape",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-tilde-trailing",
+                    "status": "pass"
+                },
+                {
+                    "name": "non-ascii-bmp-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "astral-key-emoji",
+                    "status": "pass"
+                },
+                {
+                    "name": "percent-encoded-fragment-astral",
+                    "status": "pass"
+                },
+                {
+                    "name": "nfc-precomposed-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "nfd-decomposed-key",
+                    "status": "pass"
+                }
+            ]
+        },
+        {
+            "path": "conformance/syntax/relative-apply.json",
+            "schema": "https://kpointer.commonsware.com/conformance/syntax/relative-apply.schema.json",
+            "version": "0.1.0",
+            "cases": [
+                {
+                    "name": "descend-from-current",
+                    "status": "pass"
+                },
+                {
+                    "name": "up-one-level",
+                    "status": "pass"
+                },
+                {
+                    "name": "up-one-then-sibling",
+                    "status": "pass"
+                },
+                {
+                    "name": "up-to-root",
+                    "status": "pass"
+                },
+                {
+                    "name": "up-two-then-down",
+                    "status": "pass"
+                },
+                {
+                    "name": "key-query-at-current",
+                    "status": "pass"
+                },
+                {
+                    "name": "index-query-at-current",
+                    "status": "pass"
+                },
+                {
+                    "name": "index-adjust-increment",
+                    "status": "pass"
+                },
+                {
+                    "name": "index-adjust-decrement",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-too-many-levels-up",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-hash-at-root",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-relative-malformed-syntax",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-relative-non-ascii-digit",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-relative-adjust-on-root",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-relative-adjust-non-integer",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-relative-negative-index",
+                    "status": "pass"
+                }
+            ]
+        },
+        {
+            "path": "conformance/syntax/relative-compute.json",
+            "schema": "https://kpointer.commonsware.com/conformance/syntax/relative-compute.schema.json",
+            "version": "0.1.0",
+            "cases": [
+                {
+                    "name": "same-pointer",
+                    "status": "pass"
+                },
+                {
+                    "name": "sibling-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "to-parent",
+                    "status": "pass"
+                },
+                {
+                    "name": "to-child",
+                    "status": "pass"
+                },
+                {
+                    "name": "root-to-root",
+                    "status": "pass"
+                },
+                {
+                    "name": "root-to-child",
+                    "status": "pass"
+                },
+                {
+                    "name": "cousin",
+                    "status": "pass"
+                },
+                {
+                    "name": "deep-common-prefix",
+                    "status": "pass"
+                }
+            ]
+        },
+        {
+            "path": "conformance/algorithm/mutate.json",
+            "schema": "https://kpointer.commonsware.com/conformance/algorithm/mutate.schema.json",
+            "version": "0.1.0",
+            "cases": [
+                {
+                    "name": "set-string-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "add-new-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "set-nested-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "set-list-element-by-index",
+                    "status": "pass"
+                },
+                {
+                    "name": "set-dash-key-on-struct",
+                    "status": "pass"
+                },
+                {
+                    "name": "append-list-element",
+                    "status": "pass"
+                },
+                {
+                    "name": "remove-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "remove-list-element-by-index",
+                    "status": "pass"
+                },
+                {
+                    "name": "multiple-mutations",
+                    "status": "pass"
+                },
+                {
+                    "name": "set-null-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-remove-missing-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-set-root-pointer",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-remove-root-pointer",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-mutate-through-non-container",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-mutate-list-index-not-integer",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-mutate-list-index-out-of-range",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-mutate-append-token-misused",
+                    "status": "pass"
+                },
+                {
+                    "name": "error-mutate-list-index-leading-zero",
+                    "status": "pass"
+                }
+            ]
+        },
+        {
+            "path": "conformance/algorithm/resolve.json",
+            "schema": "https://kpointer.commonsware.com/conformance/algorithm/resolve.schema.json",
+            "version": "0.1.0",
+            "cases": [
+                {
+                    "name": "root-pointer-on-struct",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-string-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-long-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-long-safe-integer-max",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-double-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-negative-zero-double",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-boolean-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-null-value",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-nested-struct",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-list-element-from-struct",
+                    "status": "pass"
+                },
+                {
+                    "name": "root-pointer-on-list",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-list-element-from-list",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-absent-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-into-primitive-error",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-tilde-encoded-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-tilde-zero-one-ordering",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-numeric-key-on-struct",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-list-index-not-integer",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-list-index-out-of-range-absent",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-absent-intermediate-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-list-index-leading-zero",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-list-index-non-ascii-digit",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-non-ascii-astral-key",
+                    "status": "pass"
+                },
+                {
+                    "name": "resolve-long-safe-integer-min",
+                    "status": "pass"
+                }
+            ]
+        }
+    ],
+    "manifest": {
+        "validated": false
+    }
+}

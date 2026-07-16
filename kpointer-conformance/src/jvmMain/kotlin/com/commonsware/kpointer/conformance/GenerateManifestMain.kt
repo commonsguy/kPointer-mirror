@@ -42,7 +42,13 @@ public fun main(args: Array<String>) {
   val entries =
     conformanceDir
       .walkTopDown()
-      .filter { it.isFile && it.extension == "json" && !it.name.endsWith(".schema.json") && it.name != "manifest.json" }
+      .filter {
+        it.isFile &&
+          it.extension == "json" &&
+          !it.name.endsWith(".schema.json") &&
+          !it.name.endsWith(".example.json") &&
+          it.name != "manifest.json"
+      }
       .associate { file -> file.relativeTo(conformanceDir).path.replace(File.separatorChar, '/') to file.readText() }
 
   val manifest = ConformanceManifestBuilder.build(entries, suiteVersion)

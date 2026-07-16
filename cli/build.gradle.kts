@@ -73,21 +73,21 @@ kotlin {
 
   sourceSets {
     jvmMain {
+      kotlin.srcDir(layout.buildDirectory.dir("generated/conformance/kotlin"))
+
       dependencies {
         implementation(project(":kpointer-conformance"))
         implementation(project(":kpointer-ksoup"))
         implementation(project(":kpointer-kxs"))
         implementation(project(":kpointer-yamlkt"))
         implementation(libs.clikt)
+        implementation(libs.json.schema.validator)
         implementation(libs.kotlinx.serialization)
       }
     }
 
     jvmTest {
-      kotlin.srcDir(layout.buildDirectory.dir("generated/conformance/kotlin"))
-
       dependencies {
-        implementation(libs.json.schema.validator)
         implementation(libs.testBalloon.core)
         implementation(libs.testBalloon.kotest)
       }
@@ -96,7 +96,7 @@ kotlin {
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
-  if (name.contains("Test", ignoreCase = true)) dependsOn(generateFullReportSchemaFixture)
+  dependsOn(generateFullReportSchemaFixture)
 }
 
 tasks.register("hostTest") { dependsOn("jvmTest") }

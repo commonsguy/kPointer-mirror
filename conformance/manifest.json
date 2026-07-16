@@ -10,7 +10,7 @@
         {
             "path": "algorithm/resolve.json",
             "version": "0.1.0",
-            "caseCount": 22
+            "caseCount": 24
         },
         {
             "path": "error-codes.json",
@@ -20,7 +20,7 @@
         {
             "path": "syntax/parsing.json",
             "version": "0.1.0",
-            "caseCount": 24
+            "caseCount": 29
         },
         {
             "path": "syntax/relative-apply.json",

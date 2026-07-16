@@ -16,25 +16,42 @@ Initial published version of the suite.
 ### Added
 
 - Five fixture files across two categories:
-  - `syntax/parsing.json` (22 cases) — RFC 6901 parsing, fragment, dot-notation, and auto-dispatch
-    encodings.
+  - `syntax/parsing.json` (29 cases) — RFC 6901 parsing, fragment, dot-notation, and auto-dispatch
+    encodings, including non-ASCII BMP, astral (surrogate-pair), and combining-mark keys, and an
+    NFC-vs-NFD pair pinning that the two normalization forms are distinct, never-normalized
+    segment strings. See [Writing a Workalike](workalike.md#strings-and-numbers).
   - `syntax/relative-apply.json` (16 cases) — applying a relative pointer string to an absolute
     pointer.
   - `syntax/relative-compute.json` (8 cases) — computing the relative pointer string between two
     absolute pointers.
-  - `algorithm/resolve.json` (19 cases) — resolving an absolute pointer against a typed document.
-  - `algorithm/mutate.json` (17 cases) — applying `set`/`remove` mutations to a typed document.
+  - `algorithm/resolve.json` (24 cases) — resolving an absolute pointer against a typed document,
+    including a non-ASCII/astral struct key and the minimum safe-integer `long` bound
+    (`-9007199254740991`), complementing the existing maximum-bound case.
+  - `algorithm/mutate.json` (18 cases) — applying `set`/`remove` mutations to a typed document.
 - A generated, out-of-band `manifest.json` (format `1.0`) recording the suite version and, per
   fixture file, its own version and case count — guards against a runner silently loading fewer
   files than it should.
 - A single optional capability, `dotNotation`, gating dot-notation parsing/output cases via the
   `requiresCapability` fixture field. See [Capabilities](capabilities.md).
-- A 14-entry canonical `errorCode` taxonomy (`KP-1001`–`KP-4005`) spanning the parse, relative,
+- An 18-entry canonical `errorCode` taxonomy (`KP-1001`–`KP-4005`) spanning the parse, relative,
   resolve, and mutate layers, each case's `error` expectation optionally naming the specific code a
   conforming implementation must raise. See [Error Codes](error-codes.md).
+- A machine-readable `error-codes.json` registry of that taxonomy (schema: `error-codes.schema.json`)
+  — code, layer, normative status, and meaning per entry — so a porter can generate an error enum or
+  validate fixtures against known codes without scraping documentation.
+- A JSON Schema for the `kpointer` CLI's `--full-report` output, `full-report.schema.json`, so a
+  tool in another language can validate its own report output — or interoperate with tooling built
+  against the reference report shape — without scraping the CLI docs. See
+  [CLI Reference](../cli.md#kpointer-validate-report).
 - A typed element system (`string`/`boolean`/`long`/`double`/`null`/`struct`/`list`) for
   algorithm-layer fixtures, so JSON's native ambiguities (integer vs. float, null vs. absent) do not
   leak into the conformance data itself.
 - JSON Schemas for every fixture file and for the manifest envelope itself, each declaring a
   canonical `$id` under `https://kpointer.commonsware.com/conformance/`. See
   [Fixture Schemas](fixture-schemas.md).
+- A committed, canonical `full-report.example.json` at the suite root — a `kpointer conformance
+  --full-report` run against the real suite — giving a foreign runner a reference report to diff
+  its own output against. Validate any such report with `kpointer validate-report <file>`; see
+  [CLI Reference](../cli.md#kpointer-validate-report).
+- `LICENSE-CC-BY-4.0.txt` at the suite root, carrying the full CC BY 4.0 legal text matching the
+  attribution language in `conformance/README.md`.

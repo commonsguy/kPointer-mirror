@@ -22,8 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (resolve and mutate) against its public adapter API, so a green 100% koverGate on
   `kpointer-adapter` is a proxy for "every adapter branch is exercised by a portable fixture."
   The mapping from `KpaAccessError` subtypes to canonical `errorKind` strings is now public
-  `kpointer-adapter` API as `canonicalErrorKind()`. The `:kpointer-conformance` module has been
-  retired; its syntax/relative conformance tests were already covered by `:kpointer-core`.
+  `kpointer-adapter` API as `canonicalErrorKind()`. The `:kpointer-conformance` module's own
+  syntax/relative conformance tests were retired at this point, already covered by
+  `:kpointer-core`; the module itself remains and is now published as the conformance-suite runner
+  for adapter authors.
 - `kpointer-core` now drives its own tests from the portable `conformance/syntax/*` fixtures
   (parsing, relative-apply, relative-compute) against its public `KPointer` API, so a green 100%
   koverGate on `kpointer-core` is a proxy for "every core branch is exercised by a portable

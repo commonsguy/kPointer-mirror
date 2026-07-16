@@ -59,14 +59,34 @@ equal that one" through it. A shallow or reference compare will pass the trivial
 nested-struct and nested-list cases in confusing ways. Decide your equality strategy *before* you
 implement `resolve`/`mutate`, not after.
 
-### Numeric and character decisions
+### Strings and numbers
 
-Two decisions the fixtures depend on, both easy to get subtly wrong:
+Three decisions the fixtures depend on, all easy to get subtly wrong:
 
+- **Segment strings are opaque — never normalize.** A pointer segment is compared and stored
+  byte-for-byte, never Unicode-normalized, transcoded, or case-folded. `syntax/parsing.json`'s
+  `nfc-precomposed-key` and `nfd-decomposed-key` cases pin this directly: a precomposed accented
+  letter (`é`, one code point, NFC) and its decomposed equivalent (`e` + a combining acute accent,
+  two code points, NFD) look identical when rendered but are **distinct** segment strings, and a
+  conforming implementation must keep them distinct rather than normalizing one to the other. If
+  your host language's standard string-equality or hashing normalizes Unicode by default (some
+  do, for display purposes), you must bypass that and compare the raw code-point sequence. The
+  same opacity applies to astral-plane characters (a surrogate pair in UTF-16 hosts, one code
+  point elsewhere) and combining-mark sequences: treat the segment as an opaque sequence of code
+  points, not text to be reshaped.
 - **`long` versus `double` are distinct.** The element type system tags integers (`long`) and
   floating-point (`double`) separately, precisely because JSON — and single-numeric-type languages
   like JavaScript — blur them. Preserve the distinction end to end: a `long` fixture must not
   round-trip as a `double`. If your host has one number type, carry the tag alongside the value.
+- **Beyond the host's max safe integer is port-specific.** The reference stores integers as a
+  64-bit `Long` and `algorithm/resolve.json`'s `resolve-long-safe-integer-max` /
+  `resolve-long-safe-integer-min` cases pin the full `Long` range, including magnitudes past
+  JavaScript's 2^53 safe-integer boundary — those cases are normative and must pass. A case
+  genuinely *beyond* 64-bit range is deliberately **not** in the suite (see the coverage matrix);
+  if your host's native number type cannot represent the full `Long` range (JS/TS `number`, for
+  example), how you carry values beyond your safe-integer limit — `BigInt`, a string, an
+  arbitrary-precision decimal type — is a decision for your port, not one the fixtures make for
+  you. Document your choice for your own users.
 - **Parse digits as ASCII only.** Segment-index and relative-pointer integers are parsed strictly as
   ASCII `0`–`9`. Do **not** use a locale-aware or Unicode-digit parser: strings containing
   non-ASCII digits (e.g. Arabic-Indic or full-width numerals) must be **rejected**, not silently

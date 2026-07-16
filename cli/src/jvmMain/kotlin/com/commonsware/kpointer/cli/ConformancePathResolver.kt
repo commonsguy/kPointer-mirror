@@ -22,11 +22,15 @@ import java.nio.file.Path
 import kotlin.io.path.extension
 import kotlin.io.path.isDirectory
 import kotlin.io.path.isRegularFile
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 
 /**
  * Resolves a list of user-supplied filesystem paths into a flat, de-duplicated list of `.json` files. Files are kept
- * as-is; directories are walked recursively and every regular file with the `.json` extension is collected, excluding
- * `*.schema.json` files and `manifest.json` (neither of which is itself a fixture).
+ * as-is; directories are walked recursively and every regular file with the `.json` extension whose top-level object
+ * carries a `"schema"` property is collected. This naturally excludes `*.schema.json` files (which carry `"$schema"`,
+ * not `"schema"`), `manifest.json`, and non-fixture reference documents such as `full-report.example.json` — none of
+ * which is itself a dispatchable conformance fixture.
  */
 internal object ConformancePathResolver {
   /**
@@ -51,13 +55,12 @@ internal object ConformancePathResolver {
   private fun walkJsonFiles(dir: Path, accumulator: MutableSet<Path>) {
     Files.walk(dir).use { stream ->
       stream
-        .filter {
-          val name = it.fileName.toString()
-
-          it.isRegularFile() && it.extension == "json" && !name.endsWith(".schema.json") && name != "manifest.json"
-        }
+        .filter { it.isRegularFile() && it.extension == "json" && it.hasSchemaProperty() }
         .sorted()
         .forEach { accumulator.add(it) }
     }
   }
+
+  private fun Path.hasSchemaProperty(): Boolean =
+    runCatching { Json.parseToJsonElement(Files.readString(this)).jsonObject.containsKey("schema") }.getOrDefault(false)
 }

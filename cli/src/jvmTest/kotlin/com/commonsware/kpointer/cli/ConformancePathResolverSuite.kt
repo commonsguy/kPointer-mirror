@@ -43,8 +43,8 @@ val ConformancePathResolverSuite by testSuite {
     val fixture = dir.resolve("fixture.json")
     val schema = dir.resolve("fixture.schema.json")
 
-    fixture.writeText("{}")
-    schema.writeText("{}")
+    fixture.writeText("""{"schema":"https://example.com/fixture.schema.json","version":"1.0.0","cases":[]}""")
+    schema.writeText("""{"${'$'}schema":"https://json-schema.org/draft/2020-12/schema"}""")
 
     val result = ConformancePathResolver.resolveJsonFiles(listOf(dir))
 
@@ -57,8 +57,8 @@ val ConformancePathResolverSuite by testSuite {
     val fixture = dir.resolve("fixture.json")
     val manifest = dir.resolve("manifest.json")
 
-    fixture.writeText("{}")
-    manifest.writeText("{}")
+    fixture.writeText("""{"schema":"https://example.com/fixture.schema.json","version":"1.0.0","cases":[]}""")
+    manifest.writeText("""{"manifestFormat":"1.0","suiteVersion":"1.0.0","files":[]}""")
 
     val result = ConformancePathResolver.resolveJsonFiles(listOf(dir))
 
@@ -72,9 +72,23 @@ val ConformancePathResolverSuite by testSuite {
     val nonJson = dir.resolve("readme.txt")
     val subdir = dir.resolve("subdir")
 
-    fixture.writeText("{}")
+    fixture.writeText("""{"schema":"https://example.com/fixture.schema.json","version":"1.0.0","cases":[]}""")
     nonJson.writeText("notes")
     Files.createDirectory(subdir)
+
+    val result = ConformancePathResolver.resolveJsonFiles(listOf(dir))
+
+    result shouldContainExactly listOf(fixture)
+    dir.toFile().deleteRecursively()
+  }
+
+  test("JSON files with no top-level 'schema' property (e.g. the full-report golden example) are excluded") {
+    val dir = Files.createTempDirectory("kpointer-test")
+    val fixture = dir.resolve("fixture.json")
+    val goldenExample = dir.resolve("full-report.example.json")
+
+    fixture.writeText("""{"schema":"https://example.com/fixture.schema.json","version":"1.0.0","cases":[]}""")
+    goldenExample.writeText("""{"reportFormat":"1.0","tool":{"name":"kPointer","version":"dev"}}""")
 
     val result = ConformancePathResolver.resolveJsonFiles(listOf(dir))
 

@@ -485,6 +485,52 @@
         "type": "error",
         "errorCode": "KP-3002"
       }
+    },
+    {
+      "name": "resolve-non-ascii-astral-key",
+      "description": "Resolve values under BMP non-ASCII and astral-plane (surrogate-pair) struct keys — segment strings are opaque and must not be transcoded or normalized.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "中文": {
+            "type": "string",
+            "value": "cjk"
+          },
+          "😀": {
+            "type": "string",
+            "value": "astral"
+          }
+        }
+      },
+      "pointer": "/😀",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "string",
+          "value": "astral"
+        }
+      }
+    },
+    {
+      "name": "resolve-long-safe-integer-min",
+      "description": "The minimum safe-integer long value (-(2^53-1) = -9007199254740991) round-trips without precision loss, complementing resolve-long-safe-integer-max at the opposite bound.",
+      "document": {
+        "type": "struct",
+        "fields": {
+          "n": {
+            "type": "long",
+            "value": -9007199254740991
+          }
+        }
+      },
+      "pointer": "/n",
+      "expect": {
+        "type": "element",
+        "element": {
+          "type": "long",
+          "value": -9007199254740991
+        }
+      }
     }
   ]
 }

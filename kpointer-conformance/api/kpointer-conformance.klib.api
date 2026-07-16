@@ -1,0 +1,176 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.commonsware.kpointer:kpointer-conformance>
+sealed interface com.commonsware.kpointer.conformance/ConformanceResult { // com.commonsware.kpointer.conformance/ConformanceResult|null[0]
+    abstract val name // com.commonsware.kpointer.conformance/ConformanceResult.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.name.<get-name>|<get-name>(){}[0]
+
+    final class Failed : com.commonsware.kpointer.conformance/ConformanceResult { // com.commonsware.kpointer.conformance/ConformanceResult.Failed|null[0]
+        constructor <init>(kotlin/String, kotlin/String, kotlin/String) // com.commonsware.kpointer.conformance/ConformanceResult.Failed.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+        final val actual // com.commonsware.kpointer.conformance/ConformanceResult.Failed.actual|{}actual[0]
+            final fun <get-actual>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Failed.actual.<get-actual>|<get-actual>(){}[0]
+        final val expected // com.commonsware.kpointer.conformance/ConformanceResult.Failed.expected|{}expected[0]
+            final fun <get-expected>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Failed.expected.<get-expected>|<get-expected>(){}[0]
+        final val name // com.commonsware.kpointer.conformance/ConformanceResult.Failed.name|{}name[0]
+            final fun <get-name>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Failed.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceResult.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceResult.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Failed.toString|toString(){}[0]
+    }
+
+    final class Passed : com.commonsware.kpointer.conformance/ConformanceResult { // com.commonsware.kpointer.conformance/ConformanceResult.Passed|null[0]
+        constructor <init>(kotlin/String) // com.commonsware.kpointer.conformance/ConformanceResult.Passed.<init>|<init>(kotlin.String){}[0]
+
+        final val name // com.commonsware.kpointer.conformance/ConformanceResult.Passed.name|{}name[0]
+            final fun <get-name>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Passed.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceResult.Passed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceResult.Passed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Passed.toString|toString(){}[0]
+    }
+
+    final class Skipped : com.commonsware.kpointer.conformance/ConformanceResult { // com.commonsware.kpointer.conformance/ConformanceResult.Skipped|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val name // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.name|{}name[0]
+            final fun <get-name>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.name.<get-name>|<get-name>(){}[0]
+        final val reason // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceResult.Skipped.toString|toString(){}[0]
+    }
+}
+
+final class com.commonsware.kpointer.conformance/ConformanceCapabilities { // com.commonsware.kpointer.conformance/ConformanceCapabilities|null[0]
+    constructor <init>(kotlin/Boolean = ...) // com.commonsware.kpointer.conformance/ConformanceCapabilities.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val dotNotation // com.commonsware.kpointer.conformance/ConformanceCapabilities.dotNotation|{}dotNotation[0]
+        final fun <get-dotNotation>(): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceCapabilities.dotNotation.<get-dotNotation>|<get-dotNotation>(){}[0]
+
+    final object Companion { // com.commonsware.kpointer.conformance/ConformanceCapabilities.Companion|null[0]
+        final val ALL // com.commonsware.kpointer.conformance/ConformanceCapabilities.Companion.ALL|{}ALL[0]
+            final fun <get-ALL>(): com.commonsware.kpointer.conformance/ConformanceCapabilities // com.commonsware.kpointer.conformance/ConformanceCapabilities.Companion.ALL.<get-ALL>|<get-ALL>(){}[0]
+    }
+}
+
+final class com.commonsware.kpointer.conformance/ConformanceFileResult { // com.commonsware.kpointer.conformance/ConformanceFileResult|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/List<com.commonsware.kpointer.conformance/ConformanceResult>) // com.commonsware.kpointer.conformance/ConformanceFileResult.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.List<com.commonsware.kpointer.conformance.ConformanceResult>){}[0]
+
+    final val cases // com.commonsware.kpointer.conformance/ConformanceFileResult.cases|{}cases[0]
+        final fun <get-cases>(): kotlin.collections/List<com.commonsware.kpointer.conformance/ConformanceResult> // com.commonsware.kpointer.conformance/ConformanceFileResult.cases.<get-cases>|<get-cases>(){}[0]
+    final val schema // com.commonsware.kpointer.conformance/ConformanceFileResult.schema|{}schema[0]
+        final fun <get-schema>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceFileResult.schema.<get-schema>|<get-schema>(){}[0]
+    final val version // com.commonsware.kpointer.conformance/ConformanceFileResult.version|{}version[0]
+        final fun <get-version>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceFileResult.version.<get-version>|<get-version>(){}[0]
+}
+
+final class com.commonsware.kpointer.conformance/ConformanceManifest { // com.commonsware.kpointer.conformance/ConformanceManifest|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/List<com.commonsware.kpointer.conformance/ConformanceManifestEntry>) // com.commonsware.kpointer.conformance/ConformanceManifest.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.List<com.commonsware.kpointer.conformance.ConformanceManifestEntry>){}[0]
+
+    final val files // com.commonsware.kpointer.conformance/ConformanceManifest.files|{}files[0]
+        final fun <get-files>(): kotlin.collections/List<com.commonsware.kpointer.conformance/ConformanceManifestEntry> // com.commonsware.kpointer.conformance/ConformanceManifest.files.<get-files>|<get-files>(){}[0]
+    final val manifestFormat // com.commonsware.kpointer.conformance/ConformanceManifest.manifestFormat|{}manifestFormat[0]
+        final fun <get-manifestFormat>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifest.manifestFormat.<get-manifestFormat>|<get-manifestFormat>(){}[0]
+    final val suiteVersion // com.commonsware.kpointer.conformance/ConformanceManifest.suiteVersion|{}suiteVersion[0]
+        final fun <get-suiteVersion>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifest.suiteVersion.<get-suiteVersion>|<get-suiteVersion>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceManifest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceManifest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.commonsware.kpointer.conformance/ConformanceManifest> { // com.commonsware.kpointer.conformance/ConformanceManifest.$serializer|null[0]
+        final val descriptor // com.commonsware.kpointer.conformance/ConformanceManifest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.commonsware.kpointer.conformance/ConformanceManifest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.commonsware.kpointer.conformance/ConformanceManifest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.commonsware.kpointer.conformance/ConformanceManifest // com.commonsware.kpointer.conformance/ConformanceManifest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.commonsware.kpointer.conformance/ConformanceManifest) // com.commonsware.kpointer.conformance/ConformanceManifest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.commonsware.kpointer.conformance.ConformanceManifest){}[0]
+    }
+
+    final object Companion { // com.commonsware.kpointer.conformance/ConformanceManifest.Companion|null[0]
+        final val $childSerializers // com.commonsware.kpointer.conformance/ConformanceManifest.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.commonsware.kpointer.conformance/ConformanceManifest> // com.commonsware.kpointer.conformance/ConformanceManifest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.commonsware.kpointer.conformance/ConformanceManifestEntry { // com.commonsware.kpointer.conformance/ConformanceManifestEntry|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Int) // com.commonsware.kpointer.conformance/ConformanceManifestEntry.<init>|<init>(kotlin.String;kotlin.String;kotlin.Int){}[0]
+
+    final val caseCount // com.commonsware.kpointer.conformance/ConformanceManifestEntry.caseCount|{}caseCount[0]
+        final fun <get-caseCount>(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceManifestEntry.caseCount.<get-caseCount>|<get-caseCount>(){}[0]
+    final val path // com.commonsware.kpointer.conformance/ConformanceManifestEntry.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifestEntry.path.<get-path>|<get-path>(){}[0]
+    final val version // com.commonsware.kpointer.conformance/ConformanceManifestEntry.version|{}version[0]
+        final fun <get-version>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifestEntry.version.<get-version>|<get-version>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceManifestEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceManifestEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifestEntry.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.commonsware.kpointer.conformance/ConformanceManifestEntry> { // com.commonsware.kpointer.conformance/ConformanceManifestEntry.$serializer|null[0]
+        final val descriptor // com.commonsware.kpointer.conformance/ConformanceManifestEntry.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.commonsware.kpointer.conformance/ConformanceManifestEntry.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.commonsware.kpointer.conformance/ConformanceManifestEntry.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.commonsware.kpointer.conformance/ConformanceManifestEntry // com.commonsware.kpointer.conformance/ConformanceManifestEntry.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.commonsware.kpointer.conformance/ConformanceManifestEntry) // com.commonsware.kpointer.conformance/ConformanceManifestEntry.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.commonsware.kpointer.conformance.ConformanceManifestEntry){}[0]
+    }
+
+    final object Companion { // com.commonsware.kpointer.conformance/ConformanceManifestEntry.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.commonsware.kpointer.conformance/ConformanceManifestEntry> // com.commonsware.kpointer.conformance/ConformanceManifestEntry.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.commonsware.kpointer.conformance/ConformanceManifestMismatch { // com.commonsware.kpointer.conformance/ConformanceManifestMismatch|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/Int) // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.<init>|<init>(kotlin.String;kotlin.Int;kotlin.Int){}[0]
+
+    final val actual // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.actual|{}actual[0]
+        final fun <get-actual>(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.actual.<get-actual>|<get-actual>(){}[0]
+    final val expected // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.expected|{}expected[0]
+        final fun <get-expected>(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.expected.<get-expected>|<get-expected>(){}[0]
+    final val path // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.path.<get-path>|<get-path>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ConformanceManifestMismatch.toString|toString(){}[0]
+}
+
+final class com.commonsware.kpointer.conformance/ManifestValidationResult { // com.commonsware.kpointer.conformance/ManifestValidationResult|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin.collections/List<kotlin/String>, kotlin.collections/List<com.commonsware.kpointer.conformance/ConformanceManifestMismatch>) // com.commonsware.kpointer.conformance/ManifestValidationResult.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>;kotlin.collections.List<com.commonsware.kpointer.conformance.ConformanceManifestMismatch>){}[0]
+
+    final val countMismatches // com.commonsware.kpointer.conformance/ManifestValidationResult.countMismatches|{}countMismatches[0]
+        final fun <get-countMismatches>(): kotlin.collections/List<com.commonsware.kpointer.conformance/ConformanceManifestMismatch> // com.commonsware.kpointer.conformance/ManifestValidationResult.countMismatches.<get-countMismatches>|<get-countMismatches>(){}[0]
+    final val missingFiles // com.commonsware.kpointer.conformance/ManifestValidationResult.missingFiles|{}missingFiles[0]
+        final fun <get-missingFiles>(): kotlin.collections/List<kotlin/String> // com.commonsware.kpointer.conformance/ManifestValidationResult.missingFiles.<get-missingFiles>|<get-missingFiles>(){}[0]
+    final val ok // com.commonsware.kpointer.conformance/ManifestValidationResult.ok|{}ok[0]
+        final fun <get-ok>(): kotlin/Boolean // com.commonsware.kpointer.conformance/ManifestValidationResult.ok.<get-ok>|<get-ok>(){}[0]
+    final val unexpectedFiles // com.commonsware.kpointer.conformance/ManifestValidationResult.unexpectedFiles|{}unexpectedFiles[0]
+        final fun <get-unexpectedFiles>(): kotlin.collections/List<kotlin/String> // com.commonsware.kpointer.conformance/ManifestValidationResult.unexpectedFiles.<get-unexpectedFiles>|<get-unexpectedFiles>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.commonsware.kpointer.conformance/ManifestValidationResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.commonsware.kpointer.conformance/ManifestValidationResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.commonsware.kpointer.conformance/ManifestValidationResult.toString|toString(){}[0]
+}
+
+final object com.commonsware.kpointer.conformance/ConformanceDispatcher { // com.commonsware.kpointer.conformance/ConformanceDispatcher|null[0]
+    final fun dispatch(kotlin/String, com.commonsware.kpointer.conformance/ConformanceCapabilities = ...): com.commonsware.kpointer.conformance/ConformanceFileResult? // com.commonsware.kpointer.conformance/ConformanceDispatcher.dispatch|dispatch(kotlin.String;com.commonsware.kpointer.conformance.ConformanceCapabilities){}[0]
+}
+
+final object com.commonsware.kpointer.conformance/ConformanceManifestBuilder { // com.commonsware.kpointer.conformance/ConformanceManifestBuilder|null[0]
+    final fun build(kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin/String): com.commonsware.kpointer.conformance/ConformanceManifest // com.commonsware.kpointer.conformance/ConformanceManifestBuilder.build|build(kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String){}[0]
+}
+
+final object com.commonsware.kpointer.conformance/ConformanceManifestValidator { // com.commonsware.kpointer.conformance/ConformanceManifestValidator|null[0]
+    final fun validate(com.commonsware.kpointer.conformance/ConformanceManifest, kotlin.collections/Map<kotlin/String, kotlin/Int>): com.commonsware.kpointer.conformance/ManifestValidationResult // com.commonsware.kpointer.conformance/ConformanceManifestValidator.validate|validate(com.commonsware.kpointer.conformance.ConformanceManifest;kotlin.collections.Map<kotlin.String,kotlin.Int>){}[0]
+}

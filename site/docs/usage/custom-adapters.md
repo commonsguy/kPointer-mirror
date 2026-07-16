@@ -162,3 +162,7 @@ Because the adapter contract is exactly what the [conformance suite](../porting/
 the surest test of a new adapter is to run the portable `algorithm/resolve.json` and
 `algorithm/mutate.json` fixtures through it. The reference JSON adapter does precisely this — a green
 run is evidence that your `get`, `mutate`, and absent-vs-error behavior all match the spec.
+
+See [Conformance-Testing a Custom Adapter](conformance-testing-adapters.md) for the mechanics: the
+published `kpointer-conformance` Maven coordinate, the fixture-to-tree bridge you write once, and
+how to run both fixture files against it.

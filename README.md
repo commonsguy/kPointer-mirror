@@ -4,6 +4,17 @@ Kotlin Multiplatform libraries for [RFC 6901](https://www.rfc-editor.org/rfc/rfc
 
 Full documentation can be found at [the kPointer Web site](https://kpointer.commonsware.com/).
 
+## Quick example
+
+```kotlin
+import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.kxs.get
+import kotlinx.serialization.json.Json
+
+val doc = Json.parseToJsonElement("""{"a":{"b":"hello"}}""")
+val value = doc[KPointer.from("/a/b")] // JsonPrimitive "hello", or null if absent
+```
+
 ## Modules
 
 | Module | Description |
@@ -13,6 +24,7 @@ Full documentation can be found at [the kPointer Web site](https://kpointer.comm
 | `kpointer-kxs` | Read and mutate `kotlinx.serialization` JSON structures via JSON Pointers |
 | `kpointer-yamlkt` | Read and mutate YamlKt `YamlMap` and `YamlList` structures via JSON Pointers |
 | `kpointer-ksoup` | Read KSoup HTML and XML documents (elements and attributes) via JSON Pointers |
+| `kpointer-conformance` | Conformance-suite runner and result types for testing a kPointer implementation (reference or custom adapter) against the portable fixtures |
 | `cli` | Command-line tool for running the conformance suite against any implementation and for ad-hoc pointer resolution |
 
 See [kpointer.commonsware.com/usage/](https://kpointer.commonsware.com/usage/) for dependency coordinates and usage guides,

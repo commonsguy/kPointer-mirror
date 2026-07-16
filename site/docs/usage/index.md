@@ -21,7 +21,8 @@ graph TD
 - You have a **document** and want to read or mutate it by pointer → use the adapter module for your
   representation: [JSON](json.md), [YAML](yaml.md), or [XML/HTML](xml-html.md).
 - You have a **different tree type** and want pointer support for it → implement a
-  [custom adapter](custom-adapters.md) on top of `kpointer-adapter`.
+  [custom adapter](custom-adapters.md) on top of `kpointer-adapter`, then
+  [conformance-test it](conformance-testing-adapters.md) against the portable fixtures.
 
 Each adapter module re-exports `kpointer-adapter` and `kpointer-core` as transitive `api`
 dependencies, so declaring the one adapter artifact is enough.

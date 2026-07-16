@@ -27,12 +27,14 @@ private const val SCHEMA_RELATIVE_COMPUTE =
   "https://kpointer.commonsware.com/conformance/syntax/relative-compute.schema.json"
 private const val SCHEMA_RESOLVE = "https://kpointer.commonsware.com/conformance/algorithm/resolve.schema.json"
 private const val SCHEMA_MUTATE = "https://kpointer.commonsware.com/conformance/algorithm/mutate.schema.json"
+private const val SCHEMA_ERROR_CODES = "https://kpointer.commonsware.com/conformance/error-codes.schema.json"
 
 /**
  * Reads the `schema` field from a fixture file envelope and routes the JSON to the matching runner.
  *
  * Each conformance fixture file must carry a top-level `"schema"` property whose value is the `$id` URL of the JSON
- * Schema governing that file. Unknown values are rejected with an error.
+ * Schema governing that file. `error-codes.json` is a registry file, not a fixture, so it is quietly skipped rather
+ * than dispatched; any other unrecognized value is rejected with an error.
  */
 public object ConformanceDispatcher {
   /**
@@ -43,16 +45,20 @@ public object ConformanceDispatcher {
    *   profile are reported as [ConformanceResult.Skipped] rather than executed. Defaults to
    *   [ConformanceCapabilities.ALL] (all capabilities enabled), which matches the behavior of the kPointer reference
    *   implementation.
-   * @return A [ConformanceFileResult] containing the schema URL, suite version, and per-fixture results.
+   * @return A [ConformanceFileResult] containing the schema URL, suite version, and per-fixture results; `null` if
+   *   [json] is the `error-codes.json` registry file, which carries no runnable fixture cases.
    * @throws IllegalStateException if the `"schema"` or `"version"` property is missing, or if the schema URL is not
    *   recognized.
    */
   public fun dispatch(
     json: String,
     capabilities: ConformanceCapabilities = ConformanceCapabilities.ALL,
-  ): ConformanceFileResult {
+  ): ConformanceFileResult? {
     val envelope = Json.parseToJsonElement(json).jsonObject
     val schema = envelope["schema"]?.jsonPrimitive?.content ?: error("fixture JSON missing 'schema' property")
+
+    if (schema == SCHEMA_ERROR_CODES) return null
+
     val version = envelope["version"]?.jsonPrimitive?.content ?: error("fixture JSON missing 'version' property")
 
     val cases =

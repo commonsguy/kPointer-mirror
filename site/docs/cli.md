@@ -229,3 +229,30 @@ semantically equivalent YAML inputs produce byte-identical models.
 This model is useful for cross-format comparisons and fuzzing: resolve the same logical pointer
 against a JSON document and a YAML document and compare the `--json` output byte-for-byte to
 verify adapter parity.
+
+---
+
+### `kpointer validate-report`
+
+Validates a `kpointer conformance --full-report` JSON file against the published
+`full-report.schema.json`, so a foreign runner's own report output can be checked without
+reimplementing the schema.
+
+```
+kpointer validate-report REPORT
+```
+
+`REPORT` is the path to a JSON file produced by `kpointer conformance --full-report` (from this
+tool or from another language's runner producing the same shape).
+
+#### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | `REPORT` validates against the schema. A confirmation line is printed to stdout. |
+| `1` | `REPORT` violates the schema. Each violation is printed to stderr as `<path>: <message>`. |
+
+A committed example of a fully passing report, `conformance/full-report.example.json`, ships
+alongside the fixtures as a reference to diff your own runner's output against; a `cli` unit test
+pins it as both schema-valid and byte-for-byte equal (modulo the environment-varying `tool.version`
+field) to freshly generated `--full-report` output.
