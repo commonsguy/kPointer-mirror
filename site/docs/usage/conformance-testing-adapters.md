@@ -88,7 +88,7 @@ val result = root[pointer]   // com.commonsware.kpointer.adapter.get
 when (val expect = caseJson["expect"]!!.jsonObject) {
     // "type": "element" -> assert result != null && expect.element.matches(result)
     // "type": "absent"  -> assert result == null
-    // "type": "error"   -> assert the KpaAccessError thrown and its canonicalErrorKind()
+    // "type": "error"   -> assert the KpaAccessError thrown and its canonicalErrorCode()
 }
 ```
 

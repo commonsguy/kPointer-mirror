@@ -17,12 +17,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   is therefore a proxy for "every branch is exercised by a portable fixture." The `:kpointer-conformance`
   module has been retired; its syntax/relative tests were already covered by `:kpointer-core`.
 - **Public canonical error mapping.** The mapping from `KPointerException` subtypes (in
-  `kpointer-core`) and `KpaAccessError` subtypes (in `kpointer-adapter`) to canonical `errorKind`
-  strings is now public API as `canonicalErrorKind()`, reused by the conformance runners.
+  `kpointer-core`) and `KpaAccessError` subtypes (in `kpointer-adapter`) to canonical `errorCode`
+  strings is now public API as `canonicalErrorCode()`, reused by the conformance runners.
 - **Typed error taxonomy for conformance.** A sealed `KPointerException` family (parse/relative) and
   a sealed `KpaAccessError` family (resolve/mutate), each subtype extending the standard-library
   exception it replaces so existing `catch` sites are unaffected. Conformance fixtures gain a
-  normative `errorKind` on every `error` expectation. `KpaList.get(pointer)` now returns `null`
+  normative `errorCode` on every `error` expectation. `KpaList.get(pointer)` now returns `null`
   (absent) for an out-of-range index, matching `KpaStruct.get`.
 - **`RebuildableKpaStruct` / `RebuildableKpaList` interfaces**, each extending their read-only
   counterpart with a `factory` property. The `mutate {}` DSL now targets these interfaces, so calling

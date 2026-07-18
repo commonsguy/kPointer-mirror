@@ -21,20 +21,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `kpointer-adapter` now drives its own tests from the portable `conformance/algorithm/*` fixtures
   (resolve and mutate) against its public adapter API, so a green 100% koverGate on
   `kpointer-adapter` is a proxy for "every adapter branch is exercised by a portable fixture."
-  The mapping from `KpaAccessError` subtypes to canonical `errorKind` strings is now public
-  `kpointer-adapter` API as `canonicalErrorKind()`. The `:kpointer-conformance` module's own
+  The mapping from `KpaAccessError` subtypes to canonical `errorCode` strings is now public
+  `kpointer-adapter` API as `canonicalErrorCode()`. The `:kpointer-conformance` module's own
   syntax/relative conformance tests were retired at this point, already covered by
   `:kpointer-core`; the module itself remains and is now published as the conformance-suite runner
   for adapter authors.
 - `kpointer-core` now drives its own tests from the portable `conformance/syntax/*` fixtures
   (parsing, relative-apply, relative-compute) against its public `KPointer` API, so a green 100%
   koverGate on `kpointer-core` is a proxy for "every core branch is exercised by a portable
-  fixture." The mapping from `KPointerException` subtypes to canonical `errorKind` strings is now
-  public `kpointer-core` API as `canonicalErrorKind()`, reused by the conformance runners.
+  fixture." The mapping from `KPointerException` subtypes to canonical `errorCode` strings is now
+  public `kpointer-core` API as `canonicalErrorCode()`, reused by the conformance runners.
 - Typed error taxonomy for conformance: a sealed `KPointerException` family (parse/relative) in
   `kpointer-core` and a sealed `KpaAccessError` family (resolve/mutate) in `kpointer-adapter`, each
   subtype extending the standard-library exception it replaces so existing `catch` sites are
-  unaffected. Conformance fixtures gain a normative `errorKind` field on every `error` expectation,
+  unaffected. Conformance fixtures gain a normative `errorCode` field on every `error` expectation,
   and each runner maps the caught exception to its canonical kind and asserts it. `KpaList.get(pointer)`
   now returns `null` (absent) for an out-of-range index, matching `KpaStruct.get`; relative-pointer
   numeric overflow is left port-specific (the spec declares no maximum).

@@ -1,4 +1,4 @@
-public final class com/commonsware/kpointer/CanonicalErrorKindKt {
+public final class com/commonsware/kpointer/CanonicalErrorCodeKt {
 	public static final fun canonicalErrorCode (Lcom/commonsware/kpointer/KPointerException;)Ljava/lang/String;
 }
 

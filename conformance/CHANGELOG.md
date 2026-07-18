@@ -1,7 +1,7 @@
 # Conformance Suite Changelog
 
 This changelog tracks the **conformance suite** (`suiteVersion` in `manifest.json`) — fixture
-additions/removals, case-count changes, `errorKind`/capability changes, and schema-shape changes.
+additions/removals, case-count changes, `errorCode`/capability changes, and schema-shape changes.
 It is versioned independently of the kPointer library; see the
 [library changelog](https://kpointer.commonsware.com/releases/) for adapter/API history.
 

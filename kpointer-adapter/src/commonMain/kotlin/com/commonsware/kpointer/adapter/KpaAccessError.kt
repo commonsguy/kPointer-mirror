@@ -24,7 +24,7 @@ package com.commonsware.kpointer.adapter
  * This is a `sealed interface` rather than a `sealed class` because its implementors extend different standard-library
  * exception types ([IllegalStateException], [IllegalArgumentException], [IndexOutOfBoundsException]) so that callers
  * catching those types continue to work unchanged. The interface groups them into one exhaustive family;
- * [canonicalErrorKind] maps each to a language-neutral `errorKind` string for use in conformance fixtures.
+ * [canonicalErrorCode] maps each to a language-neutral `errorCode` string for use in conformance fixtures.
  */
 public sealed interface KpaAccessError
 

@@ -2,7 +2,7 @@
 
 This page mirrors [`conformance/CHANGELOG.md`](https://codeberg.org/commonsguy/kpointer/src/branch/main/conformance/CHANGELOG.md)
 in the repository. It tracks the **conformance suite** (`suiteVersion` in `manifest.json`) — fixture
-additions/removals, case-count changes, `errorKind`/capability changes, and schema-shape changes.
+additions/removals, case-count changes, `errorCode`/capability changes, and schema-shape changes.
 It is versioned independently of the kPointer library; see the
 [library changelog](../releases.md) for adapter/API history.
 

@@ -25,7 +25,7 @@ import io.kotest.matchers.shouldBe
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 
-val CanonicalErrorKindTestSuite by testSuite {
+val CanonicalErrorCodeTestSuite by testSuite {
   test("ResolveThroughPrimitive") {
     val error =
       shouldThrow<ResolveThroughPrimitive> {
