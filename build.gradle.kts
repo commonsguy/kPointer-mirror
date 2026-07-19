@@ -115,12 +115,12 @@ detekt {
 
 val checkAbi by tasks.registering {
   description = "Verify the ABI of every submodule against its committed dump"
-  subprojects.forEach { dependsOn("${it.path}:checkKotlinAbi") }
+  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name == "checkKotlinAbi" }) }
 }
 
 val updateAbi by tasks.registering {
   description = "Rewrite the committed ABI dump for every submodule"
-  subprojects.forEach { dependsOn("${it.path}:updateKotlinAbi") }
+  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name == "updateKotlinAbi" }) }
 }
 
 val generateConformanceManifest by tasks.registering { dependsOn(":kpointer-conformance:generateConformanceManifest") }

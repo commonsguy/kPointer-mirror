@@ -40,7 +40,7 @@ version = libs.versions.kpointer.get()
 kotlin {
   explicitApi = ExplicitApiMode.Strict
 
-  @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class) abiValidation { enabled.set(true) }
+  @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class) abiValidation()
 
   jvm()
 
