@@ -6,6 +6,19 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+### Changed
+
+- Upgraded to Kotlin 2.4.10 (and the matching TestBalloon compiler-plugin release). The root
+  `detektAll` aggregate (used by `hostCheck`) now analyzes test source as well as main source.
+
+### Fixed
+
+- `hostTest` and `hostCheck` now resolve each submodule's per-target tasks lazily, so a submodule
+  missing one of the checked tasks (e.g. a JVM-only module with no ABI-validation task) no longer
+  breaks the aggregate.
+
+## 0.3.0 — 2026-07-18
+
 ### Added
 
 - **The conformance suite is now a versioned, distributable artifact.** Its schema `$id`s resolve
@@ -15,7 +28,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   tests from the portable `conformance/syntax/*` fixtures, and `kpointer-adapter` from
   `conformance/algorithm/*`, each against its own public API. A green 100% koverGate on either module
   is therefore a proxy for "every branch is exercised by a portable fixture." The `:kpointer-conformance`
-  module has been retired; its syntax/relative tests were already covered by `:kpointer-core`.
+  module's own syntax/relative tests were retired — already covered by `:kpointer-core` — but the
+  module itself remains, now published as the conformance-suite runner for adapter authors.
 - **Public canonical error mapping.** The mapping from `KPointerException` subtypes (in
   `kpointer-core`) and `KpaAccessError` subtypes (in `kpointer-adapter`) to canonical `errorCode`
   strings is now public API as `canonicalErrorCode()`, reused by the conformance runners.
