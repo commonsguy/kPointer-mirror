@@ -28,10 +28,6 @@ private fun syntaxCases(name: String) =
   ConformanceFixtures.syntax[name]?.let { Json.parseToJsonElement(it).jsonObject["cases"]?.jsonArray }
     ?: error("syntax/$name conformance fixtures not found")
 
-private fun algorithmCases(name: String) =
-  ConformanceFixtures.algorithm[name]?.let { Json.parseToJsonElement(it).jsonObject["cases"]?.jsonArray }
-    ?: error("algorithm/$name conformance fixtures not found")
-
 /** Loads the `syntax/parsing` conformance fixtures embedded by the `generateConformanceFixtures` build task. */
 internal fun loadSyntaxParseFixtures(): List<SyntaxParseFixture> =
   fixtureJson.decodeFromJsonElement(syntaxCases("parsing"))

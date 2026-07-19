@@ -190,31 +190,37 @@ private fun Any?.toYamlElementForTest(): YamlElement? =
     null -> YamlNull
     is YamlElement -> this
     is String -> YamlLiteral(this)
-    is Double -> YamlLiteral(this.toString())
-    is Float -> YamlLiteral(this.toString())
-    is Int -> YamlLiteral(this.toString())
-    is Long -> YamlLiteral(this.toString())
-    is Byte -> YamlLiteral(this.toString())
-    is Short -> YamlLiteral(this.toString())
-    is Char -> YamlLiteral(this.toString())
+    is Double,
+    is Float,
+    is Int,
+    is Long,
+    is Byte,
+    is Short,
+    is Char,
     is Boolean -> YamlLiteral(this.toString())
-    is Array<*> -> YamlList(this.map { it.toYamlElement() })
-    is ByteArray -> YamlList(this.map { it.toYamlElement() })
-    is IntArray -> YamlList(this.map { it.toYamlElement() })
-    is ShortArray -> YamlList(this.map { it.toYamlElement() })
-    is LongArray -> YamlList(this.map { it.toYamlElement() })
-    is FloatArray -> YamlList(this.map { it.toYamlElement() })
-    is DoubleArray -> YamlList(this.map { it.toYamlElement() })
-    is CharArray -> YamlList(this.map { it.toYamlElement() })
-    is BooleanArray -> YamlList(this.map { it.toYamlElement() })
-    is Map<*, *> -> {
-      val map = LinkedHashMap<YamlElement, YamlElement>(this.size)
-      for ((key, value) in this) {
-        map[key.toYamlElement()] = value.toYamlElement()
-      }
-      YamlMap(map)
-    }
-
+    is Map<*, *> -> toYamlMapForTest(this)
     is List<*> -> YamlList(this.map { it.toYamlElement() })
+    else -> arrayToYamlListForTest(this)
+  }
+
+private fun toYamlMapForTest(value: Map<*, *>): YamlMap {
+  val map = LinkedHashMap<YamlElement, YamlElement>(value.size)
+  for ((key, entryValue) in value) {
+    map[key.toYamlElement()] = entryValue.toYamlElement()
+  }
+  return YamlMap(map)
+}
+
+private fun arrayToYamlListForTest(value: Any?): YamlList? =
+  when (value) {
+    is Array<*> -> YamlList(value.map { it.toYamlElement() })
+    is ByteArray -> YamlList(value.map { it.toYamlElement() })
+    is IntArray -> YamlList(value.map { it.toYamlElement() })
+    is ShortArray -> YamlList(value.map { it.toYamlElement() })
+    is LongArray -> YamlList(value.map { it.toYamlElement() })
+    is FloatArray -> YamlList(value.map { it.toYamlElement() })
+    is DoubleArray -> YamlList(value.map { it.toYamlElement() })
+    is CharArray -> YamlList(value.map { it.toYamlElement() })
+    is BooleanArray -> YamlList(value.map { it.toYamlElement() })
     else -> null
   }

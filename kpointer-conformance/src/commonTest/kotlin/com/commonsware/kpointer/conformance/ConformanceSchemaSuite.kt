@@ -45,7 +45,9 @@ private val SHARED_ELEMENT_DEFS =
  * across multiple schemas have not drifted.
  */
 val ConformanceSchemaSuite by testSuite {
-  data class Case(val dir: String, val name: String)
+  // Local to this test suite lambda, so it cannot leak as public API despite lacking a visibility
+  // modifier — Kotlin does not allow `private` on a local class.
+  @Suppress("ForbiddenPublicDataClass") data class Case(val dir: String, val name: String)
 
   listOf(
       Case("algorithm", "mutate"),

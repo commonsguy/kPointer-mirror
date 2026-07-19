@@ -226,7 +226,7 @@ val detektAll by
     config.setFrom("config/detekt/detekt.yml")
     setSource(files(projectDir))
     include("**/*.kt", "**/*.kts")
-    exclude("resources/", "**/build/**", "**/androidDebug/**", "**/commonTest/**", "**/build.gradle.kts", "**/docs/**")
+    exclude("resources/", "**/build/**", "**/androidDebug/**", "**/build.gradle.kts", "**/docs/**")
   }
 
 val hostTest by tasks.registering {
@@ -259,9 +259,10 @@ val hostCheck by tasks.registering {
   dependsOn(hostTest, checkAbi, checkConformanceManifest, checkConformanceSite)
 
   // Mirrors what each subproject's own `check` already wires in via plugin defaults (ktfmtCheck,
-  // detekt, checkSortDependencies) or an explicit per-module dependsOn (koverGateReport) — everything
+  // checkSortDependencies) or an explicit per-module dependsOn (koverGateReport), plus the
+  // root-level detektAll aggregate (which analyzes every module's source in one pass) — everything
   // `check` pulls in except `allTests`, which is what drags in the browser targets.
-  val checkTaskNames = listOf("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport")
+  val checkTaskNames = listOf("checkSortDependencies", "ktfmtCheck", "detektAll", "koverGateReport")
 
   dependsOn(tasks.matching { it.name in checkTaskNames })
 
