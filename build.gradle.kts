@@ -242,13 +242,7 @@ val hostTest by tasks.registering {
       "wasmJsNodeTest",
     )
 
-  subprojects.forEach { sub ->
-    targetNames.forEach { name ->
-      if (name in sub.tasks.names) {
-        dependsOn("${sub.path}:$name")
-      }
-    }
-  }
+  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name in targetNames }) }
 }
 
 sortDependencies {
@@ -269,11 +263,9 @@ val hostCheck by tasks.registering {
   // `check` pulls in except `allTests`, which is what drags in the browser targets.
   val checkTaskNames = listOf("checkSortDependencies", "ktfmtCheck", "detekt", "koverGateReport")
 
-  checkTaskNames.forEach { name -> if (name in tasks.names) dependsOn(name) }
+  dependsOn(tasks.matching { it.name in checkTaskNames })
 
-  subprojects.forEach { sub ->
-    checkTaskNames.forEach { name -> if (name in sub.tasks.names) dependsOn("${sub.path}:$name") }
-  }
+  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name in checkTaskNames }) }
 }
 
 val formatTasks = listOf("ktfmtFormat", "sortDependencies")
