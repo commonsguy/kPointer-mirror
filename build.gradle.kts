@@ -252,30 +252,53 @@ sortDependencies {
 
 tasks.check { dependsOn(checkConformanceManifest, checkConformanceSite) }
 
+// Fan out across allprojects via lazy per-project matching views (Gradle re-queries once each
+// project's task container is populated, avoiding the eager-snapshot trap of reading task names too
+// early). ktfmt and sort-dependencies are applied to the root project and every subproject, so each
+// project has its own repair/check tasks; a bare-name dependsOn from a root task would wire only the
+// root's copy. The umbrella ktfmtFormat/ktfmtCheck tasks do not propagate ordering to their
+// per-source-set and *Scripts leaves, so match those leaves by name prefix.
+fun aggregateAcrossAllProjects(predicate: (String) -> Boolean) = allprojects.map { proj ->
+  proj.tasks.matching { predicate(it.name) }
+}
+
+val sortRepairTasks = aggregateAcrossAllProjects { it == "sortDependencies" }
+val ktfmtRepairTasks = aggregateAcrossAllProjects { it.startsWith("ktfmtFormat") }
+val formatTasks = sortRepairTasks + ktfmtRepairTasks
+
+val sortCheckTasks = aggregateAcrossAllProjects { it == "checkSortDependencies" }
+val ktfmtCheckTasks = aggregateAcrossAllProjects { it.startsWith("ktfmtCheck") }
+val formatCheckTasks = sortCheckTasks + ktfmtCheckTasks
+
+// sortDependencies and ktfmt both rewrite build scripts; run ktfmt last so it normalizes whatever
+// raw indentation the dependency sort leaves behind.
+ktfmtRepairTasks.forEach { repairs -> repairs.configureEach { mustRunAfter(sortRepairTasks) } }
+
+// Every format check must observe the fully repaired sources; without this, checkSortDependencies /
+// ktfmtCheck could run before their repair tasks in the `cleanup` graph and pass on stale content.
+formatCheckTasks.forEach { checks -> checks.configureEach { mustRunAfter(formatTasks) } }
+
 val hostCheck by tasks.registering {
   description =
     "Runs all non-browser verification: formatting, dependency sorting, detekt, ABI, coverage, and conformance"
   group = "verification"
   dependsOn(hostTest, checkAbi, checkConformanceManifest, checkConformanceSite)
+  dependsOn(formatCheckTasks)
 
-  // Mirrors what each subproject's own `check` already wires in via plugin defaults (ktfmtCheck,
-  // checkSortDependencies) or an explicit per-module dependsOn (koverGateReport), plus the
-  // root-level detektAll aggregate (which analyzes every module's source in one pass) — everything
-  // `check` pulls in except `allTests`, which is what drags in the browser targets.
-  val checkTaskNames = listOf("checkSortDependencies", "ktfmtCheck", "detektAll", "koverGateReport")
+  // detektAll is a root aggregate that analyzes every module's source in one pass; koverGateReport
+  // aggregates each module's coverage. Neither has the bare-name leak, and neither participates in
+  // the repair-ordering above, so they stay matched by name (root and per-subproject).
+  val aggregateCheckNames = listOf("detektAll", "koverGateReport")
 
-  dependsOn(tasks.matching { it.name in checkTaskNames })
+  dependsOn(tasks.matching { it.name in aggregateCheckNames })
 
-  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name in checkTaskNames }) }
+  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name in aggregateCheckNames }) }
 }
-
-val formatTasks = listOf("ktfmtFormat", "sortDependencies")
 
 tasks.register("cleanup") {
   description = "Perform mechanical reformatting, then check the project"
-  dependsOn(formatTasks + "hostCheck")
+  dependsOn(formatTasks)
+  dependsOn("hostCheck")
 }
-
-tasks.named("hostCheck") { mustRunAfter(formatTasks) }
 
 versionCatalogUpdate { versionSelector(VersionSelectors.PREFER_STABLE) }
