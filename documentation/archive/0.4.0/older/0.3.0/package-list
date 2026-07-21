@@ -1,0 +1,13 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+
+module:kpointer-adapter
+com.commonsware.kpointer.adapter
+module:kpointer-core
+com.commonsware.kpointer
+module:kpointer-ksoup
+com.commonsware.kpointer.ksoup
+module:kpointer-kxs
+com.commonsware.kpointer.kxs
+module:kpointer-yamlkt
+com.commonsware.kpointer.yamlkt

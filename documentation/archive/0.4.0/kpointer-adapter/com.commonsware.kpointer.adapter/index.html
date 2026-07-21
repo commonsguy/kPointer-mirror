@@ -1,0 +1,707 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>com.commonsware.kpointer.adapter</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script>
+<link href="../../styles/multimodule.css" rel="Stylesheet"></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    kPointer
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;com.commonsware.kpointer.adapter/index.html&quot;}"><div class="dropdown versions-dropdown" data-role="dropdown">
+  <div class="button button_dropdown versions-dropdown-button" role="combobox" data-role="dropdown-toggle" aria-controls="versions-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select version" tabindex="0" title="0.4.0"><span class="versions-dropdown-button-text">0.4.0</span></div>
+  <div class="dropdown--list dropdown--list_positioned_left versions-dropdown-data" role="listbox" data-role="dropdown-listbox" aria-label="Versions" id="versions-listbox">
+    <div class="dropdown--header" data-remove-style="true" style="display: none"><span>Select version</span><button class="button" data-role="dropdown-toggle" aria-label="Close versions selection"><i class="ui-kit-icon ui-kit-icon_cross"></i></button></div>
+<a href="index.html" class="dropdown--option dropdown--option_active dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.4.0"><span class="dropdown--option-icon dropdown--option-icon_selected"></span><span class="dropdown--option-text">0.4.0</span></a><a href="../../older/0.3.0/kpointer-adapter/com.commonsware.kpointer.adapter/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.3.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.3.0</span></a><a href="../../older/0.2.0/kpointer-adapter/com.commonsware.kpointer.adapter/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.2.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.2.0</span></a><a href="../../older/0.1.0/kpointer-adapter/com.commonsware.kpointer.adapter/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.1.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.1.0</span></a></div>
+  <div class="dropdown--overlay"></div>
+</div>
+</dokka-template-command>        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":kpointer-adapter/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kpointer-adapter/commonMain" data-filter=":kpointer-adapter/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    kPointer
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="kpointer-adapter::com.commonsware.kpointer.adapter////PointingToDeclaration//-68475585">
+  <div class="breadcrumbs"><a href="../index.html">kpointer-adapter</a><span class="delimiter">/</span><span class="current">com.commonsware.kpointer.adapter</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="993487423%2FClasslikes%2F-68475585" anchor-label="AbstractKpaList" id="993487423%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-abstract-kpa-list/index.html"><span>Abstract</span><wbr><span>Kpa</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="993487423%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-abstract-kpa-list/index.html">AbstractKpaList</a><span class="token operator">&lt;</span><a href="-abstract-kpa-list/index.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">backingList<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-abstract-kpa-list/index.html">E</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-kpa-list/index.html">KpaList</a></div><div class="brief "><p class="paragraph">Convenience base class for <a href="-kpa-list/index.html">KpaList</a> implementations backed by a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of native elements of type <a href="-abstract-kpa-list/index.html">E</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1156682914%2FClasslikes%2F-68475585" anchor-label="AbstractKpaStructMap" id="-1156682914%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-abstract-kpa-struct-map/index.html"><span>Abstract</span><wbr><span>Kpa</span><wbr><span>Struct</span><wbr><span><span>Map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1156682914%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-abstract-kpa-struct-map/index.html">AbstractKpaStructMap</a><span class="token operator">&lt;</span><a href="-abstract-kpa-struct-map/index.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">backingMap<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span><a href="-abstract-kpa-struct-map/index.html">E</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-kpa-struct/index.html">KpaStruct</a></div><div class="brief "><p class="paragraph">Convenience base class for <a href="-kpa-struct/index.html">KpaStruct</a> implementations backed by a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a> with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> keys and native values of type <a href="-abstract-kpa-struct-map/index.html">E</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="803415205%2FClasslikes%2F-68475585" anchor-label="BackedKpaElement" id="803415205%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-backed-kpa-element/index.html"><span>Backed</span><wbr><span>Kpa</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="803415205%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-backed-kpa-element/index.html">BackedKpaElement</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-backed-kpa-element/index.html">B</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span> : <a href="-kpa-element/index.html">KpaElement</a></div><div class="brief "><p class="paragraph">Marker interface for <a href="-kpa-element/index.html">KpaElement</a> adapters that wrap a native backing element of type <a href="-backed-kpa-element/index.html">B</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="30806979%2FClasslikes%2F-68475585" anchor-label="KpaAccessError" id="30806979%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-access-error/index.html"><span>Kpa</span><wbr><span>Access</span><wbr><span><span>Error</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="30806979%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">Marker for every failure the adapter raises while resolving a pointer against, or mutating, a document.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-791658037%2FClasslikes%2F-68475585" anchor-label="KpaElement" id="-791658037%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-element/index.html"><span>Kpa</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-791658037%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-kpa-element/index.html">KpaElement</a></div><div class="brief "><p class="paragraph">Common parent of every value type the JSON-Pointer abstraction can address.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="501103533%2FClasslikes%2F-68475585" anchor-label="KpaElementFactory" id="501103533%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-element-factory/index.html"><span>Kpa</span><wbr><span>Element</span><wbr><span><span>Factory</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="501103533%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-kpa-element-factory/index.html">KpaElementFactory</a></div><div class="brief "><p class="paragraph">Factory of <a href="-kpa-element/index.html">KpaElement</a> values for a particular backing representation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="540853245%2FClasslikes%2F-68475585" anchor-label="KpaList" id="540853245%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-list/index.html"><span>Kpa</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="540853245%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-kpa-list/index.html">KpaList</a> : <a href="-kpa-element/index.html">KpaElement</a></div><div class="brief "><p class="paragraph">Read-only view of a list-shaped structure addressable by integer indices.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1370769094%2FClasslikes%2F-68475585" anchor-label="KpaListMutationScope" id="-1370769094%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-list-mutation-scope/index.html"><span>Kpa</span><wbr><span>List</span><wbr><span>Mutation</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1370769094%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-kpa-list-mutation-scope/index.html">KpaListMutationScope</a> : <a href="-kpa-element-factory/index.html">KpaElementFactory</a></div><div class="brief "><p class="paragraph">DSL scope for applying pointer-based mutations to a <a href="-kpa-list/index.html">KpaList</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1970189709%2FClasslikes%2F-68475585" anchor-label="KpaMutationDsl" id="-1970189709%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-mutation-dsl/index.html"><span>Kpa</span><wbr><span>Mutation</span><wbr><span><span>Dsl</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1970189709%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-dsl-marker/index.html"><span class="token annotation builtin">DslMarker</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-kpa-mutation-dsl/index.html">KpaMutationDsl</a></div><div class="brief "><p class="paragraph">DslMarker for <a href="-kpa-struct-mutation-scope/index.html">KpaStructMutationScope</a> and <a href="-kpa-list-mutation-scope/index.html">KpaListMutationScope</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="719508672%2FClasslikes%2F-68475585" anchor-label="KpaPrimitive" id="719508672%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-primitive/index.html"><span>Kpa</span><wbr><span><span>Primitive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="719508672%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-kpa-primitive/index.html">KpaPrimitive</a> : <a href="-kpa-element/index.html">KpaElement</a></div><div class="brief "><p class="paragraph">Represents a leaf value (string, number, boolean, or null) in an adapter-neutral way.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="930456102%2FClasslikes%2F-68475585" anchor-label="KpaStruct" id="930456102%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-struct/index.html"><span>Kpa</span><wbr><span><span>Struct</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="930456102%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-kpa-struct/index.html">KpaStruct</a> : <a href="-kpa-element/index.html">KpaElement</a></div><div class="brief "><p class="paragraph">Read-only view of an object-shaped structure addressable by string keys.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1821317711%2FClasslikes%2F-68475585" anchor-label="KpaStructMutationScope" id="-1821317711%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kpa-struct-mutation-scope/index.html"><span>Kpa</span><wbr><span>Struct</span><wbr><span>Mutation</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1821317711%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-kpa-struct-mutation-scope/index.html">KpaStructMutationScope</a> : <a href="-kpa-element-factory/index.html">KpaElementFactory</a></div><div class="brief "><p class="paragraph">DSL scope for applying pointer-based mutations to a <a href="-kpa-struct/index.html">KpaStruct</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1513684976%2FClasslikes%2F-68475585" anchor-label="MutateAppendTokenMisused" id="1513684976%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutate-append-token-misused/index.html"><span>Mutate</span><wbr><span>Append</span><wbr><span>Token</span><wbr><span><span>Misused</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1513684976%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-mutate-append-token-misused/index.html">MutateAppendTokenMisused</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">A mutation used the append token <code class="lang-kotlin">-</code> where it is not permitted (an intermediate position, or a removal).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1686636030%2FClasslikes%2F-68475585" anchor-label="MutateListIndexNotInteger" id="1686636030%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutate-list-index-not-integer/index.html"><span>Mutate</span><wbr><span>List</span><wbr><span>Index</span><wbr><span>Not</span><wbr><span><span>Integer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1686636030%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-mutate-list-index-not-integer/index.html">MutateListIndexNotInteger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">A mutation used a segment that is not a non-negative integer to address a list.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-132359407%2FClasslikes%2F-68475585" anchor-label="MutateListIndexOutOfRange" id="-132359407%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutate-list-index-out-of-range/index.html"><span>Mutate</span><wbr><span>List</span><wbr><span>Index</span><wbr><span>Out</span><wbr><span>Of</span><wbr><span><span>Range</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-132359407%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-mutate-list-index-out-of-range/index.html">MutateListIndexOutOfRange</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-index-out-of-bounds-exception/index.html">IndexOutOfBoundsException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">A mutation used a non-negative integer list index that is out of range for the target list.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-121888344%2FClasslikes%2F-68475585" anchor-label="MutateRemoveAbsent" id="-121888344%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutate-remove-absent/index.html"><span>Mutate</span><wbr><span>Remove</span><wbr><span><span>Absent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-121888344%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-mutate-remove-absent/index.html">MutateRemoveAbsent</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">A remove mutation targeted a struct key that is not present.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-104920765%2FClasslikes%2F-68475585" anchor-label="MutateRoot" id="-104920765%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutate-root/index.html"><span>Mutate</span><wbr><span><span>Root</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-104920765%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-mutate-root/index.html">MutateRoot</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">A mutation targeted the root pointer, which cannot be set or removed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="876575876%2FClasslikes%2F-68475585" anchor-label="MutateThroughNonContainer" id="876575876%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutate-through-non-container/index.html"><span>Mutate</span><wbr><span>Through</span><wbr><span>Non</span><wbr><span><span>Container</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="876575876%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-mutate-through-non-container/index.html">MutateThroughNonContainer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">A mutation navigated into an intermediate segment that is absent or a primitive, so it is not a container.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1734368634%2FClasslikes%2F-68475585" anchor-label="RebuildableKpaList" id="-1734368634%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-rebuildable-kpa-list/index.html"><span>Rebuildable</span><wbr><span>Kpa</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1734368634%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-rebuildable-kpa-list/index.html">RebuildableKpaList</a> : <a href="-kpa-list/index.html">KpaList</a></div><div class="brief "><p class="paragraph">A <a href="-kpa-list/index.html">KpaList</a> that can reconstruct itself after mutation via a <a href="-kpa-element-factory/index.html">KpaElementFactory</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="580584047%2FClasslikes%2F-68475585" anchor-label="RebuildableKpaStruct" id="580584047%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-rebuildable-kpa-struct/index.html"><span>Rebuildable</span><wbr><span>Kpa</span><wbr><span><span>Struct</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="580584047%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-rebuildable-kpa-struct/index.html">RebuildableKpaStruct</a> : <a href="-kpa-struct/index.html">KpaStruct</a></div><div class="brief "><p class="paragraph">A <a href="-kpa-struct/index.html">KpaStruct</a> that can reconstruct itself after mutation via a <a href="-kpa-element-factory/index.html">KpaElementFactory</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2063636072%2FClasslikes%2F-68475585" anchor-label="ResolveListIndexNotInteger" id="-2063636072%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resolve-list-index-not-integer/index.html"><span>Resolve</span><wbr><span>List</span><wbr><span>Index</span><wbr><span>Not</span><wbr><span><span>Integer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2063636072%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-resolve-list-index-not-integer/index.html">ResolveListIndexNotInteger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">Resolution used a segment that is not a non-negative integer to address a list.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1336568023%2FClasslikes%2F-68475585" anchor-label="ResolveThroughPrimitive" id="-1336568023%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resolve-through-primitive/index.html"><span>Resolve</span><wbr><span>Through</span><wbr><span><span>Primitive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1336568023%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-resolve-through-primitive/index.html">ResolveThroughPrimitive</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a>, <a href="-kpa-access-error/index.html">KpaAccessError</a></div><div class="brief "><p class="paragraph">Resolution navigated <i>through</i> a primitive intermediate value (a string, number, boolean, or null).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1779651659%2FClasslikes%2F-68475585" anchor-label="SimpleElementFactory" id="1779651659%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-simple-element-factory/index.html"><span>Simple</span><wbr><span>Element</span><wbr><span><span>Factory</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1779651659%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-simple-element-factory/index.html">SimpleElementFactory</a> : <a href="-kpa-element-factory/index.html">KpaElementFactory</a></div><div class="brief "><p class="paragraph">Trivial implementation of <a href="-kpa-element-factory/index.html">KpaElementFactory</a> creating <a href="-simple-primitive/index.html">SimplePrimitive</a>, <a href="-simple-struct/index.html">SimpleStruct</a>, and <a href="-simple-list/index.html">SimpleList</a> instances.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1334023653%2FClasslikes%2F-68475585" anchor-label="SimpleList" id="-1334023653%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-simple-list/index.html"><span>Simple</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1334023653%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-simple-list/index.html">SimpleList</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">list<span class="token operator">: </span><span data-unresolved-link="kotlinx.collections.immutable/ImmutableList///PointingToDeclaration/">ImmutableList</span><span class="token operator">&lt;</span><a href="-kpa-element/index.html">KpaElement</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-rebuildable-kpa-list/index.html">RebuildableKpaList</a></div><div class="brief "><p class="paragraph">Trivial implementation of <a href="-rebuildable-kpa-list/index.html">RebuildableKpaList</a> backed by an <span data-unresolved-link="kotlinx.collections.immutable/ImmutableList///PointingToDeclaration/">ImmutableList</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1638682978%2FClasslikes%2F-68475585" anchor-label="SimplePrimitive" id="1638682978%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-simple-primitive/index.html"><span>Simple</span><wbr><span><span>Primitive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1638682978%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-simple-primitive/index.html">SimplePrimitive</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span> : <a href="-kpa-primitive/index.html">KpaPrimitive</a></div><div class="brief "><p class="paragraph">Trivial implementation of <a href="-kpa-primitive/index.html">KpaPrimitive</a> wrapping a plain value.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1234945852%2FClasslikes%2F-68475585" anchor-label="SimpleStruct" id="-1234945852%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-simple-struct/index.html"><span>Simple</span><wbr><span><span>Struct</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1234945852%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-simple-struct/index.html">SimpleStruct</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">map<span class="token operator">: </span><span data-unresolved-link="kotlinx.collections.immutable/ImmutableMap///PointingToDeclaration/">ImmutableMap</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span><a href="-kpa-element/index.html">KpaElement</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-rebuildable-kpa-struct/index.html">RebuildableKpaStruct</a></div><div class="brief "><p class="paragraph">Trivial implementation of <a href="-rebuildable-kpa-struct/index.html">RebuildableKpaStruct</a> backed by an <span data-unresolved-link="kotlinx.collections.immutable/ImmutableMap///PointingToDeclaration/">ImmutableMap</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1697980497%2FClasslikes%2F-68475585" anchor-label="StringKpaPrimitive" id="-1697980497%2FClasslikes%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-string-kpa-primitive/index.html"><span>String</span><wbr><span>Kpa</span><wbr><span><span>Primitive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1697980497%2FClasslikes%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-string-kpa-primitive/index.html">StringKpaPrimitive</a> : <a href="-kpa-primitive/index.html">KpaPrimitive</a></div><div class="brief "><p class="paragraph">Abstract base class for <a href="-kpa-primitive/index.html">KpaPrimitive</a> implementations that always represent a plain string value.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="237802528%2FFunctions%2F-68475585" anchor-label="booleanAt" id="237802528%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="boolean-at.html"><span>boolean</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="237802528%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="boolean-at.html"><span class="token function">booleanAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="boolean-at.html"><span class="token function">booleanAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the boolean value at <a href="boolean-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent or the value is not a boolean primitive.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="boolean-at.html"><span class="token function">booleanAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="boolean-at.html"><span class="token function">booleanAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="boolean-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the boolean value at that path, or <code class="lang-kotlin">null</code> if absent or not a boolean.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1917750230%2FFunctions%2F-68475585" anchor-label="canonicalErrorCode" id="1917750230%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canonical-error-code.html"><span>canonical</span><wbr><span>Error</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1917750230%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-access-error/index.html">KpaAccessError</a><span class="token punctuation">.</span><a href="canonical-error-code.html"><span class="token function">canonicalErrorCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Returns the canonical conformance error code for this <a href="-kpa-access-error/index.html">KpaAccessError</a>, as used in conformance fixture JSON files.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1111391370%2FFunctions%2F-68475585" anchor-label="doubleAt" id="-1111391370%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="double-at.html"><span>double</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1111391370%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="double-at.html"><span class="token function">doubleAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="double-at.html"><span class="token function">doubleAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the numeric value as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> at <a href="double-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent or the value is not a numeric primitive.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="double-at.html"><span class="token function">doubleAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="double-at.html"><span class="token function">doubleAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="double-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the numeric value as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> at that path, or <code class="lang-kotlin">null</code> if absent or not numeric.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1664050901%2FFunctions%2F-68475585" anchor-label="get" id="1664050901%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get.html"><span><span>get</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1664050901%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="get.html"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-element/index.html">KpaElement</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the <a href="-kpa-element/index.html">KpaElement</a> at the path identified by <a href="get.html">pointer</a>, or <code class="lang-kotlin">null</code> if the index is out of range — an absent element, consistent with <a href="-kpa-struct/get.html">KpaStruct.get</a> returning <code class="lang-kotlin">null</code> for an absent key.</p></div><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="get.html"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-element/index.html">KpaElement</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the <a href="-kpa-element/index.html">KpaElement</a> at the path identified by <a href="get.html">pointer</a>, or <code class="lang-kotlin">null</code> if a key along the path is absent — whether the absent key is the final segment or an intermediate one. Returns the receiver if <a href="get.html">pointer</a> is the root pointer.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="136051114%2FFunctions%2F-68475585" anchor-label="listAt" id="136051114%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="list-at.html"><span>list</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="136051114%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="list-at.html"><span class="token function">listAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-list/index.html">KpaList</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="list-at.html"><span class="token function">listAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-list/index.html">KpaList</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the <a href="-kpa-list/index.html">KpaList</a> at <a href="list-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent or the value is not a list.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="list-at.html"><span class="token function">listAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-list/index.html">KpaList</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="list-at.html"><span class="token function">listAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-list/index.html">KpaList</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="list-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the <a href="-kpa-list/index.html">KpaList</a> at that path, or <code class="lang-kotlin">null</code> if absent or not a list.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1494125730%2FFunctions%2F-68475585" anchor-label="longAt" id="1494125730%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="long-at.html"><span>long</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1494125730%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="long-at.html"><span class="token function">longAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="long-at.html"><span class="token function">longAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the numeric value as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> at <a href="long-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent, the value is not a numeric primitive, or the value has a fractional component.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="long-at.html"><span class="token function">longAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="long-at.html"><span class="token function">longAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="long-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the numeric value as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> at that path, or <code class="lang-kotlin">null</code> if absent, not numeric, or has a fractional component.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-197848898%2FFunctions%2F-68475585" anchor-label="mutate" id="-197848898%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="mutate.html"><span><span>mutate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-197848898%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rebuildable-kpa-list/index.html">RebuildableKpaList</a><span class="token punctuation">.</span><a href="mutate.html"><span class="token function">mutate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><a href="-kpa-list-mutation-scope/index.html">KpaListMutationScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rebuildable-kpa-list/index.html">RebuildableKpaList</a></div><div class="brief "><p class="paragraph">Creates a new <a href="-kpa-list/index.html">KpaList</a> by applying pointer-based mutations within <a href="mutate.html">block</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rebuildable-kpa-struct/index.html">RebuildableKpaStruct</a><span class="token punctuation">.</span><a href="mutate.html"><span class="token function">mutate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><a href="-kpa-struct-mutation-scope/index.html">KpaStructMutationScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rebuildable-kpa-struct/index.html">RebuildableKpaStruct</a></div><div class="brief "><p class="paragraph">Creates a new <a href="-kpa-struct/index.html">KpaStruct</a> by applying pointer-based mutations within <a href="mutate.html">block</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1313174560%2FFunctions%2F-68475585" anchor-label="primitiveAt" id="-1313174560%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="primitive-at.html"><span>primitive</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1313174560%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="primitive-at.html"><span class="token function">primitiveAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-primitive/index.html">KpaPrimitive</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="primitive-at.html"><span class="token function">primitiveAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-primitive/index.html">KpaPrimitive</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the <a href="-kpa-primitive/index.html">KpaPrimitive</a> at <a href="primitive-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent or the value is not a primitive.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="primitive-at.html"><span class="token function">primitiveAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-primitive/index.html">KpaPrimitive</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="primitive-at.html"><span class="token function">primitiveAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-primitive/index.html">KpaPrimitive</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="primitive-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the <a href="-kpa-primitive/index.html">KpaPrimitive</a> at that path, or <code class="lang-kotlin">null</code> if absent or not a primitive.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1998252255%2FFunctions%2F-68475585" anchor-label="requireBacking" id="-1998252255%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="require-backing.html"><span>require</span><wbr><span><span>Backing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1998252255%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="require-backing.html">B</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="-kpa-element/index.html">KpaElement</a><span class="token punctuation">.</span><a href="require-backing.html"><span class="token function">requireBacking</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="require-backing.html">B</a></div><div class="brief "><p class="paragraph">Unwraps this <a href="-kpa-element/index.html">KpaElement</a> to its native backing value of type <a href="require-backing.html">B</a>, or throws if this element is not a <a href="-backed-kpa-element/index.html">BackedKpaElement</a> whose backing is of type <a href="require-backing.html">B</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="175195254%2FFunctions%2F-68475585" anchor-label="stringAt" id="175195254%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="string-at.html"><span>string</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="175195254%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="string-at.html"><span class="token function">stringAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="string-at.html"><span class="token function">stringAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the string value at <a href="string-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent or the value is not a string primitive.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="string-at.html"><span class="token function">stringAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="string-at.html"><span class="token function">stringAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="string-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the string value at that path, or <code class="lang-kotlin">null</code> if absent or not a string.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1612867962%2FFunctions%2F-68475585" anchor-label="structAt" id="-1612867962%2FFunctions%2F-68475585" data-filterable-set=":kpointer-adapter/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-adapter/commonMain" data-filterable-set=":kpointer-adapter/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="struct-at.html"><span>struct</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1612867962%2FFunctions%2F-68475585"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-adapter/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="struct-at.html"><span class="token function">structAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="struct-at.html"><span class="token function">structAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointer<span class="token operator">: </span><a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/index.html">KPointer</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the <a href="-kpa-struct/index.html">KpaStruct</a> at <a href="struct-at.html">pointer</a>, or <code class="lang-kotlin">null</code> if the path is absent or the value is not a struct.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-list/index.html">KpaList</a><span class="token punctuation">.</span><a href="struct-at.html"><span class="token function">structAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token punctuation">.</span><a href="struct-at.html"><span class="token function">structAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-kpa-struct/index.html">KpaStruct</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses <a href="struct-at.html">path</a> via <a href="../../kpointer-core/com.commonsware.kpointer/-k-pointer/-companion/from.html">KPointer.from</a> and returns the <a href="-kpa-struct/index.html">KpaStruct</a> at that path, or <code class="lang-kotlin">null</code> if absent or not a struct.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
