@@ -36,7 +36,7 @@
         "description": { "type": "string" },
         "requiresCapability": {
           "type": "string",
-          "enum": ["dotNotation"],
+          "enum": ["jsPath"],
           "description": "The capability a runner must declare to be accountable for this case; absent means the case is mandatory for all runners."
         },
         "base": {

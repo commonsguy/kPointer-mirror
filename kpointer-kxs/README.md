@@ -25,7 +25,7 @@ This library is published on [Maven Central](https://central.sonatype.com/artifa
 
 ```kotlin
 dependencies {
-    implementation("com.commonsware.kpointer:kpointer-kxs:0.2.0")
+    implementation("com.commonsware.kpointer:kpointer-kxs:0.4.0")
 }
 ```
 
@@ -33,7 +33,7 @@ dependencies {
 
 ```toml
 [versions]
-kpointer = "0.2.0"
+kpointer = "0.4.0"
 
 [libraries]
 kpointer-kxs = { module = "com.commonsware.kpointer:kpointer-kxs", version.ref = "kpointer" }

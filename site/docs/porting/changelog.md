@@ -25,6 +25,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `KP-1004`'s meaning changed from "dot-notation produced an empty segment" to "JavaScript access
   path syntactically malformed" — the code is reused, not replaced, since the old meaning is a
   strict subset of the new one. See [Error Codes](error-codes.md).
+- `algorithm/resolve.schema.json`, `algorithm/mutate.schema.json`, `syntax/relative-apply.schema.json`,
+  and `syntax/relative-compute.schema.json` still enumerated the retired `dotNotation` value for
+  `requiresCapability`, missed by the rename above. Corrected to `jsPath` in all four. No fixture in
+  these files currently sets `requiresCapability`, so this is a schema-consistency fix with no
+  effect on existing case data. See [Fixture Schemas](fixture-schemas.md).
 
 ### Added
 

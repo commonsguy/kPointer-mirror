@@ -16,6 +16,46 @@ This module adapts a KSoup `Element` (including a `Document`) to the kPointer ad
 This module is **read-only**: there is no mutation DSL. **Text nodes are not yet supported** — only element
 structure and attributes are addressable.
 
+## Supported Platforms
+
+- JVM
+- Android (minSdk 24)
+- iOS (x64, arm64, simulatorArm64)
+- Linux x64
+- JavaScript
+- WebAssembly (wasmJs)
+
+## Dependency Setup
+
+This library is published on [Maven Central](https://central.sonatype.com/artifact/com.commonsware.kpointer/kpointer-ksoup).
+
+> `kpointer-ksoup` exposes `kpointer-adapter` and the KSoup library as transitive `api` dependencies.
+> Declaring `kpointer-ksoup` is sufficient — you do not need to add either separately.
+
+### Direct Dependency
+
+```kotlin
+dependencies {
+    implementation("com.commonsware.kpointer:kpointer-ksoup:0.4.0")
+}
+```
+
+### TOML
+
+```toml
+[versions]
+kpointer = "0.4.0"
+
+[libraries]
+kpointer-ksoup = { module = "com.commonsware.kpointer:kpointer-ksoup", version.ref = "kpointer" }
+```
+
+```kotlin
+dependencies {
+    implementation(libs.kpointer.ksoup)
+}
+```
+
 ## Example
 
 Given this XML:

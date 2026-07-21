@@ -5,8 +5,8 @@ runner to a specific suite version instead of tracking the repository directly.
 
 ## Latest release
 
-**[kpointer-conformance-0.1.0.zip](../conformance/dist/kpointer-conformance-0.1.0.zip)**
-([sha256](../conformance/dist/kpointer-conformance-0.1.0.zip.sha256))
+**[kpointer-conformance-0.2.0.zip](../conformance/dist/kpointer-conformance-0.2.0.zip)**
+([sha256](../conformance/dist/kpointer-conformance-0.2.0.zip.sha256))
 
 This link is updated by hand each time the suite version changes; see
 [Release process notes](https://codeberg.org/commonsguy/kpointer/src/branch/main/RELEASING.md) for
@@ -16,6 +16,7 @@ the checklist that keeps it current.
 
 | Version | ZIP | sha256 |
 |---------|-----|--------|
+| 0.2.0 | [kpointer-conformance-0.2.0.zip](../conformance/dist/kpointer-conformance-0.2.0.zip) | [kpointer-conformance-0.2.0.zip.sha256](../conformance/dist/kpointer-conformance-0.2.0.zip.sha256) |
 | 0.1.0 | [kpointer-conformance-0.1.0.zip](../conformance/dist/kpointer-conformance-0.1.0.zip) | [kpointer-conformance-0.1.0.zip.sha256](../conformance/dist/kpointer-conformance-0.1.0.zip.sha256) |
 
 Every released version's ZIP and sidecar stay published — none are pruned from the site as new
