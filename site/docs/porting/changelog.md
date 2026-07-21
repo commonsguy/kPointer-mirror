@@ -9,6 +9,31 @@ It is versioned independently of the kPointer library; see the
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the suite adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0]
+
+### Changed
+
+- **Replaced** the `dotNotation` optional capability with `jsPath`, covering kPointer's JavaScript
+  access path notation — the static member-access subset of JavaScript used by tools like
+  Vega-Lite's `encoding.*.field` accessors (dot, quoted-bracket, numeric-bracket, backslash
+  escaping). This is a breaking rename, not an addition: `dotNotation` is gone, `jsPath` takes its
+  slot in `requiresCapability` and in `syntax/parsing.json`'s success-expectation fields. See
+  [Capabilities](capabilities.md).
+- `syntax/parsing.json`'s `dotNotation` success field (29 cases, unchanged count) is renamed to
+  `jsPath`, with values recomputed to the canonical jsPath form (numeric segments now serialize in
+  bracket form, e.g. `users.0.name` → `users[0].name`).
+- `KP-1004`'s meaning changed from "dot-notation produced an empty segment" to "JavaScript access
+  path syntactically malformed" — the code is reused, not replaced, since the old meaning is a
+  strict subset of the new one. See [Error Codes](error-codes.md).
+
+### Added
+
+- `syntax/js-access-path.json` (27 cases) — a dedicated jsPath corpus sampled from the vega-util
+  `splitAccessPath` oracle vectors and representative real-world Vega-Lite field-accessor strings,
+  covering dot, single/double-quoted bracket, numeric bracket, mixed dot/bracket paths,
+  backslash-escaped literal `.`/`[`/`]`, the root pointer, and grammar-negative controls expecting
+  `KP-1004`. See [Fixture Schemas](fixture-schemas.md).
+
 ## [0.1.0]
 
 Initial published version of the suite.

@@ -24,11 +24,11 @@ package com.commonsware.kpointer.conformance
  * the fixture. The kPointer reference implementation supports all capabilities, so [ALL] is appropriate when running
  * the full suite.
  *
- * @property dotNotation Whether the runner supports dot-notation parsing and output (`"foo.bar"` syntax). Dot-notation
- *   is a kPointer extension not defined in any RFC; implementations may omit it.
+ * @property jsPath Whether the runner supports JavaScript access path parsing and output (`"foo.bar"`, `"foo[0]"`
+ *   syntax). JavaScript access path is a kPointer extension not defined in any RFC; implementations may omit it.
  */
 @Suppress("detekt:LibraryEntitiesShouldNotBePublic")
-public class ConformanceCapabilities(public val dotNotation: Boolean = true) {
+public class ConformanceCapabilities(public val jsPath: Boolean = true) {
   public companion object {
     /** A capabilities profile declaring support for all optional features. */
     public val ALL: ConformanceCapabilities = ConformanceCapabilities()

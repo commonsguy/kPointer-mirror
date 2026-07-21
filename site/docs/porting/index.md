@@ -27,7 +27,8 @@ conformance/
   error-codes.schema.json
   full-report.schema.json # Schema for the kpointer CLI's `--full-report` JSON output
   syntax/
-    parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
+    parsing.json          # RFC 6901 parsing, fragment, JavaScript access path, auto-dispatch
+    js-access-path.json   # Dedicated JavaScript access path corpus (dot, bracket, escaping)
     relative-apply.json   # Applying a relative pointer to an absolute pointer
     relative-compute.json # Computing the relative pointer between two absolute pointers
   algorithm/
@@ -80,7 +81,7 @@ does not apply.
 | `rfc6901` | `parsing`, `relative-apply` | ✅ |
 | `fragment` | `parsing` | ✅ |
 | `depth`, `isRoot` | `parsing` | ✅ |
-| `dotNotation` | `parsing` | ⚠️ advisory — requires the `dotNotation` capability (see [Capabilities](capabilities.md)); absent = skip |
+| `jsPath` | `parsing` | ⚠️ advisory — requires the `jsPath` capability (see [Capabilities](capabilities.md)); absent = skip |
 | `key` / `index` | `relative-apply` | ✅ |
 | `element` | `resolve` | ✅ |
 | `document` | `mutate` | ✅ |

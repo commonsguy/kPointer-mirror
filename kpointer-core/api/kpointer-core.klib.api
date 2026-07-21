@@ -41,16 +41,16 @@ sealed interface com.commonsware.kpointer/RelativePointerResult { // com.commons
     }
 }
 
-final class com.commonsware.kpointer/DotEmptySegment : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/DotEmptySegment|null[0]
-    constructor <init>(kotlin/String) // com.commonsware.kpointer/DotEmptySegment.<init>|<init>(kotlin.String){}[0]
-}
-
 final class com.commonsware.kpointer/FragmentMalformedPercentEncoding : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/FragmentMalformedPercentEncoding|null[0]
     constructor <init>(kotlin/String) // com.commonsware.kpointer/FragmentMalformedPercentEncoding.<init>|<init>(kotlin.String){}[0]
 }
 
 final class com.commonsware.kpointer/FragmentMissingHash : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/FragmentMissingHash|null[0]
     constructor <init>(kotlin/String) // com.commonsware.kpointer/FragmentMissingHash.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.commonsware.kpointer/JsAccessPathMalformed : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/JsAccessPathMalformed|null[0]
+    constructor <init>(kotlin/String) // com.commonsware.kpointer/JsAccessPathMalformed.<init>|<init>(kotlin.String){}[0]
 }
 
 final class com.commonsware.kpointer/PointerInvalidTildeEscape : com.commonsware.kpointer/KPointerException { // com.commonsware.kpointer/PointerInvalidTildeEscape|null[0]
@@ -101,8 +101,8 @@ final value class com.commonsware.kpointer/KPointer { // com.commonsware.kpointe
     final fun plus(com.commonsware.kpointer/KPointer): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.plus|plus(com.commonsware.kpointer.KPointer){}[0]
     final fun plus(kotlin/String): com.commonsware.kpointer/RelativePointerResult // com.commonsware.kpointer/KPointer.plus|plus(kotlin.String){}[0]
     final fun pop(): kotlin/Pair<kotlin/String, com.commonsware.kpointer/KPointer> // com.commonsware.kpointer/KPointer.pop|pop(){}[0]
-    final fun toDotNotation(): kotlin/String // com.commonsware.kpointer/KPointer.toDotNotation|toDotNotation(){}[0]
     final fun toFragment(): kotlin/String // com.commonsware.kpointer/KPointer.toFragment|toFragment(){}[0]
+    final fun toJsPath(): kotlin/String // com.commonsware.kpointer/KPointer.toJsPath|toJsPath(){}[0]
     final fun toString(): kotlin/String // com.commonsware.kpointer/KPointer.toString|toString(){}[0]
 
     final object Companion { // com.commonsware.kpointer/KPointer.Companion|null[0]
@@ -110,8 +110,8 @@ final value class com.commonsware.kpointer/KPointer { // com.commonsware.kpointe
             final fun <get-ROOT>(): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.ROOT.<get-ROOT>|<get-ROOT>(){}[0]
 
         final fun from(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.from|from(kotlin.String){}[0]
-        final fun fromDotNotation(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromDotNotation|fromDotNotation(kotlin.String){}[0]
         final fun fromFragment(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromFragment|fromFragment(kotlin.String){}[0]
+        final fun fromJsPath(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromJsPath|fromJsPath(kotlin.String){}[0]
         final fun fromKPointer(kotlin/String): com.commonsware.kpointer/KPointer // com.commonsware.kpointer/KPointer.Companion.fromKPointer|fromKPointer(kotlin.String){}[0]
     }
 }

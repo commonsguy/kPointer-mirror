@@ -104,8 +104,8 @@ rejected, not silently parsed as `1`.
 ## Suggested porting order
 
 1. **Pointer syntax** (`syntax/parsing.json`) — parse/escape/emit for RFC 6901, fragment, and
-   (optionally) dot notation. Get the [escaping edge cases](../usage/pointers.md#escaping-and-edge-cases)
-   right here.
+   (optionally) the JavaScript access path. Get the
+   [escaping edge cases](../usage/pointers.md#escaping-and-edge-cases) right here.
 2. **Relative pointers** (`syntax/relative-apply.json`, `syntax/relative-compute.json`) — the grammar,
    `#` queries, and index adjustments.
 3. **Resolve** (`algorithm/resolve.json`) — needs your idiomatic tree abstraction and the

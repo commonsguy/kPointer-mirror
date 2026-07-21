@@ -79,15 +79,76 @@ val KPointerTestSuite by testSuite {
     }
   }
 
-  testSuite("fromDotNotation") {
-    test("single segment with leading dot") { KPointer.fromDotNotation(".foo") shouldBe KPointer.fromKPointer("/foo") }
+  testSuite("fromJsPath") {
+    test("dot segments") { KPointer.fromJsPath("a.b.c") shouldBe KPointer.fromKPointer("/a/b/c") }
+
+    test("single-quoted bracket segment") {
+      KPointer.fromJsPath("foo['bar']") shouldBe KPointer.fromKPointer("/foo/bar")
+    }
+
+    test("double-quoted bracket segment") {
+      KPointer.fromJsPath("foo[\"bar\"]") shouldBe KPointer.fromKPointer("/foo/bar")
+    }
+
+    test("numeric bracket segment") { KPointer.fromJsPath("foo[0]") shouldBe KPointer.fromKPointer("/foo/0") }
+
+    test("mixed dot and bracket segments") {
+      KPointer.fromJsPath("foo[0].bar") shouldBe KPointer.fromKPointer("/foo/0/bar")
+    }
+
+    test("backslash-escaped literal dot") { KPointer.fromJsPath("a\\.b") shouldBe KPointer.fromKPointer("/a.b") }
+
+    test("backslash-escaped literal brackets") {
+      KPointer.fromJsPath("a\\[b\\]") shouldBe KPointer.fromKPointer("/a[b]")
+    }
+
+    test("backslash-escaped quote inside quoted bracket") {
+      KPointer.fromJsPath("foo['a\\'b']") shouldBe KPointer.fromKPointer("/foo/a'b")
+    }
+
+    test("empty input returns root") { KPointer.fromJsPath("") shouldBe KPointer.ROOT }
   }
 
-  testSuite("toDotNotation") {
-    test("segment containing dot is rejected") {
-      val pointer = KPointer.fromKPointer("/a.b")
+  testSuite("from() dispatch") {
+    test("empty string returns root") { KPointer.from("") shouldBe KPointer.ROOT }
 
-      shouldThrow<IllegalArgumentException> { pointer.toDotNotation() }
+    test("bare dotted string dispatches to jsPath") {
+      KPointer.from("foo.bar") shouldBe KPointer.fromKPointer("/foo/bar")
+    }
+
+    test("bare bracketed string array-indexes") { KPointer.from("foo[0]") shouldBe KPointer.fromKPointer("/foo/0") }
+  }
+
+  testSuite("toJsPath") {
+    test("dot-preferred serialization") { KPointer.fromKPointer("/foo/bar").toJsPath() shouldBe "foo.bar" }
+
+    test("numeric segment becomes bracket form") {
+      KPointer.fromKPointer("/users/0/name").toJsPath() shouldBe "users[0].name"
+    }
+
+    test("dot-bearing key becomes bracket-quoted") { KPointer.fromKPointer("/a.b").toJsPath() shouldBe "['a.b']" }
+
+    test("quote-bearing key is escaped in bracket-quoted form") {
+      KPointer.fromKPointer("/a'b").toJsPath() shouldBe "['a\\'b']"
+    }
+
+    test("worked example: foo[0]['a.b']") {
+      (KPointer.fromKPointer("/foo/0") + KPointer.fromKPointer("/a.b")).toJsPath() shouldBe "foo[0]['a.b']"
+    }
+
+    test("root serializes to empty string") { KPointer.ROOT.toJsPath() shouldBe "" }
+
+    test("round-trip holds for every pointer") {
+      listOf(
+          KPointer.ROOT,
+          KPointer.fromKPointer("/foo"),
+          KPointer.fromKPointer("/foo/bar"),
+          KPointer.fromKPointer("/users/0/name"),
+          KPointer.fromKPointer("/a.b"),
+          KPointer.fromKPointer("/0"),
+          KPointer.fromKPointer("/"),
+        )
+        .forEach { pointer -> KPointer.fromJsPath(pointer.toJsPath()) shouldBe pointer }
     }
   }
 

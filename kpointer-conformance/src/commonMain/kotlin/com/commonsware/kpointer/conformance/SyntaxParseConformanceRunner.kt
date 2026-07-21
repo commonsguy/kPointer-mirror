@@ -32,8 +32,8 @@ internal object SyntaxParseConformanceRunner {
    * Runs a single [SyntaxParseFixture] and returns the outcome.
    *
    * If [fixture]'s `requiresCapability` names a feature absent from [capabilities], returns [ConformanceResult.Skipped]
-   * without running the fixture. When [capabilities] omits `dotNotation`, the `dotNotation` field in a success
-   * expectation is not checked even if it is present.
+   * without running the fixture. When [capabilities] omits `jsPath`, the `jsPath` field in a success expectation is not
+   * checked even if it is present.
    */
   @Suppress("detekt:CyclomaticComplexMethod", "detekt:LongMethod", "detekt:ReturnCount")
   fun runFixture(
@@ -46,7 +46,7 @@ internal object SyntaxParseConformanceRunner {
     if (requiredCap != null) {
       val supported =
         when (requiredCap) {
-          "dotNotation" -> capabilities.dotNotation
+          "jsPath" -> capabilities.jsPath
           else -> true
         }
 
@@ -59,7 +59,7 @@ internal object SyntaxParseConformanceRunner {
       when (fixture.encoding) {
         SyntaxEncoding.RFC6901 -> KPointer.fromKPointer(fixture.input)
         SyntaxEncoding.FRAGMENT -> KPointer.fromFragment(fixture.input)
-        SyntaxEncoding.DOT_NOTATION -> KPointer.fromDotNotation(fixture.input)
+        SyntaxEncoding.JS_PATH -> KPointer.fromJsPath(fixture.input)
         SyntaxEncoding.AUTO -> KPointer.from(fixture.input)
       }
     }
@@ -90,12 +90,12 @@ internal object SyntaxParseConformanceRunner {
           )
         }
 
-        val dotNotation = expect.dotNotation
-        if (dotNotation != null && capabilities.dotNotation && pointer.toDotNotation() != dotNotation) {
+        val jsPath = expect.jsPath
+        if (jsPath != null && capabilities.jsPath && pointer.toJsPath() != jsPath) {
           return ConformanceResult.Failed(
             name = name,
-            expected = "dotNotation=$dotNotation",
-            actual = "dotNotation=${pointer.toDotNotation()}",
+            expected = "jsPath=$jsPath",
+            actual = "jsPath=${pointer.toJsPath()}",
           )
         }
 

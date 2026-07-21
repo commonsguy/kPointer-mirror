@@ -16,9 +16,9 @@
 
 package com.commonsware.kpointer.pointer
 
-import com.commonsware.kpointer.DotEmptySegment
 import com.commonsware.kpointer.FragmentMalformedPercentEncoding
 import com.commonsware.kpointer.FragmentMissingHash
+import com.commonsware.kpointer.JsAccessPathMalformed
 import com.commonsware.kpointer.KPointer
 import com.commonsware.kpointer.PointerInvalidTildeEscape
 import com.commonsware.kpointer.PointerMissingLeadingSlash
@@ -28,8 +28,10 @@ import com.commonsware.kpointer.RelativeHashOnRoot
 import com.commonsware.kpointer.RelativeLevelsExceedDepth
 import com.commonsware.kpointer.RelativeMalformedSyntax
 import com.commonsware.kpointer.RelativeNegativeIndex
+import com.commonsware.kpointer.canonicalErrorCode
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.assertions.throwables.shouldThrow
+import io.kotest.matchers.shouldBe
 
 val KPointerExceptionTestSuite by testSuite {
   testSuite("parse errors throw specific subtypes") {
@@ -41,11 +43,33 @@ val KPointerExceptionTestSuite by testSuite {
       shouldThrow<FragmentMalformedPercentEncoding> { KPointer.fromFragment("#%zz") }
     }
 
-    test("dot notation empty segment") { shouldThrow<DotEmptySegment> { KPointer.fromDotNotation("foo..bar") } }
-
     test("invalid tilde escape") { shouldThrow<PointerInvalidTildeEscape> { KPointer.fromKPointer("/a~2b") } }
 
     test("trailing tilde") { shouldThrow<PointerInvalidTildeEscape> { KPointer.fromKPointer("/a~") } }
+  }
+
+  testSuite("js access path malformed inputs throw JsAccessPathMalformed / KP-1004") {
+    listOf(
+        "foo[0" to "unterminated bracket",
+        "foo[" to "unterminated bracket with no content",
+        "foo['bar" to "unterminated quote",
+        "foo['bar\\" to "dangling backslash inside quoted bracket",
+        "foo[]" to "empty bracket",
+        "foo[0x]" to "malformed numeric bracket",
+        "foo\\" to "dangling backslash",
+        "foo['a'x" to "junk after closing quote",
+        "foo['bar'" to "quote closed but bracket never closed",
+        ".foo" to "leading dot produces empty segment",
+        "foo." to "trailing dot produces empty segment",
+        "foo..bar" to "double dot produces empty segment",
+      )
+      .forEach { (input, description) ->
+        test(description) {
+          val error = shouldThrow<JsAccessPathMalformed> { KPointer.fromJsPath(input) }
+
+          error.canonicalErrorCode() shouldBe "KP-1004"
+        }
+      }
   }
 
   testSuite("relative errors throw specific subtypes") {

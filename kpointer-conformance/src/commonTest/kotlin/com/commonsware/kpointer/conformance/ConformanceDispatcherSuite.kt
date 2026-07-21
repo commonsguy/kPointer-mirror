@@ -26,7 +26,7 @@ val ConformanceDispatcherSuite by testSuite {
     val result = ConformanceDispatcher.dispatch(json) ?: error("expected a dispatch result")
 
     result.schema shouldBe "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json"
-    result.version shouldBe "0.1.0"
+    result.version shouldBe "0.2.0"
     result.cases.shouldNotBeEmpty()
     result.cases.all { it is ConformanceResult.Passed } shouldBe true
   }
@@ -97,10 +97,10 @@ val ConformanceDispatcherSuite by testSuite {
     result.exceptionOrNull()?.message?.contains("missing 'version'") shouldBe true
   }
 
-  test("dispatches syntax/parsing with noDotNotation skips tagged cases and passes others") {
+  test("dispatches syntax/parsing with noJsPath skips tagged cases and passes others") {
     val json = ConformanceFixtures.syntax["parsing"] ?: error("parsing fixtures not found")
     val result =
-      ConformanceDispatcher.dispatch(json, ConformanceCapabilities(dotNotation = false)) ?: error("expected a result")
+      ConformanceDispatcher.dispatch(json, ConformanceCapabilities(jsPath = false)) ?: error("expected a result")
 
     result.cases.any { it is ConformanceResult.Skipped } shouldBe true
     result.cases.none { it is ConformanceResult.Failed } shouldBe true

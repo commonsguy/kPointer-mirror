@@ -40,7 +40,7 @@ public sealed interface ConformanceResult {
   /**
    * The fixture was skipped because the runner does not declare support for a required capability.
    *
-   * @property reason The name of the capability that was not declared (e.g. `"dotNotation"`).
+   * @property reason The name of the capability that was not declared (e.g. `"jsPath"`).
    */
   @Poko public class Skipped(override val name: String, public val reason: String) : ConformanceResult
 }

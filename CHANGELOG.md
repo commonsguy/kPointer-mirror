@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Replaced** kPointer's ad-hoc "dot notation" with the JavaScript access path (`jsPath`) — the
+  static member-access subset of JavaScript used by tools like Vega-Lite's `encoding.*.field`
+  accessors (dot, quoted-bracket, numeric-bracket, with backslash escaping). `fromJsPath`/`toJsPath`
+  replace `fromDotNotation`/`toDotNotation` in `kpointer-core`, and `KPointer.from()`'s bare-string
+  branch now dispatches to `fromJsPath` — so `from("foo[0]")` array-indexes instead of yielding the
+  literal key `"foo[0]"`. The notation count stays at three (RFC 6901, URI fragment, jsPath); this
+  is a clean replacement, not an addition, since kPointer has no published consumers yet.
+  `ConformanceCapabilities.dotNotation` is renamed to `jsPath` to match. The `KP-1004` error code is
+  reused (not retired) for jsPath's single collapsed "malformed" error, generalizing its old
+  "dot-notation produced an empty segment" meaning. The conformance suite bumps to `0.2.0`
+  accordingly — see [`conformance/CHANGELOG.md`](conformance/CHANGELOG.md).
 - Upgraded to Kotlin 2.4.10 (and the matching `1.0.1-K2.4.0` TestBalloon release). The
   `abiValidation {}` DSL migrated from `abiValidation { enabled.set(true) }` to a bare
   `abiValidation()`, following the Kotlin 2.4.0 removal of the `enabled` property. Committed ABI

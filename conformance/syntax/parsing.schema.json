@@ -37,7 +37,7 @@
         "description": { "type": "string" },
         "requiresCapability": {
           "type": "string",
-          "enum": ["dotNotation"],
+          "enum": ["jsPath"],
           "description": "The capability a runner must declare to be accountable for this case; absent means the case is mandatory for all runners."
         },
         "input": {
@@ -46,7 +46,7 @@
         },
         "encoding": {
           "type": "string",
-          "enum": ["rfc6901", "fragment", "dotNotation", "auto"],
+          "enum": ["rfc6901", "fragment", "jsPath", "auto"],
           "description": "The encoding used to interpret the input string."
         },
         "expect": {
@@ -71,9 +71,9 @@
           "type": "string",
           "description": "Expected result of KPointer.toFragment()."
         },
-        "dotNotation": {
+        "jsPath": {
           "type": "string",
-          "description": "Expected KPointer.toDotNotation(); absent means skip this check."
+          "description": "Expected KPointer.toJsPath(); absent means skip this check."
         },
         "depth": {
           "type": "integer",

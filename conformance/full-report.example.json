@@ -2,20 +2,135 @@
     "reportFormat": "1.0",
     "tool": {
         "name": "kPointer",
-        "version": "0.2.0"
+        "version": "dev"
     },
     "summary": {
-        "total": 95,
-        "passed": 95,
+        "total": 122,
+        "passed": 122,
         "failed": 0,
         "skipped": 0,
         "ok": true
     },
     "files": [
         {
-            "path": "conformance/syntax/parsing.json",
+            "path": "../conformance/syntax/js-access-path.json",
+            "schema": "https://kpointer.commonsware.com/conformance/syntax/js-access-path.schema.json",
+            "version": "0.2.0",
+            "cases": [
+                {
+                    "name": "oracle-bare-identifier",
+                    "status": "pass"
+                },
+                {
+                    "name": "oracle-dot-two-segments",
+                    "status": "pass"
+                },
+                {
+                    "name": "oracle-quoted-bracket-double",
+                    "status": "pass"
+                },
+                {
+                    "name": "oracle-mixed-numeric",
+                    "status": "pass"
+                },
+                {
+                    "name": "oracle-escaped-dot",
+                    "status": "pass"
+                },
+                {
+                    "name": "oracle-escaped-brackets",
+                    "status": "pass"
+                },
+                {
+                    "name": "root-empty-input",
+                    "status": "pass"
+                },
+                {
+                    "name": "single-quoted-bracket",
+                    "status": "pass"
+                },
+                {
+                    "name": "mixed-dot-and-bracket-complex",
+                    "status": "pass"
+                },
+                {
+                    "name": "leading-bracket-numeric",
+                    "status": "pass"
+                },
+                {
+                    "name": "leading-bracket-quoted-empty",
+                    "status": "pass"
+                },
+                {
+                    "name": "leading-bracket-double-quoted",
+                    "status": "pass"
+                },
+                {
+                    "name": "space-in-key-dot-form",
+                    "status": "pass"
+                },
+                {
+                    "name": "vl-nested-properties-name",
+                    "status": "pass"
+                },
+                {
+                    "name": "vl-nested-properties-density",
+                    "status": "pass"
+                },
+                {
+                    "name": "vl-snake-case-field",
+                    "status": "pass"
+                },
+                {
+                    "name": "vl-mixed-array-field",
+                    "status": "pass"
+                },
+                {
+                    "name": "vl-field-with-literal-dot-quoted",
+                    "status": "pass"
+                },
+                {
+                    "name": "empty-bracket-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "unterminated-bracket-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "unterminated-quote-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "dangling-backslash-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "leading-dot-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "trailing-dot-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "double-dot-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "junk-after-quote-negative",
+                    "status": "pass"
+                },
+                {
+                    "name": "malformed-bracket-content-negative",
+                    "status": "pass"
+                }
+            ]
+        },
+        {
+            "path": "../conformance/syntax/parsing.json",
             "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "cases": [
                 {
                     "name": "root-from-rfc6901",
@@ -66,15 +181,15 @@
                     "status": "pass"
                 },
                 {
-                    "name": "root-from-dot-notation",
+                    "name": "root-from-js-path",
                     "status": "pass"
                 },
                 {
-                    "name": "simple-key-from-dot-notation",
+                    "name": "simple-key-from-js-path",
                     "status": "pass"
                 },
                 {
-                    "name": "two-segments-from-dot-notation",
+                    "name": "two-segments-from-js-path",
                     "status": "pass"
                 },
                 {
@@ -86,7 +201,7 @@
                     "status": "pass"
                 },
                 {
-                    "name": "auto-dispatch-dot-notation",
+                    "name": "auto-dispatch-js-path",
                     "status": "pass"
                 },
                 {
@@ -98,7 +213,7 @@
                     "status": "pass"
                 },
                 {
-                    "name": "error-dot-notation-empty-segment",
+                    "name": "error-js-path-empty-segment",
                     "status": "pass"
                 },
                 {
@@ -136,9 +251,9 @@
             ]
         },
         {
-            "path": "conformance/syntax/relative-apply.json",
+            "path": "../conformance/syntax/relative-apply.json",
             "schema": "https://kpointer.commonsware.com/conformance/syntax/relative-apply.schema.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "cases": [
                 {
                     "name": "descend-from-current",
@@ -207,9 +322,9 @@
             ]
         },
         {
-            "path": "conformance/syntax/relative-compute.json",
+            "path": "../conformance/syntax/relative-compute.json",
             "schema": "https://kpointer.commonsware.com/conformance/syntax/relative-compute.schema.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "cases": [
                 {
                     "name": "same-pointer",
@@ -246,9 +361,9 @@
             ]
         },
         {
-            "path": "conformance/algorithm/mutate.json",
+            "path": "../conformance/algorithm/mutate.json",
             "schema": "https://kpointer.commonsware.com/conformance/algorithm/mutate.schema.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "cases": [
                 {
                     "name": "set-string-value",
@@ -325,9 +440,9 @@
             ]
         },
         {
-            "path": "conformance/algorithm/resolve.json",
+            "path": "../conformance/algorithm/resolve.json",
             "schema": "https://kpointer.commonsware.com/conformance/algorithm/resolve.schema.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "cases": [
                 {
                     "name": "root-pointer-on-struct",

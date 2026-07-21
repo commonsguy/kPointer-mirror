@@ -2,15 +2,15 @@ public final class com/commonsware/kpointer/CanonicalErrorCodeKt {
 	public static final fun canonicalErrorCode (Lcom/commonsware/kpointer/KPointerException;)Ljava/lang/String;
 }
 
-public final class com/commonsware/kpointer/DotEmptySegment : com/commonsware/kpointer/KPointerException {
-	public fun <init> (Ljava/lang/String;)V
-}
-
 public final class com/commonsware/kpointer/FragmentMalformedPercentEncoding : com/commonsware/kpointer/KPointerException {
 	public fun <init> (Ljava/lang/String;)V
 }
 
 public final class com/commonsware/kpointer/FragmentMissingHash : com/commonsware/kpointer/KPointerException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/commonsware/kpointer/JsAccessPathMalformed : com/commonsware/kpointer/KPointerException {
 	public fun <init> (Ljava/lang/String;)V
 }
 
@@ -31,8 +31,8 @@ public final class com/commonsware/kpointer/KPointer {
 	public static final fun plus-impl (Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;)Lcom/commonsware/kpointer/RelativePointerResult;
 	public static final fun plus-kSrsg6U (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;)Lkotlinx/collections/immutable/ImmutableList;
 	public static final fun pop-impl (Lkotlinx/collections/immutable/ImmutableList;)Lkotlin/Pair;
-	public static final fun toDotNotation-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 	public static final fun toFragment-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
+	public static final fun toJsPath-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 	public static fun toString-impl (Lkotlinx/collections/immutable/ImmutableList;)Ljava/lang/String;
 	public final synthetic fun unbox-impl ()Lkotlinx/collections/immutable/ImmutableList;
@@ -40,8 +40,8 @@ public final class com/commonsware/kpointer/KPointer {
 
 public final class com/commonsware/kpointer/KPointer$Companion {
 	public final fun from-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
-	public final fun fromDotNotation-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
 	public final fun fromFragment-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
+	public final fun fromJsPath-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
 	public final fun fromKPointer-Yw4u3Q0 (Ljava/lang/String;)Lkotlinx/collections/immutable/ImmutableList;
 	public final fun getROOT-kxH9J6A ()Lkotlinx/collections/immutable/ImmutableList;
 }

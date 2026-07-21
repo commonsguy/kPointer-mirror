@@ -23,7 +23,7 @@ private const val HEX_MASK_LOW = 0xF
 private const val HEX_RADIX = 16
 private const val PERCENT_ESCAPE_LENGTH = 3
 
-private inline fun requireOrThrow(condition: Boolean, exception: () -> IllegalArgumentException) {
+internal inline fun requireOrThrow(condition: Boolean, exception: () -> IllegalArgumentException) {
   if (!condition) throw exception()
 }
 
@@ -146,11 +146,11 @@ public value class KPointer internal constructor(private val segments: Immutable
      *
      * - A string starting with `/` is parsed via [fromKPointer] (strict RFC 6901).
      * - A string starting with `#` is parsed via [fromFragment] (RFC 6901 §6 URI fragment).
-     * - Anything else — including the empty string — is parsed via [fromDotNotation] (Mustache-style dot notation).
+     * - Anything else — including the empty string — is parsed via [fromJsPath] (JavaScript access path notation).
      *
      * If you know the encoding of [path] in advance, prefer the specific factory ([fromKPointer], [fromFragment], or
-     * [fromDotNotation]) so that mis-encoded input fails with a precise message rather than being silently interpreted
-     * as a different encoding.
+     * [fromJsPath]) so that mis-encoded input fails with a precise message rather than being silently interpreted as a
+     * different encoding.
      *
      * @param path The pointer string to parse.
      * @return A [KPointer] equivalent to the result of the delegated factory.
@@ -160,36 +160,33 @@ public value class KPointer internal constructor(private val segments: Immutable
       when {
         path.startsWith("/") -> fromKPointer(path)
         path.startsWith("#") -> fromFragment(path)
-        else -> fromDotNotation(path)
+        else -> fromJsPath(path)
       }
 
     /**
-     * Creates a [KPointer] from a Mustache-style dot-notation path string.
-     *
-     * Unlike [fromKPointer], this parser uses `.` as the segment separator and performs no escape decoding: the
-     * segments of the returned pointer are exactly the substrings between dots.
+     * Creates a [KPointer] from a JavaScript access path string: the static member-access subset of JavaScript syntax
+     * used by APIs such as Vega-Lite's `encoding.*.field` (dot segments, quoted-bracket segments, and numeric-bracket
+     * segments, with backslash escaping).
      *
      * Parsing rules:
-     * - An empty string, or a string consisting entirely of `.` characters (`"."`, `".."`, etc.), returns [ROOT]. Such
-     *   strings carry no segment information.
-     * - Otherwise, if the string starts with `.`, the leading `.` is stripped (so `".foo.bar"` parses identically to
-     *   `"foo.bar"`).
-     * - The remaining string is split on `.`. Each resulting substring becomes one segment verbatim.
-     * - Empty segments are rejected. Trailing dots (`"foo."`), consecutive dots (`"foo..bar"`), and leading double dots
-     *   followed by content (`"..foo"`) all produce empty segments and therefore throw.
+     * - An empty string returns [ROOT].
+     * - Segments are separated by `.` or by `[...]` brackets; a bracket may immediately follow a dot segment or another
+     *   bracket (`foo[0]['bar']`).
+     * - A bracket contains either a run of digits (`[0]`) or a single- or double-quoted string (`['a']`, `["a"]`),
+     *   whose contents become the segment verbatim; `\` inside a quoted bracket escapes the active quote character or a
+     *   literal `\`.
+     * - Inside a dot segment, `\` escapes a literal `.`, `[`, `]`, or `\` into the segment.
+     * - Empty segments are rejected: a leading `.`, a trailing `.`, and consecutive dots all produce one.
      *
-     * @param path The dot-notation path string.
-     * @return A [KPointer] whose segments correspond to the dot-separated tokens of [path].
-     * @throws IllegalArgumentException if [path] would produce an empty segment.
+     * @param path The JavaScript access path string.
+     * @return A [KPointer] whose segments correspond to the parsed access path.
+     * @throws IllegalArgumentException if [path] is syntactically malformed: an unterminated bracket or quote, an empty
+     *   bracket, a dangling backslash, junk after a closing quote, or an empty segment.
      */
-    public fun fromDotNotation(path: String): KPointer {
-      if (path.all { it == '.' }) return ROOT
+    public fun fromJsPath(path: String): KPointer {
+      if (path.isEmpty()) return ROOT
 
-      val body = if (path.startsWith(".")) path.substring(1) else path
-      val parts = body.split('.')
-      if (parts.any { it.isEmpty() }) throw DotEmptySegment("Dot pointer must not contain empty segments: '$path'")
-
-      return KPointer(parts.toPersistentList())
+      return KPointer(JsPathScanner(path).parse().toPersistentList())
     }
 
     /**
@@ -379,26 +376,35 @@ public value class KPointer internal constructor(private val segments: Immutable
   public fun toFragment(): String = "#" + percentEncodeFragment(toString())
 
   /**
-   * Returns the dot-notation string representation of this pointer.
+   * Returns the JavaScript access path string representation of this pointer.
    *
-   * This is the inverse of [Companion.fromDotNotation]. Segments are joined with `.` and emitted verbatim — no escape
-   * encoding is performed. Unlike [toString], the result does not start with a separator.
+   * This is the inverse of [Companion.fromJsPath]. The canonical form is dot-preferred: a numeric segment is emitted in
+   * bracket form (`[0]`); a segment that is a safe dot identifier (non-empty, containing none of `.`, `[`, `]`, `'`,
+   * `"`, or `\`) is emitted in dot form (`.key`, with no leading dot on the first segment); any other segment is
+   * emitted bracket-quoted (`['…']`) with `'` and `\` backslash-escaped, preferred over dot-form escaping for
+   * readability. The empty string is not a safe dot identifier, so an empty segment is also bracket-quoted (`['']`).
    *
-   * The root pointer is emitted as `"."` (not the empty string), so that the round-trip
-   * `fromDotNotation(p.toDotNotation()) == p` holds for every pointer, including [ROOT].
+   * Unlike the dot-notation serializer this replaces, this function is lossless for every segment and therefore never
+   * throws. The root pointer is emitted as `""`, so that the round-trip `fromJsPath(p.toJsPath()) == p` holds for every
+   * pointer, including [ROOT].
    *
-   * Because dot notation has no escape mechanism, a segment that contains a literal `.` cannot be round-tripped through
-   * [Companion.fromDotNotation]. This function therefore throws rather than emit a lossy string.
-   *
-   * @return The dot-notation path string; `"."` for the root pointer.
-   * @throws IllegalArgumentException if any segment contains a `.` character.
+   * @return The JavaScript access path string; `""` for the root pointer.
    */
-  public fun toDotNotation(): String {
-    if (isRoot) return "."
+  public fun toJsPath(): String {
+    if (isRoot) return EMPTY
 
-    require(segments.none { '.' in it }) { "Cannot represent JSON Pointer as dot notation: a segment contains '.'" }
-
-    return segments.joinToString(separator = ".")
+    return buildString {
+      segments.forEachIndexed { index, segment ->
+        when {
+          segment.isNotEmpty() && segment.all { it.isAsciiDigit } -> append('[').append(segment).append(']')
+          segment.isSafeJsPathDotIdentifier() -> {
+            if (index > 0) append('.')
+            append(segment)
+          }
+          else -> append("['").append(segment.escapeForJsPathQuotedBracket()).append("']")
+        }
+      }
+    }
   }
 
   /**
@@ -458,7 +464,7 @@ private data class ParsedRelativePointer(
   val isKey: Boolean,
 )
 
-private val Char.isAsciiDigit: Boolean
+internal val Char.isAsciiDigit: Boolean
   get() = this in '0'..'9'
 
 private fun parseRelativePointerPrefix(rel: String): Pair<Int, Int> {

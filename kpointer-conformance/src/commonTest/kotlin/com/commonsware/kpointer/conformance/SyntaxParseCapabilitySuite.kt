@@ -24,27 +24,27 @@ import io.kotest.matchers.types.shouldNotBeInstanceOf
 
 /** Verifies capability gating in [SyntaxParseConformanceRunner]: skip vs. run based on declared capabilities. */
 val SyntaxParseCapabilitySuite by testSuite {
-  val noDotNotation = ConformanceCapabilities(dotNotation = false)
+  val noJsPath = ConformanceCapabilities(jsPath = false)
 
-  test("capability: all dot-notation-tagged cases are skipped when capability absent") {
-    val tagged = loadSyntaxParseFixtures().filter { it.requiresCapability == "dotNotation" }
+  test("capability: all jsPath-tagged cases are skipped when capability absent") {
+    val tagged = loadSyntaxParseFixtures().filter { it.requiresCapability == "jsPath" }
 
     tagged.shouldNotBeEmpty()
 
     tagged.forEach { fx ->
-      val result = SyntaxParseConformanceRunner.runFixture(fx, noDotNotation)
+      val result = SyntaxParseConformanceRunner.runFixture(fx, noJsPath)
 
-      result shouldBe ConformanceResult.Skipped(name = fx.name, reason = "capability 'dotNotation' not declared")
+      result shouldBe ConformanceResult.Skipped(name = fx.name, reason = "capability 'jsPath' not declared")
     }
   }
 
-  test("capability: rfc6901 case with dotNotation output field passes when capability absent") {
+  test("capability: rfc6901 case with jsPath output field passes when capability absent") {
     val fixture =
       loadSyntaxParseFixtures().first {
-        it.encoding == SyntaxEncoding.RFC6901 && (it.expect as? SyntaxParseExpect.Success)?.dotNotation != null
+        it.encoding == SyntaxEncoding.RFC6901 && (it.expect as? SyntaxParseExpect.Success)?.jsPath != null
       }
 
-    val result = SyntaxParseConformanceRunner.runFixture(fixture, noDotNotation)
+    val result = SyntaxParseConformanceRunner.runFixture(fixture, noJsPath)
 
     result shouldBe ConformanceResult.Passed(name = fixture.name)
   }
@@ -57,20 +57,14 @@ val SyntaxParseCapabilitySuite by testSuite {
     }
   }
 
-  test("capability: dotNotation output mismatch yields Failed when capability declared") {
+  test("capability: jsPath output mismatch yields Failed when capability declared") {
     val fixture =
       SyntaxParseFixture(
         name = "test",
         input = "/foo",
         encoding = SyntaxEncoding.RFC6901,
         expect =
-          SyntaxParseExpect.Success(
-            rfc6901 = "/foo",
-            fragment = "#/foo",
-            dotNotation = "wrong",
-            depth = 1,
-            isRoot = false,
-          ),
+          SyntaxParseExpect.Success(rfc6901 = "/foo", fragment = "#/foo", jsPath = "wrong", depth = 1, isRoot = false),
       )
 
     val result = SyntaxParseConformanceRunner.runFixture(fixture, ConformanceCapabilities.ALL)
@@ -78,23 +72,17 @@ val SyntaxParseCapabilitySuite by testSuite {
     result.shouldBeInstanceOf<ConformanceResult.Failed>()
   }
 
-  test("capability: dotNotation output mismatch does not yield Failed when capability absent") {
+  test("capability: jsPath output mismatch does not yield Failed when capability absent") {
     val fixture =
       SyntaxParseFixture(
         name = "test",
         input = "/foo",
         encoding = SyntaxEncoding.RFC6901,
         expect =
-          SyntaxParseExpect.Success(
-            rfc6901 = "/foo",
-            fragment = "#/foo",
-            dotNotation = "wrong",
-            depth = 1,
-            isRoot = false,
-          ),
+          SyntaxParseExpect.Success(rfc6901 = "/foo", fragment = "#/foo", jsPath = "wrong", depth = 1, isRoot = false),
       )
 
-    val result = SyntaxParseConformanceRunner.runFixture(fixture, noDotNotation)
+    val result = SyntaxParseConformanceRunner.runFixture(fixture, noJsPath)
 
     result.shouldNotBeInstanceOf<ConformanceResult.Failed>()
   }

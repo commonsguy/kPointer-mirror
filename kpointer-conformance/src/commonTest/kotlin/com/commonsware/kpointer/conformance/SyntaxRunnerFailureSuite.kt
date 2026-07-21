@@ -66,20 +66,14 @@ val SyntaxRunnerFailureSuite by testSuite {
     result.shouldBeInstanceOf<ConformanceResult.Failed>()
   }
 
-  test("syntaxParse: dotNotation mismatch yields Failed") {
+  test("syntaxParse: jsPath mismatch yields Failed") {
     val fixture =
       SyntaxParseFixture(
         name = "test",
         input = "/foo",
         encoding = SyntaxEncoding.RFC6901,
         expect =
-          SyntaxParseExpect.Success(
-            rfc6901 = "/foo",
-            fragment = "#/foo",
-            dotNotation = "wrong",
-            depth = 1,
-            isRoot = false,
-          ),
+          SyntaxParseExpect.Success(rfc6901 = "/foo", fragment = "#/foo", jsPath = "wrong", depth = 1, isRoot = false),
       )
 
     val result = SyntaxParseConformanceRunner.runFixture(fixture)

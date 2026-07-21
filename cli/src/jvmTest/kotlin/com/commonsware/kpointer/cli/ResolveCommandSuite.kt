@@ -134,13 +134,13 @@ val ResolveCommandSuite by testSuite {
 
   // outcome: error (KPointerException)
 
-  test("error: malformed dot-notation pointer writes KP error code to stderr and exits 2") {
+  test("error: malformed JavaScript access path pointer writes KP error code to stderr and exits 2") {
     val dir = Files.createTempDirectory("kpointer-resolve-test")
     val file = dir.resolve("doc.json")
 
     file.writeText("""{"a":"hello"}""")
 
-    val result = KPointerCommand().test(listOf("resolve", "a..b", "--document", file.toString()))
+    val result = KPointerCommand().test(listOf("resolve", "foo[0", "--document", file.toString()))
 
     result.statusCode shouldBe 2
     result.stderr shouldContain "KP-1004"
@@ -242,7 +242,7 @@ val ResolveCommandSuite by testSuite {
 
     file.writeText("""{"a":"hello"}""")
 
-    val result = KPointerCommand().test(listOf("resolve", "--json", "a..b", "--document", file.toString()))
+    val result = KPointerCommand().test(listOf("resolve", "--json", "foo[0", "--document", file.toString()))
 
     result.statusCode shouldBe 2
     result.stdout shouldContain """"outcome":"error""""

@@ -58,7 +58,7 @@ internal class ResolveCommand : CliktCommand(name = "resolve") {
 
   private val pointer: String by
     argument(name = "POINTER")
-      .help("JSON Pointer (RFC 6901), URI fragment, or dot-notation path to resolve against the document.")
+      .help("JSON Pointer (RFC 6901), URI fragment, or JavaScript access path to resolve against the document.")
 
   private val document: Path? by
     option("--document", "-d", metavar = "FILE")

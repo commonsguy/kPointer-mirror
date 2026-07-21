@@ -13,8 +13,8 @@ core code path.
 ## Documentation
 
 Full documentation for the conformance suite — including the fixture schemas, error-kind catalogue,
-element type system, relative-pointer grammar, dot-notation rules, and guidance for writing a
-runner — is at:
+element type system, relative-pointer grammar, JavaScript access path rules, and guidance for
+writing a runner — is at:
 
 **[kpointer.commonsware.com/porting/](https://kpointer.commonsware.com/porting/)**
 
@@ -34,7 +34,8 @@ conformance/
   error-codes.schema.json
   full-report.schema.json # Schema for the kpointer CLI's `--full-report` JSON output
   syntax/
-    parsing.json          # RFC 6901 parsing, fragment, dot-notation, auto-dispatch
+    parsing.json          # RFC 6901 parsing, fragment, JavaScript access path, auto-dispatch
+    js-access-path.json   # Dedicated JavaScript access path corpus (dot, bracket, escaping)
     relative-apply.json   # Applying a relative pointer string to an absolute pointer
     relative-compute.json # Computing the relative pointer string between two absolute pointers
   algorithm/

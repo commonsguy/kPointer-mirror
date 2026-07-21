@@ -52,11 +52,12 @@ public class FragmentMissingHash(message: String) : KPointerException(message)
 public class FragmentMalformedPercentEncoding(message: String) : KPointerException(message)
 
 /**
- * A dot-notation pointer string produced an empty segment (a trailing dot, consecutive dots, or leading double dots).
+ * A JavaScript access path string was syntactically malformed: an unterminated bracket or quote, an empty bracket, a
+ * dangling backslash, junk after a closing quote, or an empty/leading/trailing/double-dot segment.
  *
  * @param message A human-readable description of the failure.
  */
-public class DotEmptySegment(message: String) : KPointerException(message)
+public class JsAccessPathMalformed(message: String) : KPointerException(message)
 
 /**
  * A JSON Pointer segment contained a `~` not immediately followed by `0` or `1` (including a trailing `~`), an invalid

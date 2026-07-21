@@ -27,7 +27,7 @@ Each `PATH` may be a JSON fixture file or a directory; directories are searched 
 
 | Option | Description |
 |--------|-------------|
-| `--no-dot-notation` | Declare no support for dot-notation. Cases tagged `requiresCapability: dotNotation` are skipped rather than run. See [Capabilities](porting/capabilities.md). |
+| `--no-js-path` | Declare no support for the JavaScript access path. Cases tagged `requiresCapability: jsPath` are skipped rather than run. See [Capabilities](porting/capabilities.md). |
 | `--full-report[=PATH]` | Emit a machine-readable JSON report. Omit `=PATH` to write to stdout; supply `=PATH` to write to a file. Suppresses human-readable output. |
 | `--help` | Show help and exit. |
 
@@ -149,7 +149,7 @@ kpointer resolve [OPTIONS] POINTER
 ```
 
 `POINTER` is a JSON Pointer (RFC 6901 slash-notation), a URI fragment (`#/foo`), or a
-dot-notation path (`.foo.bar`). The document is read from `--document FILE` or from stdin.
+JavaScript access path (`foo.bar`). The document is read from `--document FILE` or from stdin.
 
 #### Options
 

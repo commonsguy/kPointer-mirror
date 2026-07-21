@@ -40,7 +40,7 @@ private val PASSING_FIXTURE_JSON =
           "type": "success",
           "rfc6901": "",
           "fragment": "#",
-          "dotNotation": ".",
+          "jsPath": "",
           "depth": 0,
           "isRoot": true
         }
@@ -64,7 +64,7 @@ private val FAILING_FIXTURE_JSON =
           "type": "success",
           "rfc6901": "/bar",
           "fragment": "#/foo",
-          "dotNotation": "foo",
+          "jsPath": "foo",
           "depth": 1,
           "isRoot": false
         }

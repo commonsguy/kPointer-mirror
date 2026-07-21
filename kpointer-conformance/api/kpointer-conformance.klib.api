@@ -53,8 +53,8 @@ sealed interface com.commonsware.kpointer.conformance/ConformanceResult { // com
 final class com.commonsware.kpointer.conformance/ConformanceCapabilities { // com.commonsware.kpointer.conformance/ConformanceCapabilities|null[0]
     constructor <init>(kotlin/Boolean = ...) // com.commonsware.kpointer.conformance/ConformanceCapabilities.<init>|<init>(kotlin.Boolean){}[0]
 
-    final val dotNotation // com.commonsware.kpointer.conformance/ConformanceCapabilities.dotNotation|{}dotNotation[0]
-        final fun <get-dotNotation>(): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceCapabilities.dotNotation.<get-dotNotation>|<get-dotNotation>(){}[0]
+    final val jsPath // com.commonsware.kpointer.conformance/ConformanceCapabilities.jsPath|{}jsPath[0]
+        final fun <get-jsPath>(): kotlin/Boolean // com.commonsware.kpointer.conformance/ConformanceCapabilities.jsPath.<get-jsPath>|<get-jsPath>(){}[0]
 
     final object Companion { // com.commonsware.kpointer.conformance/ConformanceCapabilities.Companion|null[0]
         final val ALL // com.commonsware.kpointer.conformance/ConformanceCapabilities.Companion.ALL|{}ALL[0]

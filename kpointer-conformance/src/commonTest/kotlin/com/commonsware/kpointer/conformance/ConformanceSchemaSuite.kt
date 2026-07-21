@@ -53,6 +53,7 @@ val ConformanceSchemaSuite by testSuite {
       Case("algorithm", "mutate"),
       Case("algorithm", "resolve"),
       Case("syntax", "parsing"),
+      Case("syntax", "js-access-path"),
       Case("syntax", "relative-apply"),
       Case("syntax", "relative-compute"),
     )
@@ -80,6 +81,7 @@ val ConformanceSchemaSuite by testSuite {
       Case("algorithm", "mutate"),
       Case("algorithm", "resolve"),
       Case("syntax", "parsing"),
+      Case("syntax", "js-access-path"),
       Case("syntax", "relative-apply"),
       Case("syntax", "relative-compute"),
     )

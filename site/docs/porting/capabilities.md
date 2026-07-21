@@ -10,7 +10,7 @@ automatically.
 
 | Capability | Meaning |
 |------------|---------|
-| `dotNotation` | Supports kPointer's dot-notation extension — parsing dot-notation input strings and producing dot-notation output |
+| `jsPath` | Supports kPointer's JavaScript access path extension — parsing jsPath input strings and producing jsPath output |
 
 ## The `requiresCapability` fixture field
 
@@ -18,10 +18,10 @@ Any case in any fixture file may carry a top-level `requiresCapability` field:
 
 ```json
 {
-  "name": "root-from-dot-notation",
-  "requiresCapability": "dotNotation",
-  "input": ".",
-  "encoding": "dotNotation",
+  "name": "root-from-js-path",
+  "requiresCapability": "jsPath",
+  "input": "",
+  "encoding": "jsPath",
   "expect": { … }
 }
 ```
@@ -38,11 +38,11 @@ check:
 
 | Field | Capability | Fixture |
 |-------|------------|---------|
-| `dotNotation` | `dotNotation` | `syntax/parsing` success expectations |
+| `jsPath` | `jsPath` | `syntax/parsing` success expectations |
 
-This lets a runner that supports RFC 6901 and fragment encodings — but not dot-notation — run the
-full parsing suite and verify all normative fields, skipping only the advisory `dotNotation` output
-check.
+This lets a runner that supports RFC 6901 and fragment encodings — but not the JavaScript access
+path — run the full parsing suite and verify all normative fields, skipping only the advisory
+`jsPath` output check.
 
 ## Using the Kotlin reference implementation
 
@@ -53,11 +53,11 @@ check.
 // Declare support for all optional features (the default)
 val capabilities = ConformanceCapabilities.ALL
 
-// Declare no support for dot-notation
-val noDotNotation = ConformanceCapabilities(dotNotation = false)
+// Declare no support for the JavaScript access path
+val noJsPath = ConformanceCapabilities(jsPath = false)
 
 // Dispatch with a capabilities object
-val result = ConformanceDispatcher.dispatch(fixtureJson, noDotNotation)
+val result = ConformanceDispatcher.dispatch(fixtureJson, noJsPath)
 ```
 
 Cases tagged with an unmet `requiresCapability` are returned as `ConformanceResult.Skipped`.
@@ -69,7 +69,7 @@ the full option list, output format, and exit codes. The capability-relevant fla
 
 | Flag | Effect |
 |------|--------|
-| `--no-dot-notation` | Cases that require `dotNotation` are skipped; the summary reports the skipped count. |
+| `--no-js-path` | Cases that require `jsPath` are skipped; the summary reports the skipped count. |
 
 ## Implementing capability gating in a custom runner
 
@@ -79,5 +79,5 @@ If you are writing a runner in another language, add capability gating in your f
 2. Before running a case, check whether it has a `requiresCapability` field.
 3. If it does and you have not declared that capability, record the case as **skipped** and move
    on — do not run it, and do not count it as a pass or a failure.
-4. For cases you do run, suppress any advisory output-field checks (such as the `dotNotation`
+4. For cases you do run, suppress any advisory output-field checks (such as the `jsPath`
    field) when the corresponding capability is absent.

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kpointer.commonsware.com/conformance/syntax/js-access-path.schema.json",
+  "title": "syntax/js-access-path conformance fixtures",
+  "description": "Versioned suite of JavaScript access path (jsPath) parsing test cases for kPointer, sampled from the vega-util splitAccessPath oracle and Vega-Lite field-accessor usage.",
+  "type": "object",
+  "required": ["schema", "version", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "https://kpointer.commonsware.com/conformance/syntax/js-access-path.schema.json",
+      "description": "Schema identifier for dispatcher routing."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Conformance suite format version (semver)."
+    },
+    "cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fixture" },
+      "description": "Ordered list of test cases."
+    }
+  },
+  "$defs": {
+    "fixture": {
+      "type": "object",
+      "required": ["name", "input", "encoding", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Unique kebab-case identifier."
+        },
+        "description": { "type": "string" },
+        "requiresCapability": {
+          "type": "string",
+          "enum": ["jsPath"],
+          "description": "The capability a runner must declare to be accountable for this case; absent means the case is mandatory for all runners."
+        },
+        "input": {
+          "type": "string",
+          "description": "The pointer string to parse."
+        },
+        "encoding": {
+          "type": "string",
+          "enum": ["jsPath"],
+          "description": "The encoding used to interpret the input string. Always jsPath in this dedicated corpus."
+        },
+        "expect": {
+          "oneOf": [
+            { "$ref": "#/$defs/expect-success" },
+            { "$ref": "#/$defs/expect-error" }
+          ]
+        }
+      }
+    },
+    "expect-success": {
+      "type": "object",
+      "required": ["type", "rfc6901", "fragment", "jsPath", "depth", "isRoot"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "success" },
+        "rfc6901": {
+          "type": "string",
+          "description": "Expected result of KPointer.toString()."
+        },
+        "fragment": {
+          "type": "string",
+          "description": "Expected result of KPointer.toFragment()."
+        },
+        "jsPath": {
+          "type": "string",
+          "description": "Expected result of KPointer.toJsPath()."
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Expected KPointer.depth."
+        },
+        "isRoot": {
+          "type": "boolean",
+          "description": "Expected KPointer.isRoot."
+        }
+      }
+    },
+    "expect-error": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "error" },
+        "errorCode": {
+          "type": "string",
+          "pattern": "^KP-[0-9]{4}$",
+          "description": "Canonical error code; absent means accept any failure."
+        }
+      }
+    }
+  }
+}

@@ -46,7 +46,7 @@ one pulls in `kpointer-adapter` and `kpointer-core` transitively.
 <div class="grid cards" markdown>
 
 - :material-map-marker-path: **[Creating pointers](usage/pointers.md)** — build and manipulate
-  `KPointer` values from RFC 6901, fragment, and dot-notation strings.
+  `KPointer` values from RFC 6901, fragment, and JavaScript access path strings.
 - :material-file-tree: **[The document model](usage/document-model.md)** — understand
   `KpaStruct`, `KpaList`, and `KpaPrimitive`: how kPointer represents document nodes across all
   adapter families.

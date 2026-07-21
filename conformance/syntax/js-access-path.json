@@ -1,0 +1,375 @@
+{
+  "schema": "https://kpointer.commonsware.com/conformance/syntax/js-access-path.schema.json",
+  "version": "0.2.0",
+  "cases": [
+    {
+      "name": "oracle-bare-identifier",
+      "description": "vega-util splitAccessPath('foo') -> ['foo']. See https://vega.github.io/vega/docs/api/util/.",
+      "requiresCapability": "jsPath",
+      "input": "foo",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo",
+        "fragment": "#/foo",
+        "jsPath": "foo",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "oracle-dot-two-segments",
+      "description": "vega-util splitAccessPath('foo.bar') -> ['foo', 'bar']. See https://vega.github.io/vega/docs/api/util/.",
+      "requiresCapability": "jsPath",
+      "input": "foo.bar",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo/bar",
+        "fragment": "#/foo/bar",
+        "jsPath": "foo.bar",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "oracle-quoted-bracket-double",
+      "description": "vega-util splitAccessPath('foo[\"bar\"]') -> ['foo', 'bar']; canonical output prefers dot form since 'bar' is a safe identifier. See https://vega.github.io/vega/docs/api/util/.",
+      "requiresCapability": "jsPath",
+      "input": "foo[\"bar\"]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo/bar",
+        "fragment": "#/foo/bar",
+        "jsPath": "foo.bar",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "oracle-mixed-numeric",
+      "description": "vega-util splitAccessPath('foo[0].bar') -> ['foo', '0', 'bar']. See https://vega.github.io/vega/docs/api/util/.",
+      "requiresCapability": "jsPath",
+      "input": "foo[0].bar",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo/0/bar",
+        "fragment": "#/foo/0/bar",
+        "jsPath": "foo[0].bar",
+        "depth": 3,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "oracle-escaped-dot",
+      "description": "Vega-Lite field docs: a field literally named 'a.b' is written as 'a\\.b' so the dot is not treated as a nesting separator. See https://vega.github.io/vega-lite/docs/field.html.",
+      "requiresCapability": "jsPath",
+      "input": "a\\.b",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/a.b",
+        "fragment": "#/a.b",
+        "jsPath": "['a.b']",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "oracle-escaped-brackets",
+      "description": "Vega-Lite field docs: a field literally named 'a[0]' is written as 'a\\[0\\]' so the brackets are not treated as index access. See https://vega.github.io/vega-lite/docs/field.html.",
+      "requiresCapability": "jsPath",
+      "input": "a\\[0\\]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/a[0]",
+        "fragment": "#/a%5B0%5D",
+        "jsPath": "['a[0]']",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "root-empty-input",
+      "description": "The empty string is the root pointer in JavaScript access path notation.",
+      "requiresCapability": "jsPath",
+      "input": "",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "",
+        "fragment": "#",
+        "jsPath": "",
+        "depth": 0,
+        "isRoot": true
+      }
+    },
+    {
+      "name": "single-quoted-bracket",
+      "description": "A single-quoted bracket segment parses the same as a double-quoted one.",
+      "requiresCapability": "jsPath",
+      "input": "foo['bar']",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo/bar",
+        "fragment": "#/foo/bar",
+        "jsPath": "foo.bar",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "mixed-dot-and-bracket-complex",
+      "description": "A path mixing numeric and quoted brackets with dot segments.",
+      "requiresCapability": "jsPath",
+      "input": "foo[0].bar['baz']",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo/0/bar/baz",
+        "fragment": "#/foo/0/bar/baz",
+        "jsPath": "foo[0].bar.baz",
+        "depth": 4,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "leading-bracket-numeric",
+      "description": "A bracket may open the very first segment of a jsPath string; required for round-tripping toJsPath() output for a pointer whose first segment is numeric.",
+      "requiresCapability": "jsPath",
+      "input": "[0]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/0",
+        "fragment": "#/0",
+        "jsPath": "[0]",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "leading-bracket-quoted-empty",
+      "description": "A leading quoted bracket may hold the empty string; required for round-tripping toJsPath() output for a pointer whose only segment is empty.",
+      "requiresCapability": "jsPath",
+      "input": "['']",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/",
+        "fragment": "#/",
+        "jsPath": "['']",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "leading-bracket-double-quoted",
+      "description": "A leading double-quoted bracket opening the very first segment.",
+      "requiresCapability": "jsPath",
+      "input": "[\"x\"]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/x",
+        "fragment": "#/x",
+        "jsPath": "x",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "space-in-key-dot-form",
+      "description": "A space is not one of the characters the dot-form predicate treats as special, so a quoted-bracket input containing a space still canonicalizes to dot form.",
+      "requiresCapability": "jsPath",
+      "input": "foo['bar baz']",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/foo/bar baz",
+        "fragment": "#/foo/bar%20baz",
+        "jsPath": "foo.bar baz",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "vl-nested-properties-name",
+      "description": "A representative Vega-Lite GeoJSON-style nested field accessor ('properties.name').",
+      "requiresCapability": "jsPath",
+      "input": "properties.name",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/properties/name",
+        "fragment": "#/properties/name",
+        "jsPath": "properties.name",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "vl-nested-properties-density",
+      "description": "A representative Vega-Lite GeoJSON-style nested field accessor ('properties.density').",
+      "requiresCapability": "jsPath",
+      "input": "properties.density",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/properties/density",
+        "fragment": "#/properties/density",
+        "jsPath": "properties.density",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "vl-snake-case-field",
+      "description": "A representative Vega-Lite dataset field name using underscores and mixed case ('IMDB_Rating').",
+      "requiresCapability": "jsPath",
+      "input": "IMDB_Rating",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/IMDB_Rating",
+        "fragment": "#/IMDB_Rating",
+        "jsPath": "IMDB_Rating",
+        "depth": 1,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "vl-mixed-array-field",
+      "description": "A representative field accessor into an array-valued nested property ('annotations[0].text').",
+      "requiresCapability": "jsPath",
+      "input": "annotations[0].text",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/annotations/0/text",
+        "fragment": "#/annotations/0/text",
+        "jsPath": "annotations[0].text",
+        "depth": 3,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "vl-field-with-literal-dot-quoted",
+      "description": "A representative field name that itself contains a literal dot, written with quoted-bracket escaping rather than backslash escaping.",
+      "requiresCapability": "jsPath",
+      "input": "data['weird.key']",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "success",
+        "rfc6901": "/data/weird.key",
+        "fragment": "#/data/weird.key",
+        "jsPath": "data['weird.key']",
+        "depth": 2,
+        "isRoot": false
+      }
+    },
+    {
+      "name": "empty-bracket-negative",
+      "description": "An empty bracket has no numeric or quoted content and must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo[]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "unterminated-bracket-negative",
+      "description": "A numeric bracket missing its closing ']' must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo[0",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "unterminated-quote-negative",
+      "description": "A quoted bracket missing its closing quote must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo['bar",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "dangling-backslash-negative",
+      "description": "A trailing backslash with nothing to escape must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo\\",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "leading-dot-negative",
+      "description": "A leading dot implies an empty first segment and must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": ".foo",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "trailing-dot-negative",
+      "description": "A trailing dot implies an empty final segment and must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo.",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "double-dot-negative",
+      "description": "Two consecutive dots imply an empty middle segment and must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo..bar",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "junk-after-quote-negative",
+      "description": "Content after a quoted bracket's closing quote but before ']' must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo['a'x]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    },
+    {
+      "name": "malformed-bracket-content-negative",
+      "description": "Unquoted, non-digit bracket content is neither a numeric nor a quoted bracket and must be rejected.",
+      "requiresCapability": "jsPath",
+      "input": "foo[bar]",
+      "encoding": "jsPath",
+      "expect": {
+        "type": "error",
+        "errorCode": "KP-1004"
+      }
+    }
+  ]
+}

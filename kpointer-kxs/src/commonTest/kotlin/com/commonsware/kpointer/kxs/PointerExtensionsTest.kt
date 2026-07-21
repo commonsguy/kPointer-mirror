@@ -177,6 +177,18 @@ val PointerExtensionsSuite by testSuite {
     }
   }
 
+  testSuite("KPointer.fromJsPath resolution") {
+    test("bare identifier resolves the same as the equivalent RFC 6901 pointer") {
+      sampleObject[KPointer.fromJsPath("name")] shouldBe sampleObject[KPointer.from("/name")]
+    }
+    test("dot-separated path resolves the same as the equivalent RFC 6901 pointer") {
+      sampleObject[KPointer.fromJsPath("address.city")] shouldBe sampleObject[KPointer.from("/address/city")]
+    }
+    test("numeric bracket index resolves the same as the equivalent RFC 6901 pointer") {
+      sampleObject[KPointer.fromJsPath("tags[1]")] shouldBe sampleObject[KPointer.from("/tags/1")]
+    }
+  }
+
   testSuite("JsonObject.mutate") {
     test("returns a JsonObject (concrete type preserved)") {
       val result = buildJsonObject { put("a", 1) }.mutate { "/a" to 2 }

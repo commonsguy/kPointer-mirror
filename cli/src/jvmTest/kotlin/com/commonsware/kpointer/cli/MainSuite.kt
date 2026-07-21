@@ -39,7 +39,7 @@ val MainSuite by testSuite {
               "type": "success",
               "rfc6901": "",
               "fragment": "#",
-              "dotNotation": ".",
+              "jsPath": "",
               "depth": 0,
               "isRoot": true
             }

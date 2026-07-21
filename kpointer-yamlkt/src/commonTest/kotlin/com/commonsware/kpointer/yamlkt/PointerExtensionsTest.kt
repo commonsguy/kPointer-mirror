@@ -176,6 +176,19 @@ val PointerExtensionsSuite by testSuite {
     }
   }
 
+  testSuite("KPointer.fromJsPath resolution") {
+    test("bare identifier resolves the same as the equivalent RFC 6901 pointer") {
+      sampleMap.elementAt(KPointer.fromJsPath("name")) shouldBe sampleMap.elementAt(KPointer.from("/name"))
+    }
+    test("dot-separated path resolves the same as the equivalent RFC 6901 pointer") {
+      sampleMap.elementAt(KPointer.fromJsPath("address.city")) shouldBe
+        sampleMap.elementAt(KPointer.from("/address/city"))
+    }
+    test("numeric bracket index resolves the same as the equivalent RFC 6901 pointer") {
+      sampleMap.elementAt(KPointer.fromJsPath("tags[1]")) shouldBe sampleMap.elementAt(KPointer.from("/tags/1"))
+    }
+  }
+
   testSuite("YamlMap.mutate") {
     test("returns a YamlMap (concrete type preserved)") {
       val result =

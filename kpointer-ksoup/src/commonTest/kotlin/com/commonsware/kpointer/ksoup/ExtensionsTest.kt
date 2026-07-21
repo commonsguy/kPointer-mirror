@@ -40,6 +40,23 @@ val ExtensionsSuite by testSuite {
     }
   }
 
+  testSuite("KPointer.fromJsPath resolution") {
+    val doc = Ksoup.parseXml(xml)
+
+    test("dot-separated element path resolves the same as the equivalent RFC 6901 pointer") {
+      val viaJsPath = doc.elementAt(KPointer.fromJsPath("foo.bar")).shouldBeInstanceOf<KsoupElementAdapter>()
+      val viaRfc6901 = doc.elementAt(KPointer.from("/foo/bar")).shouldBeInstanceOf<KsoupElementAdapter>()
+
+      viaJsPath.backing shouldBe viaRfc6901.backing
+    }
+    test("dot-separated attribute path resolves the same as the equivalent RFC 6901 pointer") {
+      val viaJsPath = doc.elementAt(KPointer.fromJsPath("foo.bar.goo")).shouldBeInstanceOf<KsoupAttributeAdapter>()
+      val viaRfc6901 = doc.elementAt(KPointer.from("/foo/bar/goo")).shouldBeInstanceOf<KsoupAttributeAdapter>()
+
+      viaJsPath.backing shouldBe viaRfc6901.backing
+    }
+  }
+
   testSuite("contains") {
     val doc = Ksoup.parseXml(xml)
 

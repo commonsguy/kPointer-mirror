@@ -1,6 +1,6 @@
 {
   "schema": "https://kpointer.commonsware.com/conformance/error-codes.schema.json",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "code": "KP-1001",
@@ -24,7 +24,7 @@
       "code": "KP-1004",
       "layer": "parse",
       "normative": false,
-      "meaning": "Dot-notation input produced an empty segment; advisory, gated by the dotNotation capability"
+      "meaning": "JavaScript access path syntactically malformed; advisory, gated by the jsPath capability"
     },
     {
       "code": "KP-1005",

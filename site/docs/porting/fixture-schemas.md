@@ -16,7 +16,7 @@ Tests that a pointer string is parsed (or rejected) correctly.
     {
       "name": "unique-kebab-case-id",           // required
       "description": "Human-readable note.",    // optional
-      "requiresCapability": "dotNotation",      // optional — see Capabilities; absent = always run
+      "requiresCapability": "jsPath",           // optional — see Capabilities; absent = always run
       "input": "<pointer string>",              // required
       "encoding": "<encoding>",                 // required; see below
       "expect": { … }                           // required; see below
@@ -31,22 +31,48 @@ Tests that a pointer string is parsed (or rejected) correctly.
 |-------|---------|
 | `"rfc6901"` | Strict RFC 6901: empty string or a string starting with `/` |
 | `"fragment"` | RFC 6901 §6 URI fragment: must start with `#`; path portion is percent-decoded |
-| `"dotNotation"` | Dot-notation: segments separated by `.`; bare `.` (or all dots) is root |
-| `"auto"` | Auto-dispatch: `/` prefix → RFC 6901; `#` prefix → fragment; anything else → dot-notation |
+| `"jsPath"` | JavaScript access path: dot, `['…']`/`["…"]`, and `[N]` segments, with backslash escaping; empty string is root |
+| `"auto"` | Auto-dispatch: `/` prefix → RFC 6901; `#` prefix → fragment; anything else → jsPath |
 
 ### `expect` shapes
 
 ```jsonc
 // Parsing succeeded
 { "type": "success",
-  "rfc6901": "",      // normative — canonical RFC 6901 string
-  "fragment": "#",    // normative — URI fragment string
-  "dotNotation": ".", // advisory — requires the dotNotation capability; absent = skip
-  "depth": 0,         // normative — number of segments
-  "isRoot": true }    // normative — equivalent to depth == 0
+  "rfc6901": "",   // normative — canonical RFC 6901 string
+  "fragment": "#", // normative — URI fragment string
+  "jsPath": "",    // advisory — requires the jsPath capability; absent = skip
+  "depth": 0,      // normative — number of segments
+  "isRoot": true } // normative — equivalent to depth == 0
 
 // Parsing must fail; errorCode is optional — see Error Codes page
 { "type": "error", "errorCode": "KP-1001" }  // normative when present
+```
+
+---
+
+## `syntax/js-access-path.json`
+
+A dedicated, deeper corpus for the JavaScript access path notation — same shape as
+`syntax/parsing.json`'s cases, but `encoding`/`requiresCapability` are always `"jsPath"`. Sampled
+from the vega-util `splitAccessPath` oracle vectors and representative real-world Vega-Lite
+field-accessor strings; see [JavaScript access path rules](#javascript-access-path-rules-advisory)
+below.
+
+```jsonc
+{
+  "version": "0.2.0",
+  "cases": [
+    {
+      "name": "unique-kebab-case-id",             // required
+      "description": "Human-readable note, often citing a source URL.", // optional
+      "requiresCapability": "jsPath",              // always present
+      "input": "<jsPath string>",                  // required
+      "encoding": "jsPath",                        // always present
+      "expect": { … }                              // required; same shape as syntax/parsing.json
+    }
+  ]
+}
 ```
 
 ---
@@ -229,15 +255,24 @@ Rules:
 
 ---
 
-## Dot-notation rules (advisory)
+## JavaScript access path rules (advisory)
 
-Dot-notation is a kPointer extension, not defined in any RFC. Runners that do not support it should
-declare the `dotNotation` capability absent; the dispatch layer then skips dot-notation cases and
-suppresses the `dotNotation` output field check automatically. See [Capabilities](capabilities.md).
+The JavaScript access path is a kPointer extension, not defined in any RFC — the static
+member-access subset of JavaScript used by tools like Vega-Lite's `encoding.*.field` accessors.
+Runners that do not support it should declare the `jsPath` capability absent; the dispatch layer
+then skips jsPath cases and suppresses the `jsPath` output field check automatically. See
+[Capabilities](capabilities.md).
 
-- `.` (a bare dot, or any string composed entirely of dots) → root pointer.
+- `""` (empty input) → root pointer.
 - `"foo"` → one segment `["foo"]`.
 - `"foo.bar"` → two segments `["foo", "bar"]`.
-- A leading `.` is stripped: `".foo"` → `["foo"]` (same as `"foo"`).
-- Empty segments — trailing dot (`"foo."`), consecutive dots (`"foo..bar"`) — are **rejected**.
-- Segments may not contain a literal `.` character; there is no escape mechanism for it.
+- `"foo[0]"` → two segments `["foo", "0"]` — the bracket is **structural**, not a literal key.
+- `"foo['bar']"` / `"foo[\"bar\"]"` → a quoted-bracket segment holds any literal string, including
+  one containing `.`, `[`, or `]`.
+- Backslash escaping inside a dot segment: `\.`, `\[`, `\]` produce a literal `.`, `[`, `]` in the
+  current segment (e.g. `"a\\.b"` → one segment `["a.b"]`).
+- Empty segments — a leading `.` (`".foo"`), trailing dot (`"foo."`), consecutive dots
+  (`"foo..bar"`) — are **rejected**.
+- Malformed brackets/quotes — unterminated bracket (`"foo[0"`), unterminated quote
+  (`"foo['bar"`), empty bracket (`"foo[]"`), a dangling backslash (`"foo\\"`), or junk after a
+  closing quote (`"foo['a'x"`) — are **rejected**, all with `errorCode` `"KP-1004"`.

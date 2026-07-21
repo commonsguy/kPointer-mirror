@@ -32,6 +32,10 @@ private fun syntaxCases(name: String) =
 internal fun loadSyntaxParseFixtures(): List<SyntaxParseFixture> =
   fixtureJson.decodeFromJsonElement(syntaxCases("parsing"))
 
+/** Loads the `syntax/js-access-path` conformance fixtures embedded by the `generateConformanceFixtures` build task. */
+internal fun loadJsAccessPathFixtures(): List<SyntaxParseFixture> =
+  fixtureJson.decodeFromJsonElement(syntaxCases("js-access-path"))
+
 /**
  * Loads the `syntax/relative-compute` conformance fixtures embedded by the `generateConformanceFixtures` build task.
  */

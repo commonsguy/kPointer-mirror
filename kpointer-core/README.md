@@ -56,15 +56,15 @@ instances.
 
 ```kotlin
 // Encoding-specific factories
-val a = KPointer.fromJsonPointer("/foo/bar")   // strict RFC 6901
+val a = KPointer.fromKPointer("/foo/bar")      // strict RFC 6901
 val b = KPointer.fromFragment("#/foo/bar")     // RFC 6901 §6 URI fragment
-val c = KPointer.fromDotNotation("foo.bar")    // Mustache-style dot notation
+val c = KPointer.fromJsPath("foo.bar")         // JavaScript access path
 
 // Convenience: from() dispatches by prefix
-//   "/..." -> fromJsonPointer
+//   "/..." -> fromKPointer
 //   "#..." -> fromFragment
-//   otherwise -> fromDotNotation (including the empty string)
-val pointer = KPointer.from("/foo/bar")        // equivalent to fromJsonPointer
+//   otherwise -> fromJsPath (including the empty string)
+val pointer = KPointer.from("/foo/bar")        // equivalent to fromKPointer
 
 // The root pointer (represents the whole document)
 val root = KPointer.ROOT
@@ -141,33 +141,40 @@ val rt = KPointer.fromFragment(original.toFragment())
 println(rt == original) // true
 ```
 
-### Dot Notation
+### JavaScript Access Path
 
-In addition to RFC 6901 syntax, a `KPointer` can be created from and emitted as
-Mustache-style dot notation, where `.` separates segments. No escape mechanism is defined —
-segments containing `.` cannot be expressed in dot notation.
+In addition to RFC 6901 syntax, a `KPointer` can be created from and emitted as a JavaScript access
+path — the static member-access subset of JavaScript used by tools like Vega-Lite's
+`encoding.*.field` accessors: dot-separated segments, `['…']`/`["…"]` quoted-bracket segments,
+`[N]` numeric-bracket segments, and backslash escaping (`\.`, `\[`, `\]`) for a literal `.`, `[`, or
+`]` inside a dot segment. A bracket is structural: a numeric bracket segment array-indexes, and a
+quoted-bracket segment can hold any literal string, including one containing `.`.
 
 ```kotlin
-// Parse a dot-notation path
-val pointer = KPointer.fromDotNotation("foo.bar.baz")
+// Parse a JavaScript access path
+val pointer = KPointer.fromJsPath("foo.bar.baz")
 println(pointer)            // "/foo/bar/baz"
 
-// A leading '.' is ignored, so '.foo.bar' is identical to 'foo.bar'
-println(KPointer.fromDotNotation(".foo.bar"))  // "/foo/bar"
+// Brackets are structural, not literal
+println(KPointer.fromJsPath("foo[0].bar"))        // "/foo/0/bar"
+println(KPointer.fromJsPath("foo['a.b']"))        // one segment "a.b" under "foo"
 
-// Emit a pointer as dot notation
-val dot = KPointer.fromJsonPointer("/users/0/name").toDotNotation()
-println(dot)                // "users.0.name"
+// Emit a pointer as a JavaScript access path
+val jsPath = KPointer.fromKPointer("/users/0/name").toJsPath()
+println(jsPath)              // "users[0].name"
 
-// Empty input yields the root pointer; the root pointer emits as "."
-println(KPointer.fromDotNotation("").isRoot)   // true
-println(KPointer.ROOT.toDotNotation())         // "."
+// Empty input yields the root pointer; the root pointer emits as ""
+println(KPointer.fromJsPath("").isRoot)   // true
+println(KPointer.ROOT.toJsPath())         // ""
 ```
 
-Empty segments are rejected when parsing (`"foo."`, `"foo..bar"`, `"..foo"` all throw
-`IllegalArgumentException`). Segments containing `.` are rejected when emitting (since the
-result could not be parsed back). Unlike RFC 6901 syntax, `/` and `~` are **not** treated as
-special in dot notation — they appear in segments verbatim.
+`toJsPath()` is dot-preferred and lossless — it never throws: a numeric segment is emitted in
+bracket form (`[0]`); a segment safe to write as a bare dot identifier (non-empty, containing none
+of `.`, `[`, `]`, `'`, `"`, or `\`) is emitted as `.key`; any other segment is bracket-quoted
+(`['…']`), with `'` and `\` backslash-escaped. `fromJsPath(pointer.toJsPath()) == pointer` holds for
+every pointer, including `KPointer.ROOT`. A leading `.` is rejected (an empty first segment), and
+`foo.`, `foo..bar` are rejected the same way — but a leading bracket is allowed, since it is needed
+for round-tripping a pointer whose first segment is numeric or otherwise bracket-quoted.
 
 ### Relative JSON Pointers
 
@@ -205,8 +212,8 @@ val rel = a - b           // "1/baz"
 val roundtrip = a + rel   // RelativePointerResult.Pointer("/foo/baz") == Pointer(b)
 ```
 
-Attempting to parse a Relative JSON Pointer with `KPointer.fromJsonPointer()` or `fromFragment()` throws
-`IllegalArgumentException`. The convenience `from()` dispatcher routes such strings to `fromDotNotation()` instead.
+Attempting to parse a Relative JSON Pointer with `KPointer.fromKPointer()` or `fromFragment()` throws
+`IllegalArgumentException`. The convenience `from()` dispatcher routes such strings to `fromJsPath()` instead.
 
 ## Changelog
 

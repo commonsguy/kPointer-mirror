@@ -55,10 +55,8 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
       .path(mustExist = false)
       .multiple()
 
-  private val noDotNotation: Boolean by
-    option("--no-dot-notation")
-      .flag()
-      .help("Declare no support for dot-notation; dot-notation cases are skipped rather than tested.")
+  private val noJsPath: Boolean by
+    option("--no-js-path").flag().help("Declare no support for jsPath; jsPath cases are skipped rather than tested.")
 
   private val fullReport: String? by
     option("--full-report", metavar = "PATH")
@@ -72,7 +70,7 @@ internal class ConformanceCommand : CliktCommand(name = "conformance") {
   override fun run() {
     val inputs = paths.ifEmpty { listOf(defaultRoot) }
     val files = ConformancePathResolver.resolveJsonFiles(inputs)
-    val capabilities = ConformanceCapabilities(dotNotation = !noDotNotation)
+    val capabilities = ConformanceCapabilities(jsPath = !noJsPath)
     val manifestResult = ConformanceManifestChecker.validate(inputs)
     val manifestOk = manifestResult?.ok ?: true
     val outcome = runFixtures(files, capabilities)

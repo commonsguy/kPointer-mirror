@@ -32,7 +32,7 @@ public fun KPointerException.canonicalErrorCode(): String =
     is PointerMissingLeadingSlash -> "KP-1001"
     is FragmentMissingHash -> "KP-1002"
     is FragmentMalformedPercentEncoding -> "KP-1003"
-    is DotEmptySegment -> "KP-1004"
+    is JsAccessPathMalformed -> "KP-1004"
     is PointerInvalidTildeEscape -> "KP-1005"
     is RelativeMalformedSyntax -> "KP-2001"
     is RelativeLevelsExceedDepth -> "KP-2002"

@@ -38,7 +38,7 @@ private val PASSING_FIXTURE_JSON =
           "type": "success",
           "rfc6901": "",
           "fragment": "#",
-          "dotNotation": ".",
+          "jsPath": "",
           "depth": 0,
           "isRoot": true
         }
@@ -48,22 +48,22 @@ private val PASSING_FIXTURE_JSON =
   """
     .trimIndent()
 
-private val DOT_NOTATION_FIXTURE_JSON =
+private val JS_PATH_FIXTURE_JSON =
   """
   {
     "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
     "version": "0.1.0",
     "cases": [
       {
-        "name": "root-from-dot-notation",
-        "requiresCapability": "dotNotation",
-        "input": ".",
-        "encoding": "dotNotation",
+        "name": "root-from-js-path",
+        "requiresCapability": "jsPath",
+        "input": "",
+        "encoding": "jsPath",
         "expect": {
           "type": "success",
           "rfc6901": "",
           "fragment": "#",
-          "dotNotation": ".",
+          "jsPath": "",
           "depth": 0,
           "isRoot": true
         }
@@ -87,21 +87,21 @@ private val FAILING_WITH_SKIP_FIXTURE_JSON =
           "type": "success",
           "rfc6901": "/bar",
           "fragment": "#/foo",
-          "dotNotation": "foo",
+          "jsPath": "foo",
           "depth": 1,
           "isRoot": false
         }
       },
       {
-        "name": "root-from-dot-notation",
-        "requiresCapability": "dotNotation",
-        "input": ".",
-        "encoding": "dotNotation",
+        "name": "root-from-js-path",
+        "requiresCapability": "jsPath",
+        "input": "",
+        "encoding": "jsPath",
         "expect": {
           "type": "success",
           "rfc6901": "",
           "fragment": "#",
-          "dotNotation": ".",
+          "jsPath": "",
           "depth": 0,
           "isRoot": true
         }
@@ -125,7 +125,7 @@ private val FAILING_FIXTURE_JSON =
           "type": "success",
           "rfc6901": "/bar",
           "fragment": "#/foo",
-          "dotNotation": "foo",
+          "jsPath": "foo",
           "depth": 1,
           "isRoot": false
         }
@@ -196,39 +196,39 @@ val ConformanceCommandSuite by testSuite {
     result.statusCode shouldBe 1
   }
 
-  test("--no-dot-notation skips dot-notation cases and exits 0") {
+  test("--no-js-path skips jsPath cases and exits 0") {
     val dir = Files.createTempDirectory("kpointer-test")
     val file = dir.resolve("fixture.json")
 
-    file.writeText(DOT_NOTATION_FIXTURE_JSON)
+    file.writeText(JS_PATH_FIXTURE_JSON)
 
-    val result = KPointerCommand().test(listOf("conformance", "--no-dot-notation", file.toString()))
+    val result = KPointerCommand().test(listOf("conformance", "--no-js-path", file.toString()))
 
     result.statusCode shouldBe 0
     result.stdout shouldContain "skipped"
     dir.toFile().deleteRecursively()
   }
 
-  test("--no-dot-notation skipped count appears in full-report summary") {
+  test("--no-js-path skipped count appears in full-report summary") {
     val dir = Files.createTempDirectory("kpointer-test")
     val file = dir.resolve("fixture.json")
 
-    file.writeText(DOT_NOTATION_FIXTURE_JSON)
+    file.writeText(JS_PATH_FIXTURE_JSON)
 
-    val result = KPointerCommand().test(listOf("conformance", "--no-dot-notation", "--full-report", file.toString()))
+    val result = KPointerCommand().test(listOf("conformance", "--no-js-path", "--full-report", file.toString()))
 
     result.statusCode shouldBe 0
     result.stdout shouldContain "\"skipped\": 1"
     dir.toFile().deleteRecursively()
   }
 
-  test("failing run with --no-dot-notation shows skipped count in error summary") {
+  test("failing run with --no-js-path shows skipped count in error summary") {
     val dir = Files.createTempDirectory("kpointer-test")
     val file = dir.resolve("fixture.json")
 
     file.writeText(FAILING_WITH_SKIP_FIXTURE_JSON)
 
-    val result = KPointerCommand().test(listOf("conformance", "--no-dot-notation", file.toString()))
+    val result = KPointerCommand().test(listOf("conformance", "--no-js-path", file.toString()))
 
     result.statusCode shouldBe 1
     result.stderr shouldContain "skipped"

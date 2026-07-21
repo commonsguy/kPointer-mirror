@@ -21,6 +21,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 private const val SCHEMA_PARSING = "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json"
+private const val SCHEMA_JS_ACCESS_PATH =
+  "https://kpointer.commonsware.com/conformance/syntax/js-access-path.schema.json"
 private const val SCHEMA_RELATIVE_APPLY =
   "https://kpointer.commonsware.com/conformance/syntax/relative-apply.schema.json"
 private const val SCHEMA_RELATIVE_COMPUTE =
@@ -63,7 +65,8 @@ public object ConformanceDispatcher {
 
     val cases =
       when (schema) {
-        SCHEMA_PARSING ->
+        SCHEMA_PARSING,
+        SCHEMA_JS_ACCESS_PATH ->
           SyntaxParseConformanceRunner.parseFixtures(json).map {
             SyntaxParseConformanceRunner.runFixture(it, capabilities)
           }

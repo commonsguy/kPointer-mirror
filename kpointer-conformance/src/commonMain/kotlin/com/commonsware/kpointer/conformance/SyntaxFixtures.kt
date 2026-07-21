@@ -49,10 +49,10 @@ internal enum class SyntaxEncoding {
   /** URI fragment format: a string starting with `#`, percent-encoded per RFC 6901 §6. */
   @SerialName("fragment") FRAGMENT,
 
-  /** Mustache-style dot-notation format: segments separated by `.`. */
-  @SerialName("dotNotation") DOT_NOTATION,
+  /** JavaScript access path format: dot, quoted-bracket, and numeric-bracket segments. */
+  @SerialName("jsPath") JS_PATH,
 
-  /** Auto-dispatch: delegates to RFC 6901, fragment, or dot notation based on the prefix. */
+  /** Auto-dispatch: delegates to RFC 6901, fragment, or JavaScript access path based on the prefix. */
   @SerialName("auto") AUTO,
 }
 
@@ -64,8 +64,7 @@ internal sealed interface SyntaxParseExpect {
    *
    * @property rfc6901 The expected result of [com.commonsware.kpointer.KPointer.toString].
    * @property fragment The expected result of [com.commonsware.kpointer.KPointer.toFragment].
-   * @property dotNotation The expected result of [com.commonsware.kpointer.KPointer.toDotNotation], or `null` to skip
-   *   this check.
+   * @property jsPath The expected result of [com.commonsware.kpointer.KPointer.toJsPath], or `null` to skip this check.
    * @property depth The expected [com.commonsware.kpointer.KPointer.depth].
    * @property isRoot The expected [com.commonsware.kpointer.KPointer.isRoot].
    */
@@ -74,7 +73,7 @@ internal sealed interface SyntaxParseExpect {
   class Success(
     val rfc6901: String,
     val fragment: String,
-    val dotNotation: String? = null,
+    val jsPath: String? = null,
     val depth: Int,
     val isRoot: Boolean,
   ) : SyntaxParseExpect

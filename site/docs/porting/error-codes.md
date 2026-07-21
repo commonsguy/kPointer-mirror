@@ -21,7 +21,7 @@ fails the build instead of passing schema validation silently.
 | `KP-1001` | parse | ✅ | RFC 6901 string did not start with `/` |
 | `KP-1002` | parse | ✅ | Fragment string did not start with `#` |
 | `KP-1003` | parse | ✅ | Truncated or invalid `%XX` in a fragment |
-| `KP-1004` | parse | ⚠️ advisory | Dot-notation produced an empty segment; requires the `dotNotation` capability — see [Capabilities](capabilities.md) |
+| `KP-1004` | parse | ⚠️ advisory | JavaScript access path syntactically malformed; requires the `jsPath` capability — see [Capabilities](capabilities.md) |
 | `KP-1005` | parse | ✅ | `~` not immediately followed by `0` or `1` (including a trailing `~`) — an invalid RFC 6901 escape sequence |
 | `KP-2001` | relative | ✅ | Relative pointer syntactically malformed (empty, no leading digit, leading zero, bad adjustment, trailing junk) |
 | `KP-2002` | relative | ✅ | Requested more levels up than the base depth |
@@ -47,7 +47,8 @@ fails the build instead of passing schema validation silently.
 
 Codes are grouped by the layer of the pointer stack where the failure occurs:
 
-- **parse** (KP-1xxx) — raised while parsing a pointer string (RFC 6901, fragment, or dot-notation).
+- **parse** (KP-1xxx) — raised while parsing a pointer string (RFC 6901, fragment, or JavaScript
+  access path).
 - **relative** (KP-2xxx) — raised while applying a relative pointer to an absolute base.
 - **resolve** (KP-3xxx) — raised while resolving an absolute pointer against a document.
 - **mutate** (KP-4xxx) — raised while applying a set or remove mutation to a document.
@@ -65,5 +66,5 @@ conformance-fixture boundary. The typical pattern is:
 
 When `errorCode` is `null`, skip the comparison and accept any failure. Advisory codes such as
 `KP-1004` are handled through the [Capabilities](capabilities.md) mechanism: when a runner does
-not declare the `dotNotation` capability, cases that require it are skipped entirely rather than
+not declare the `jsPath` capability, cases that require it are skipped entirely rather than
 run with a relaxed assertion.

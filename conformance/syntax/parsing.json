@@ -1,6 +1,6 @@
 {
   "schema": "https://kpointer.commonsware.com/conformance/syntax/parsing.schema.json",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "name": "root-from-rfc6901",
@@ -11,7 +11,7 @@
         "type": "success",
         "rfc6901": "",
         "fragment": "#",
-        "dotNotation": ".",
+        "jsPath": "",
         "depth": 0,
         "isRoot": true
       }
@@ -25,7 +25,7 @@
         "type": "success",
         "rfc6901": "/foo",
         "fragment": "#/foo",
-        "dotNotation": "foo",
+        "jsPath": "foo",
         "depth": 1,
         "isRoot": false
       }
@@ -39,7 +39,7 @@
         "type": "success",
         "rfc6901": "/foo/bar",
         "fragment": "#/foo/bar",
-        "dotNotation": "foo.bar",
+        "jsPath": "foo.bar",
         "depth": 2,
         "isRoot": false
       }
@@ -118,7 +118,7 @@
         "type": "success",
         "rfc6901": "",
         "fragment": "#",
-        "dotNotation": ".",
+        "jsPath": "",
         "depth": 0,
         "isRoot": true
       }
@@ -132,7 +132,7 @@
         "type": "success",
         "rfc6901": "/foo",
         "fragment": "#/foo",
-        "dotNotation": "foo",
+        "jsPath": "foo",
         "depth": 1,
         "isRoot": false
       }
@@ -164,46 +164,46 @@
       }
     },
     {
-      "name": "root-from-dot-notation",
-      "description": "A bare dot string is the root pointer in dot notation.",
-      "requiresCapability": "dotNotation",
-      "input": ".",
-      "encoding": "dotNotation",
+      "name": "root-from-js-path",
+      "description": "The empty string is the root pointer in JavaScript access path notation.",
+      "requiresCapability": "jsPath",
+      "input": "",
+      "encoding": "jsPath",
       "expect": {
         "type": "success",
         "rfc6901": "",
         "fragment": "#",
-        "dotNotation": ".",
+        "jsPath": "",
         "depth": 0,
         "isRoot": true
       }
     },
     {
-      "name": "simple-key-from-dot-notation",
-      "description": "A single identifier is a one-segment pointer in dot notation.",
-      "requiresCapability": "dotNotation",
+      "name": "simple-key-from-js-path",
+      "description": "A single identifier is a one-segment pointer in JavaScript access path notation.",
+      "requiresCapability": "jsPath",
       "input": "foo",
-      "encoding": "dotNotation",
+      "encoding": "jsPath",
       "expect": {
         "type": "success",
         "rfc6901": "/foo",
         "fragment": "#/foo",
-        "dotNotation": "foo",
+        "jsPath": "foo",
         "depth": 1,
         "isRoot": false
       }
     },
     {
-      "name": "two-segments-from-dot-notation",
+      "name": "two-segments-from-js-path",
       "description": "Dot-separated identifiers become a two-segment pointer.",
-      "requiresCapability": "dotNotation",
+      "requiresCapability": "jsPath",
       "input": "foo.bar",
-      "encoding": "dotNotation",
+      "encoding": "jsPath",
       "expect": {
         "type": "success",
         "rfc6901": "/foo/bar",
         "fragment": "#/foo/bar",
-        "dotNotation": "foo.bar",
+        "jsPath": "foo.bar",
         "depth": 2,
         "isRoot": false
       }
@@ -217,7 +217,7 @@
         "type": "success",
         "rfc6901": "/x",
         "fragment": "#/x",
-        "dotNotation": "x",
+        "jsPath": "x",
         "depth": 1,
         "isRoot": false
       }
@@ -231,22 +231,22 @@
         "type": "success",
         "rfc6901": "/x",
         "fragment": "#/x",
-        "dotNotation": "x",
+        "jsPath": "x",
         "depth": 1,
         "isRoot": false
       }
     },
     {
-      "name": "auto-dispatch-dot-notation",
-      "description": "Auto-dispatch falls back to dot notation for anything else.",
-      "requiresCapability": "dotNotation",
+      "name": "auto-dispatch-js-path",
+      "description": "Auto-dispatch falls back to JavaScript access path notation for anything else.",
+      "requiresCapability": "jsPath",
       "input": "x",
       "encoding": "auto",
       "expect": {
         "type": "success",
         "rfc6901": "/x",
         "fragment": "#/x",
-        "dotNotation": "x",
+        "jsPath": "x",
         "depth": 1,
         "isRoot": false
       }
@@ -272,11 +272,11 @@
       }
     },
     {
-      "name": "error-dot-notation-empty-segment",
-      "description": "Trailing dot in dot notation produces an empty segment and must be rejected.",
-      "requiresCapability": "dotNotation",
+      "name": "error-js-path-empty-segment",
+      "description": "Trailing dot in a JavaScript access path produces an empty segment and must be rejected.",
+      "requiresCapability": "jsPath",
       "input": "foo.",
-      "encoding": "dotNotation",
+      "encoding": "jsPath",
       "expect": {
         "type": "error",
         "errorCode": "KP-1004"
@@ -321,7 +321,7 @@
         "type": "success",
         "rfc6901": "/中文",
         "fragment": "#/%E4%B8%AD%E6%96%87",
-        "dotNotation": "中文",
+        "jsPath": "中文",
         "depth": 1,
         "isRoot": false
       }
@@ -335,7 +335,7 @@
         "type": "success",
         "rfc6901": "/😀",
         "fragment": "#/%F0%9F%98%80",
-        "dotNotation": "😀",
+        "jsPath": "😀",
         "depth": 1,
         "isRoot": false
       }
@@ -362,7 +362,7 @@
         "type": "success",
         "rfc6901": "/é",
         "fragment": "#/%C3%A9",
-        "dotNotation": "é",
+        "jsPath": "é",
         "depth": 1,
         "isRoot": false
       }
@@ -376,7 +376,7 @@
         "type": "success",
         "rfc6901": "/é",
         "fragment": "#/e%CC%81",
-        "dotNotation": "é",
+        "jsPath": "é",
         "depth": 1,
         "isRoot": false
       }

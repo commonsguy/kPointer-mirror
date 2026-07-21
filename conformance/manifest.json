@@ -1,35 +1,40 @@
 {
     "manifestFormat": "1.0",
-    "suiteVersion": "0.1.0",
+    "suiteVersion": "0.2.0",
     "files": [
         {
             "path": "algorithm/mutate.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "caseCount": 18
         },
         {
             "path": "algorithm/resolve.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "caseCount": 24
         },
         {
             "path": "error-codes.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "caseCount": 18
         },
         {
+            "path": "syntax/js-access-path.json",
+            "version": "0.2.0",
+            "caseCount": 27
+        },
+        {
             "path": "syntax/parsing.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "caseCount": 29
         },
         {
             "path": "syntax/relative-apply.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "caseCount": 16
         },
         {
             "path": "syntax/relative-compute.json",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "caseCount": 8
         }
     ]
