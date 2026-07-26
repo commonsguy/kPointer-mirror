@@ -144,6 +144,25 @@ val arr = buildJsonArray {
 Removing a key that does not exist throws `IllegalArgumentException`; removing an out-of-bounds array
 index throws `IndexOutOfBoundsException`.
 
+## Serializing a KpaPrimitive
+
+`KpaPrimitiveSerializer` bridges a backing-neutral [`KpaPrimitive`](document-model.md) to a kotlinx
+JSON primitive, so it can appear inside a `@Serializable` model with a plain `@Serializable(with =
+…)` reference:
+
+```kotlin
+@Serializable
+class Series(val values: List<@Serializable(with = KpaPrimitiveSerializer::class) KpaPrimitive>)
+
+val encoded: JsonElement = Json.encodeToJsonElement(Series(listOf(SimplePrimitive(28L), SimplePrimitive("y"))))
+// {"values":[28,"y"]}
+```
+
+An integral `KpaPrimitive` encodes as an integer (`28`, not `28.0`); this fidelity holds regardless
+of which adapter produced the value, since encoding goes through `KpaPrimitive`'s typed accessors
+rather than any one adapter's own JSON representation. Like kotlinx's own `JsonPrimitive` serializer,
+it only works with a `Json` format — using it with another format throws.
+
 ## Handing adapters to other libraries
 
 If you are integrating with generic code that consumes [`KpaStruct` or `KpaList`](document-model.md)

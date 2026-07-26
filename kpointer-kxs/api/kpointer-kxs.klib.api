@@ -65,6 +65,14 @@ final object com.commonsware.kpointer.kxs/JsonElementFactory : com.commonsware.k
     final fun withMap(kotlin.collections/Map<kotlin/String, com.commonsware.kpointer.adapter/KpaElement>): com.commonsware.kpointer.adapter/RebuildableKpaStruct // com.commonsware.kpointer.kxs/JsonElementFactory.withMap|withMap(kotlin.collections.Map<kotlin.String,com.commonsware.kpointer.adapter.KpaElement>){}[0]
 }
 
+final object com.commonsware.kpointer.kxs/KpaPrimitiveSerializer : kotlinx.serialization/KSerializer<com.commonsware.kpointer.adapter/KpaPrimitive> { // com.commonsware.kpointer.kxs/KpaPrimitiveSerializer|null[0]
+    final val descriptor // com.commonsware.kpointer.kxs/KpaPrimitiveSerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.commonsware.kpointer.kxs/KpaPrimitiveSerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): com.commonsware.kpointer.adapter/KpaPrimitive // com.commonsware.kpointer.kxs/KpaPrimitiveSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, com.commonsware.kpointer.adapter/KpaPrimitive) // com.commonsware.kpointer.kxs/KpaPrimitiveSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.commonsware.kpointer.adapter.KpaPrimitive){}[0]
+}
+
 final fun (com.commonsware.kpointer.adapter/KpaElement).com.commonsware.kpointer.kxs/toJsonElement(): kotlinx.serialization.json/JsonElement // com.commonsware.kpointer.kxs/toJsonElement|toJsonElement@com.commonsware.kpointer.adapter.KpaElement(){}[0]
 final fun (kotlinx.serialization.json/JsonArray).com.commonsware.kpointer.kxs/asKpaList(): com.commonsware.kpointer.kxs/JsonArrayAdapter // com.commonsware.kpointer.kxs/asKpaList|asKpaList@kotlinx.serialization.json.JsonArray(){}[0]
 final fun (kotlinx.serialization.json/JsonArray).com.commonsware.kpointer.kxs/mutate(kotlin/Function1<com.commonsware.kpointer.adapter/KpaListMutationScope, kotlin/Unit>): kotlinx.serialization.json/JsonArray // com.commonsware.kpointer.kxs/mutate|mutate@kotlinx.serialization.json.JsonArray(kotlin.Function1<com.commonsware.kpointer.adapter.KpaListMutationScope,kotlin.Unit>){}[0]

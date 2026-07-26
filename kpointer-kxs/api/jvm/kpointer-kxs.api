@@ -52,6 +52,15 @@ public final class com/commonsware/kpointer/kxs/JsonPrimitiveAdapter : com/commo
 	public fun renderedString ()Ljava/lang/String;
 }
 
+public final class com/commonsware/kpointer/kxs/KpaPrimitiveSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/commonsware/kpointer/kxs/KpaPrimitiveSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/commonsware/kpointer/adapter/KpaPrimitive;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/commonsware/kpointer/adapter/KpaPrimitive;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
 public final class com/commonsware/kpointer/kxs/MutationExtensionsKt {
 	public static final fun mutate (Lkotlinx/serialization/json/JsonArray;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonArray;
 	public static final fun mutate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/json/JsonObject;

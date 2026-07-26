@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `kpointer-kxs` gains `KpaPrimitiveSerializer`, a public `KSerializer<KpaPrimitive>` bridging a
+  backing-neutral `KpaPrimitive` to a kotlinx JSON primitive via a plain `@Serializable(with = …)`
+  reference. Delegates to `JsonPrimitive.serializer()`; preserves the integer/decimal distinction
+  (an integral value encodes as `28`, not `28.0`) and decodes to a `JsonPrimitiveAdapter`. Like
+  kotlinx's own `JsonPrimitive` serializer, it requires a `Json` format.
+
 ## [0.4.0] - 2026-07-21
 
 ### Changed
