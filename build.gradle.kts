@@ -16,6 +16,7 @@
 
 import io.gitlab.arturbosch.detekt.Detekt
 import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
+import org.gradle.api.tasks.SourceTask
 
 plugins {
   alias(libs.plugins.android.kotlin.multiplatform.library) apply false
@@ -36,6 +37,26 @@ plugins {
 configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
   googleStyle()
   maxWidth.set(120)
+}
+
+// ktfmt's *Scripts tasks walk each project directory for top-level *.kts scripts. The repo-root
+// .ai-jail directory is not readable, so that walk fails with "Could not read path". The plugin backs
+// the source with a FileCollectionBackedFileTree, against which a wrapping SourceTask.exclude(...)
+// filters results only *after* the (failing) walk instead of pruning the directory. Replacing the
+// source with a native project.fileTree — a DefaultConfigurableFileTree whose DirectoryFileTree
+// carries the pattern — bakes the exclusion into the walk itself, so .ai-jail is pruned before Gradle
+// reads it. The include set (top-level *.kts, non-recursive) matches the plugin's own scripts scope.
+// Applied across allprojects so a root or subproject scripts task never trips on it.
+allprojects {
+  tasks
+    .matching { it.name == "ktfmtFormatScripts" || it.name == "ktfmtCheckScripts" }
+    .configureEach {
+      (this as SourceTask).source =
+        project.fileTree(project.projectDir) {
+          include("*.kts")
+          exclude(".ai-jail", "**/.ai-jail")
+        }
+    }
 }
 
 subprojects {
