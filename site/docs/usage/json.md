@@ -71,6 +71,13 @@ val name: JsonPrimitive? = obj.primitiveAt(pointer)
 `contains` distinguishes "absent" from "present but `JsonNull`":
 
 ```kotlin
+val obj = buildJsonObject {
+    putJsonObject("user") {
+        put("name", "Alice")
+        put("nullField", JsonNull)
+    }
+}
+
 KPointer.from("/user/name") in obj                 // true
 obj.contains(KPointer.from("/user/nullField"))     // true, even though the value is JsonNull
 obj.contains(KPointer.from("/missing"))            // false
@@ -162,6 +169,14 @@ An integral `KpaPrimitive` encodes as an integer (`28`, not `28.0`); this fideli
 of which adapter produced the value, since encoding goes through `KpaPrimitive`'s typed accessors
 rather than any one adapter's own JSON representation. Like kotlinx's own `JsonPrimitive` serializer,
 it only works with a `Json` format — using it with another format throws.
+
+Decoding is the mirror operation — it always produces a `JsonPrimitiveAdapter`, regardless of which
+adapter produced the surrounding structure:
+
+```kotlin
+val series = Json.decodeFromString<Series>("""{"values":[28,"y"]}""")
+series.values[0].longOrNull   // 28
+```
 
 ## Handing adapters to other libraries
 

@@ -384,9 +384,8 @@ public value class KPointer internal constructor(private val segments: Immutable
    * emitted bracket-quoted (`['…']`) with `'` and `\` backslash-escaped, preferred over dot-form escaping for
    * readability. The empty string is not a safe dot identifier, so an empty segment is also bracket-quoted (`['']`).
    *
-   * Unlike the dot-notation serializer this replaces, this function is lossless for every segment and therefore never
-   * throws. The root pointer is emitted as `""`, so that the round-trip `fromJsPath(p.toJsPath()) == p` holds for every
-   * pointer, including [ROOT].
+   * This function is lossless for every segment and therefore never throws. The root pointer is emitted as `""`, so
+   * that the round-trip `fromJsPath(p.toJsPath()) == p` holds for every pointer, including [ROOT].
    *
    * @return The JavaScript access path string; `""` for the root pointer.
    */

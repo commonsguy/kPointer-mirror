@@ -134,6 +134,28 @@ JSON; `mapAt` / `listAt` for YAML) that return the *native* type directly (`Json
 are writing generic code across adapter families or passing values to a library that consumes
 `KpaStruct` / `KpaList` directly.
 
+## A standalone implementation for testing
+
+You don't need a JSON/YAML/XML library — or a custom adapter — just to build a `KpaStruct` /
+`KpaList` / `KpaPrimitive` tree by hand. `kpointer-adapter` ships trivial reference
+implementations you can construct directly:
+
+```kotlin
+val doc = SimpleStruct(
+    persistentMapOf(
+        "name" to SimplePrimitive("Alice"),
+        "tags" to SimpleList(persistentListOf(SimplePrimitive("a"), SimplePrimitive("b"))),
+    )
+)
+
+doc.stringAt("/name")   // "Alice"
+doc.listAt("/tags")     // the SimpleList above
+```
+
+`SimpleElementFactory` is the matching `KpaElementFactory`, so `SimpleStruct` and `SimpleList` also
+support `mutate { … }` like any other adapter. Reach for these when writing tests or ad-hoc trees
+that exercise pointer navigation without pulling in kotlinx.serialization, YamlKt, or KSoup.
+
 ## Going deeper
 
 The `kpointer-adapter` module also defines mutable variants (`RebuildableKpaStruct`,

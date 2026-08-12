@@ -44,7 +44,7 @@ public abstract class AbstractKpaList<E>(protected val backingList: List<E>) : K
    */
   override fun get(index: Int): KpaElement = wrapElement(backingList[index])
 
-  /** The number of elements in [backingList]. */
+  /** The number of elements in the list. */
   override val size: Int
     get() = backingList.size
 

@@ -54,10 +54,10 @@ public abstract class AbstractKpaStructMap<E>(protected val backingMap: Map<Stri
    */
   override fun contains(key: String): Boolean = key in backingMap
 
-  /** The set of keys present in [backingMap]. */
+  /** The set of keys present in the structure. */
   override val keys: Set<String>
     get() = backingMap.keys
 
-  /** @return A snapshot of [backingMap] with each value wrapped via [wrapElement]. */
+  /** @return A snapshot of the structure with each value wrapped via [wrapElement]. */
   override fun toMap(): Map<String, KpaElement> = backingMap.mapValues { (_, v) -> wrapElement(v) }
 }

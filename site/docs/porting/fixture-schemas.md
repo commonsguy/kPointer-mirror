@@ -54,9 +54,8 @@ Tests that a pointer string is parsed (or rejected) correctly.
 ## `syntax/js-access-path.json`
 
 A dedicated, deeper corpus for the JavaScript access path notation — same shape as
-`syntax/parsing.json`'s cases, but `encoding`/`requiresCapability` are always `"jsPath"`. Sampled
-from the vega-util `splitAccessPath` oracle vectors and representative real-world Vega-Lite
-field-accessor strings; see [JavaScript access path rules](#javascript-access-path-rules-advisory)
+`syntax/parsing.json`'s cases, but `encoding`/`requiresCapability` are always `"jsPath"`.
+Inspired by Vega-Lite field-accessor strings; see [JavaScript access path rules](#javascript-access-path-rules-advisory)
 below.
 
 ```jsonc

@@ -111,6 +111,13 @@ val name: JsonPrimitive? = obj.primitiveAt(pointer)
 `contains` distinguishes "absent" from "present and `JsonNull`":
 
 ```kotlin
+val obj = buildJsonObject {
+    putJsonObject("user") {
+        put("name", "Alice")
+        put("nullField", JsonNull)
+    }
+}
+
 KPointer.from("/user/name") in obj      // true
 obj.contains(KPointer.from("/user/nullField"))  // true even if value is JsonNull
 obj.contains(KPointer.from("/missing"))         // false

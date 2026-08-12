@@ -46,39 +46,6 @@ doc.elementNodeAt("/foo/bar")     // the native KSoup Element <bar>
     `Ksoup.parse(html)` wraps content in `html/head/body`, so address from the element you want —
     e.g. `doc.body()?.structAt("/foo")`. `Ksoup.parseXml(xml)` adds no wrapper.
 
-## A note on shape
-
-Because a list arises only from *repeated* sibling tags, the shape at a key is data-dependent:
-`/list/item` is a **struct** when there is a single `item` child but a **list** when there are
-several. When you want a list regardless of the child count, use the
-[`=children:` accessor](#shape-stable-child-lists).
-
-```xml
-<!-- one item child → struct -->
-<list><item id="a"/></list>
-
-<!-- two item children → list -->
-<list><item id="a"/><item id="b"/></list>
-```
-
-```kotlin
-val one = Ksoup.parseXml("<list><item id=\"a\"/></list>")
-val two = Ksoup.parseXml("<list><item id=\"a\"/><item id=\"b\"/></list>")
-
-one.structAt("/list/item")         // KpaStruct — the single <item>
-one.listAt("/list/item")           // null — it's a struct, not a list
-
-two.listAt("/list/item")           // KpaList of size 2
-two.structAt("/list/item")         // null — it's a list, not a struct
-```
-
-When the cardinality is not fixed by your schema, `=children:` gives a stable `KpaList` regardless:
-
-```kotlin
-one.listAt("/list/=children:item")   // KpaList of size 1
-two.listAt("/list/=children:item")   // KpaList of size 2
-```
-
 ## `=`-prefixed synthetic accessors
 
 A path segment beginning with `=` is a reserved synthetic accessor, not an attribute or child tag
@@ -147,6 +114,35 @@ doc.listAt("/root/=children:item")
 
 Because it resolves to `null` when absent, `"=children:NAME" in element` is `true` exactly when at
 least one child is named `NAME`.
+
+## A note on shape
+
+Because a list arises only from *repeated* sibling tags, the shape at a key is data-dependent:
+`/list/item` is a **struct** when there is a single `item` child but a **list** when there are
+several. When you want a list regardless of the child count, use the
+[`=children:` accessor](#shape-stable-child-lists) described above.
+
+```xml
+<!-- one item child → struct -->
+<list><item id="a"/></list>
+
+<!-- two item children → list -->
+<list><item id="a"/><item id="b"/></list>
+```
+
+```kotlin
+val one = Ksoup.parseXml("<list><item id=\"a\"/></list>")
+val two = Ksoup.parseXml("<list><item id=\"a\"/><item id=\"b\"/></list>")
+
+one.structAt("/list/item")         // KpaStruct — the single <item>
+one.listAt("/list/item")           // null — it's a struct, not a list
+
+two.listAt("/list/item")           // KpaList of size 2
+two.structAt("/list/item")         // null — it's a list, not a struct
+```
+
+When the cardinality is not fixed by your schema, `=children:` gives a stable `KpaList` regardless
+(shown above in [Shape-stable child lists](#shape-stable-child-lists)).
 
 !!! note "Synthetic keys are not iterated"
 

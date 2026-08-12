@@ -35,35 +35,27 @@ public abstract class StringKpaPrimitive : KpaPrimitive {
    */
   protected abstract val content: String
 
-  /** Always `true`. */
   final override val isString: Boolean
     get() = true
 
-  /** Always `false`. */
   final override val isBoolean: Boolean
     get() = false
 
-  /** Always `false`. */
   final override val isNumber: Boolean
     get() = false
 
-  /** Always `false`. */
   final override val isNull: Boolean
     get() = false
 
-  /** Returns [content]. */
-  final override val stringOrNull: String?
+  final override val stringOrNull: String
     get() = content
 
-  /** Always `null`. */
   final override val booleanOrNull: Boolean?
     get() = null
 
-  /** Always `null`. */
   final override val doubleOrNull: Double?
     get() = null
 
-  /** Always `null`. */
   final override val longOrNull: Long?
     get() = null
 

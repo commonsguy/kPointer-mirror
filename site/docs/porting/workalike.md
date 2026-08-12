@@ -6,16 +6,13 @@ part the fixtures cannot give you: the **translator's note** — which layers to
 to make idiomatic, and the handful of Kotlin idioms in the reference that need a conscious decision in
 your target language.
 
-It is short on purpose, and aimed squarely at *you, six months from now*, starting the port.
-
 ## What to copy verbatim, what to make idiomatic
 
 kPointer has two kinds of code, and they port differently.
 
 **Copy the *syntax and algorithm* logic verbatim.** Pointer parsing, escaping, the relative-pointer
 grammar, resolve, and mutate are pure string-and-tree algorithms with no host dependency. Their
-behavior is normative and fully pinned by `syntax/*` and `algorithm/*`. Translate them line for line;
-resist "improving" them. Every deviation is a conformance risk.
+behavior is normative and fully pinned by the `syntax/*` and `algorithm/*` conformance suites.
 
 **Make the *adapter layer* idiomatic.** The `KpaStruct` / `KpaList` / `KpaPrimitive` abstraction
 exists to bridge kPointer to *some* host tree type. In your language the natural bridge may look

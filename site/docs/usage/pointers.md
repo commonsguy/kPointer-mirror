@@ -74,7 +74,7 @@ println(a + b) // "/foo/bar"
 
 A single pointer can be emitted in any of the three encodings.
 
-### RFC 6901
+### [RFC 6901](https://datatracker.ietf.org/doc/html/rfc6901)
 
 The canonical form. Segments are separated by `/`; `~` and `/` inside a segment are escaped as `~0`
 and `~1`.
@@ -85,7 +85,7 @@ println(p[0])            // "a/b"
 println(p.toString())    // "/a~1b"  (re-encoded canonically)
 ```
 
-### URI fragment (RFC 6901 §6)
+### URI fragment ([RFC 6901 §6](https://datatracker.ietf.org/doc/html/rfc6901#section-6))
 
 A JSON Pointer can ride inside a URI fragment. `fromFragment` parses one (it must start with `#`);
 `toFragment` produces one, percent-encoding characters that are unsafe in a fragment.

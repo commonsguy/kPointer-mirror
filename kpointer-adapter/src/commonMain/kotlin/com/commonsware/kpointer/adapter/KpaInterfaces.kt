@@ -19,7 +19,7 @@
 package com.commonsware.kpointer.adapter
 
 /**
- * Common parent of every value type the JSON-Pointer abstraction can address.
+ * Common parent of every value type the object tree abstraction can address.
  *
  * Sealed so adapter implementors must pick exactly one of [KpaStruct], [KpaList], or [KpaPrimitive].
  */
@@ -88,8 +88,8 @@ public interface KpaPrimitive : KpaElement {
 /**
  * Factory of [KpaElement] values for a particular backing representation.
  *
- * Consolidates "wrap a typed value into a [KpaPrimitive]" and "rebuild a [RebuildableKpaStruct] / [RebuildableKpaList]
- * from a snapshot" responsibilities for an adapter family. Each adapter family is expected to expose a single factory
+ * Consolidates wrap a typed value into a [KpaPrimitive] and rebuild a [RebuildableKpaStruct] / [RebuildableKpaList]
+ * from a snapshot responsibilities for an adapter family. Each adapter family is expected to expose a single factory
  * instance (typically an `object`) that [RebuildableKpaStruct.factory] and [RebuildableKpaList.factory] both reference.
  *
  * The primitive helpers are member extension functions: they are only callable when a [KpaElementFactory] is the

@@ -10,7 +10,7 @@ repository. Each fixture file is a versioned JSON object containing an array of 
 A conformance runner in *any* language can deserialize these fixtures and check its own
 implementation without reading a line of Kotlin.
 
-The reference implementation dogfoods the suite: `kpointer-core` drives its own tests from the
+The reference implementation uses the suite: `kpointer-core` drives its own tests from the
 `syntax/*` fixtures and `kpointer-adapter` from the `algorithm/*` fixtures.
 
 If you are [writing a workalike in another language](workalike.md), these fixtures are your

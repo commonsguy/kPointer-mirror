@@ -45,7 +45,7 @@ Or, if some cases were skipped:
 3/4 tests passed, 1 skipped.
 ```
 
-On failure the summary and per-failure details go to stderr:
+On failure the summary and per-failure details go to `stderr`:
 
 ```
 2/4 tests passed, 2 failed.
@@ -166,11 +166,11 @@ Five mutually exclusive outcomes are possible:
 
 | Outcome | Exit code | Human mode | `--json` mode |
 |---------|-----------|------------|---------------|
-| `resolved` | `0` | Resolved value written to stdout | JSON envelope written to stdout |
-| `absent` | `0` | `(absent)` written to stdout | JSON envelope written to stdout |
-| `error` | `2` | Error code and message written to stderr | JSON envelope written to stdout |
-| `invalid-input` | `3` | Message written to stderr | JSON envelope written to stdout |
-| `crash` | `3` | Stack trace written to stderr | JSON envelope written to stdout |
+| `resolved` | `0` | Resolved value written to `stdout` | JSON envelope written to `stdout` |
+| `absent` | `0` | `(absent)` written to `stdout` | JSON envelope written to `stdout` |
+| `error` | `2` | Error code and message written to `stderr` | JSON envelope written to `stdout` |
+| `invalid-input` | `3` | Message written to `stderr` | JSON envelope written to `stdout` |
+| `crash` | `3` | Stack trace written to `stderr` | JSON envelope written to `stdout` |
 
 **resolved** — the pointer resolved to a value. In human mode the value is printed as a plain
 string (primitives) or compact JSON (objects and arrays). In `--json` mode the value appears in
@@ -191,7 +191,7 @@ JSON syntax).
 
 #### `--json` envelope schema
 
-When `--json` is given, one JSON object is always written to stdout regardless of outcome. The
+When `--json` is given, one JSON object is always written to `stdout` regardless of outcome. The
 `outcome` field identifies the variant:
 
 ```jsonc

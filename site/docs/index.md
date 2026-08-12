@@ -5,7 +5,7 @@ icon: lucide/pointer
 # kPointer
 
 **kPointer** is a family of Kotlin Multiplatform libraries for
-[RFC 6901](https://www.rfc-editor.org/rfc/rfc6901) JSON Pointer support. It provides parsing,
+[RFC 6901](https://www.rfc-editor.org/rfc/rfc6901) JSON Pointer support,. It provides parsing,
 navigation, and manipulation of JSON Pointer (and related) expressions, a generic adapter API for
 integrating any object-tree representation, and ready-made implementations for
 [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) JSON,
@@ -16,6 +16,12 @@ A *JSON Pointer* is a compact string that addresses a single value inside a tree
 `/items/0/price`, `/a~1b` — much like a filesystem path addresses a file. kPointer lets you parse
 those strings, walk them across a document, and produce new documents by setting or removing the
 value at a path.
+
+kPointer also supports:
+
+- JSON Pointer fragment notation
+- Relative JSON Pointer
+- "JavaScript access path", approximately how JavaScript code would traverse the object tree (e.g., `foo.bar`, `foo[3].bar`)
 
 Supports JVM, Android, iOS, Linux, JavaScript, and WebAssembly targets (see each module for its
 exact target list).

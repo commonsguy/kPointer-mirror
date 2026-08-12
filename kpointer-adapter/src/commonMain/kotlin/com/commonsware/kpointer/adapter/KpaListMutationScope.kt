@@ -23,7 +23,7 @@ import com.commonsware.kpointer.KPointer
 /**
  * DSL scope for applying pointer-based mutations to a [KpaList].
  *
- * Instances are created internally by [KpaList.mutate]. Use the [to] infix functions to specify mutations, and [remove]
+ * Instances are created internally by [RebuildableKpaList.mutate]. Use the [to] infix functions to specify mutations, and [remove]
  * to delete entries.
  *
  * Delegates to [KpaElementFactory] from the original list so that [toPrimitive] extensions are available directly
@@ -65,56 +65,56 @@ public class KpaListMutationScope internal constructor(private val original: Reb
    *
    * @param value The new string value.
    */
-  public infix fun String.to(value: String): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: String): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to [value].
    *
    * @param value The new boolean value.
    */
-  public infix fun String.to(value: Boolean): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: Boolean): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to [value].
    *
    * @param value The new int value.
    */
-  public infix fun String.to(value: Int): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: Int): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to [value].
    *
    * @param value The new long value.
    */
-  public infix fun String.to(value: Long): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: Long): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to [value].
    *
    * @param value The new float value.
    */
-  public infix fun String.to(value: Float): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: Float): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to [value].
    *
    * @param value The new double value.
    */
-  public infix fun String.to(value: Double): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: Double): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to null.
    *
    * @param value Must be `null`.
    */
-  public infix fun String.to(value: Nothing?): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: Nothing?): Unit = KPointer.from(this) to value
 
   /**
    * Sets the value at the pointer path [this] to [value].
    *
    * @param value The new element.
    */
-  public infix fun String.to(value: KpaElement): Unit = KPointer.from(this).to(value)
+  public infix fun String.to(value: KpaElement): Unit = KPointer.from(this) to value
 
   // KPointer.to(...) overloads
   /**
