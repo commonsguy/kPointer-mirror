@@ -128,7 +128,7 @@ abstract class com.commonsware.kpointer.adapter/StringKpaPrimitive : com.commons
     final val longOrNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.longOrNull|{}longOrNull[0]
         final fun <get-longOrNull>(): kotlin/Long? // com.commonsware.kpointer.adapter/StringKpaPrimitive.longOrNull.<get-longOrNull>|<get-longOrNull>(){}[0]
     final val stringOrNull // com.commonsware.kpointer.adapter/StringKpaPrimitive.stringOrNull|{}stringOrNull[0]
-        final fun <get-stringOrNull>(): kotlin/String? // com.commonsware.kpointer.adapter/StringKpaPrimitive.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
+        final fun <get-stringOrNull>(): kotlin/String // com.commonsware.kpointer.adapter/StringKpaPrimitive.stringOrNull.<get-stringOrNull>|<get-stringOrNull>(){}[0]
 
     final fun renderedString(): kotlin/String // com.commonsware.kpointer.adapter/StringKpaPrimitive.renderedString|renderedString(){}[0]
 }
