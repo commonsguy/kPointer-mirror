@@ -19,20 +19,20 @@ import kotlinx.serialization.json.jsonPrimitive
 
 val JsonArrayExtensionsSuite by testSuite {
   testFixture {
-      buildJsonArray {
-        add(true)
-        add(false)
-        add(null)
-        add("whatever")
-        add(1337)
-        add(3.14159f)
-        add(2.71828)
+    buildJsonArray {
+      add(true)
+      add(false)
+      add(null)
+      add("whatever")
+      add(1337)
+      add(3.14159f)
+      add(2.71828)
 
-        add(buildJsonObject { putPrimitives() })
+      add(buildJsonObject { putPrimitives() })
 
-        add(buildJsonArray { (1..10).forEach { add(it) } })
-      }
+      add(buildJsonArray { (1..10).forEach { add(it) } })
     }
+  }
     .asParameterForEach {
       test("root") { underTest -> (underTest[KPointer.ROOT] as JsonArray) shouldBeSameInstanceAs underTest }
 

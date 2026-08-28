@@ -35,12 +35,11 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("replace String leaf") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-        }
-        .mutate { "/0" to "x" }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+    }
+      .mutate { "/0" to "x" }
     result shouldBe
       buildJsonArray {
         add("x")
@@ -111,43 +110,40 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("navigate through nested JsonArray at intermediate") {
-    val result =
-      buildJsonArray {
-          add(
-            buildJsonArray {
-              add(10)
-              add(20)
-            }
-          )
+    val result = buildJsonArray {
+      add(
+        buildJsonArray {
+          add(10)
+          add(20)
         }
-        .mutate { "/0/1" to 99 }
+      )
+    }
+      .mutate { "/0/1" to 99 }
     result[0].jsonArray[1].jsonPrimitive.int shouldBe 99
   }
 
   test("navigate through mixed nesting array to object to array") {
-    val result =
-      buildJsonArray {
-          add(
-            buildJsonObject {
-              putJsonArray("scores") {
-                add(1)
-                add(2)
-                add(3)
-              }
-            }
-          )
+    val result = buildJsonArray {
+      add(
+        buildJsonObject {
+          putJsonArray("scores") {
+            add(1)
+            add(2)
+            add(3)
+          }
         }
-        .mutate { "/0/scores/2" to 100 }
+      )
+    }
+      .mutate { "/0/scores/2" to 100 }
     result[0].jsonObject["scores"]?.jsonArray[2]?.jsonPrimitive?.int shouldBe 100
   }
 
   test("append via dash on non-empty array") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-        }
-        .mutate { "/-" to "c" }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+    }
+      .mutate { "/-" to "c" }
     result shouldBe
       buildJsonArray {
         add("a")
@@ -162,12 +158,13 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("two consecutive dash appends") {
-    val result =
-      buildJsonArray { add("a") }
-        .mutate {
-          "/-" to "b"
-          "/-" to "c"
-        }
+    val result = buildJsonArray {
+      add("a")
+    }
+      .mutate {
+        "/-" to "b"
+        "/-" to "c"
+      }
     result shouldBe
       buildJsonArray {
         add("a")
@@ -177,16 +174,15 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("multiple mutations in single block") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-          add("c")
-        }
-        .mutate {
-          "/0" to "x"
-          "/2" to "z"
-        }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+      add("c")
+    }
+      .mutate {
+        "/0" to "x"
+        "/2" to "z"
+      }
     result shouldBe
       buildJsonArray {
         add("x")
@@ -241,15 +237,18 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("navigate through nested array then object") {
-    val result =
-      buildJsonArray { add(buildJsonArray { add(buildJsonObject { put("name", "old") }) }) }
-        .mutate { "/0/0/name" to "new" }
+    val result = buildJsonArray {
+      add(buildJsonArray { add(buildJsonObject { put("name", "old") }) })
+    }
+      .mutate { "/0/0/name" to "new" }
     result[0].jsonArray[0].jsonObject["name"]?.jsonPrimitive?.content shouldBe "new"
   }
 
   test("navigate through 3-level nested arrays") {
-    val result =
-      buildJsonArray { add(buildJsonArray { add(buildJsonArray { add("old") }) }) }.mutate { "/0/0/0" to "new" }
+    val result = buildJsonArray {
+      add(buildJsonArray { add(buildJsonArray { add("old") }) })
+    }
+      .mutate { "/0/0/0" to "new" }
     result[0].jsonArray[0].jsonArray[0].jsonPrimitive.content shouldBe "new"
   }
 
@@ -280,13 +279,12 @@ val JsonArrayMutationScopeSuite by testSuite {
   // --- remove() tests ---
 
   test("remove element at depth 1 via String overload") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-          add("c")
-        }
-        .mutate { remove("/1") }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+      add("c")
+    }
+      .mutate { remove("/1") }
     result shouldBe
       buildJsonArray {
         add("a")
@@ -295,13 +293,12 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("remove element at depth 1 via KPointer overload") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-          add("c")
-        }
-        .mutate { remove(KPointer.from("/0")) }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+      add("c")
+    }
+      .mutate { remove(KPointer.from("/0")) }
     result shouldBe
       buildJsonArray {
         add("b")
@@ -310,31 +307,29 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("remove key navigating through JsonObject intermediate") {
-    val result =
-      buildJsonArray {
-          add(
-            buildJsonObject {
-              put("name", "Alice")
-              put("temp", "delete")
-            }
-          )
+    val result = buildJsonArray {
+      add(
+        buildJsonObject {
+          put("name", "Alice")
+          put("temp", "delete")
         }
-        .mutate { remove("/0/temp") }
+      )
+    }
+      .mutate { remove("/0/temp") }
     result shouldBe buildJsonArray { add(buildJsonObject { put("name", "Alice") }) }
   }
 
   test("remove element navigating through nested JsonArray") {
-    val result =
-      buildJsonArray {
-          add(
-            buildJsonArray {
-              add("x")
-              add("y")
-              add("z")
-            }
-          )
+    val result = buildJsonArray {
+      add(
+        buildJsonArray {
+          add("x")
+          add("y")
+          add("z")
         }
-        .mutate { remove("/0/1") }
+      )
+    }
+      .mutate { remove("/0/1") }
     result shouldBe
       buildJsonArray {
         add(
@@ -347,30 +342,28 @@ val JsonArrayMutationScopeSuite by testSuite {
   }
 
   test("remove two elements in same mutate block") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-          add("c")
-        }
-        .mutate {
-          remove("/2")
-          remove("/1")
-        }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+      add("c")
+    }
+      .mutate {
+        remove("/2")
+        remove("/1")
+      }
     result shouldBe buildJsonArray { add("a") }
   }
 
   test("remove and set in same mutate block") {
-    val result =
-      buildJsonArray {
-          add("a")
-          add("b")
-          add("c")
-        }
-        .mutate {
-          remove("/1")
-          "/0" to "updated"
-        }
+    val result = buildJsonArray {
+      add("a")
+      add("b")
+      add("c")
+    }
+      .mutate {
+        remove("/1")
+        "/0" to "updated"
+      }
     result shouldBe
       buildJsonArray {
         add("updated")

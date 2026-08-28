@@ -201,15 +201,14 @@ val PointerExtensionsSuite by testSuite {
       result shouldBe original
     }
     test("supports remove and set in the same block") {
-      val result =
-        buildJsonObject {
-            put("a", 1)
-            put("b", 2)
-          }
-          .mutate {
-            remove("/a")
-            "/b" to 99
-          }
+      val result = buildJsonObject {
+        put("a", 1)
+        put("b", 2)
+      }
+        .mutate {
+          remove("/a")
+          "/b" to 99
+        }
       result shouldBe buildJsonObject { put("b", 99) }
     }
   }

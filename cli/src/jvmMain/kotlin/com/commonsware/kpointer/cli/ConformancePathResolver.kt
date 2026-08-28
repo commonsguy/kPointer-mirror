@@ -61,6 +61,8 @@ internal object ConformancePathResolver {
     }
   }
 
-  private fun Path.hasSchemaProperty(): Boolean =
-    runCatching { Json.parseToJsonElement(Files.readString(this)).jsonObject.containsKey("schema") }.getOrDefault(false)
+  private fun Path.hasSchemaProperty(): Boolean = runCatching {
+    Json.parseToJsonElement(Files.readString(this)).jsonObject.containsKey("schema")
+  }
+    .getOrDefault(false)
 }

@@ -31,12 +31,12 @@ internal fun JsonObjectBuilder.putPrimitives() {
 
 val JsonObjectExtensionsSuite by testSuite {
   testFixture {
-      buildJsonObject {
-        putPrimitives()
-        putJsonArray("array") { repeat(10) { add(buildJsonObject { putPrimitives() }) } }
-        putJsonObject("object") { putPrimitives() }
-      }
+    buildJsonObject {
+      putPrimitives()
+      putJsonArray("array") { repeat(10) { add(buildJsonObject { putPrimitives() }) } }
+      putJsonObject("object") { putPrimitives() }
     }
+  }
     .asParameterForEach {
       test("root") { underTest -> (underTest[KPointer.ROOT] as JsonObject) shouldBeSameInstanceAs underTest }
 

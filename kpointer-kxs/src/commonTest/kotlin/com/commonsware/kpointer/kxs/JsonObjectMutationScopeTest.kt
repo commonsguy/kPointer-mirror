@@ -104,29 +104,30 @@ val JsonObjectMutationScopeSuite by testSuite {
   }
 
   test("navigate through nested JsonObject at intermediate") {
-    val result =
-      buildJsonObject { putJsonObject("address") { put("city", "Springfield") } }
-        .mutate { "/address/city" to "Shelbyville" }
+    val result = buildJsonObject {
+      putJsonObject("address") { put("city", "Springfield") }
+    }
+      .mutate { "/address/city" to "Shelbyville" }
     result["address"]?.jsonObject["city"]?.jsonPrimitive?.content shouldBe "Shelbyville"
   }
 
   test("navigate through nested JsonArray at intermediate") {
-    val result =
-      buildJsonObject {
-          putJsonArray("scores") {
-            add(10)
-            add(20)
-            add(30)
-          }
-        }
-        .mutate { "/scores/1" to 99 }
+    val result = buildJsonObject {
+      putJsonArray("scores") {
+        add(10)
+        add(20)
+        add(30)
+      }
+    }
+      .mutate { "/scores/1" to 99 }
     result["scores"]?.jsonArray[1]?.jsonPrimitive?.int shouldBe 99
   }
 
   test("navigate through mixed nesting object to array to object") {
-    val result =
-      buildJsonObject { putJsonArray("items") { add(buildJsonObject { put("name", "Alpha") }) } }
-        .mutate { "/items/0/name" to "Beta" }
+    val result = buildJsonObject {
+      putJsonArray("items") { add(buildJsonObject { put("name", "Alpha") }) }
+    }
+      .mutate { "/items/0/name" to "Beta" }
     result["items"]?.jsonArray[0]?.jsonObject["name"]?.jsonPrimitive?.content shouldBe "Beta"
   }
 
@@ -143,16 +144,15 @@ val JsonObjectMutationScopeSuite by testSuite {
   }
 
   test("multiple mutations in single block") {
-    val result =
-      buildJsonObject {
-          put("a", 1)
-          put("b", 2)
-          put("c", 3)
-        }
-        .mutate {
-          "/a" to 10
-          "/c" to 30
-        }
+    val result = buildJsonObject {
+      put("a", 1)
+      put("b", 2)
+      put("c", 3)
+    }
+      .mutate {
+        "/a" to 10
+        "/c" to 30
+      }
     result shouldBe
       buildJsonObject {
         put("a", 10)
@@ -194,22 +194,23 @@ val JsonObjectMutationScopeSuite by testSuite {
   }
 
   test("navigate through 3-level nested objects") {
-    val result =
-      buildJsonObject { putJsonObject("a") { putJsonObject("b") { put("c", "old") } } }.mutate { "/a/b/c" to "new" }
+    val result = buildJsonObject {
+      putJsonObject("a") { putJsonObject("b") { put("c", "old") } }
+    }
+      .mutate { "/a/b/c" to "new" }
     result["a"]?.jsonObject["b"]?.jsonObject["c"]?.jsonPrimitive?.content shouldBe "new"
   }
 
   test("navigate from nested object through array") {
-    val result =
-      buildJsonObject {
-          putJsonObject("a") {
-            putJsonArray("b") {
-              add(10)
-              add(20)
-            }
-          }
+    val result = buildJsonObject {
+      putJsonObject("a") {
+        putJsonArray("b") {
+          add(10)
+          add(20)
         }
-        .mutate { "/a/b/1" to 99 }
+      }
+    }
+      .mutate { "/a/b/1" to 99 }
     result["a"]?.jsonObject["b"]?.jsonArray[1]?.jsonPrimitive?.int shouldBe 99
   }
 
@@ -226,100 +227,92 @@ val JsonObjectMutationScopeSuite by testSuite {
   // --- remove() tests ---
 
   test("remove existing key at depth 1 via String overload") {
-    val result =
-      buildJsonObject {
-          put("a", "keep")
-          put("b", "remove")
-        }
-        .mutate { remove("/b") }
+    val result = buildJsonObject {
+      put("a", "keep")
+      put("b", "remove")
+    }
+      .mutate { remove("/b") }
     result shouldBe buildJsonObject { put("a", "keep") }
   }
 
   test("remove existing key at depth 1 via KPointer overload") {
-    val result =
-      buildJsonObject {
-          put("a", "keep")
-          put("b", "remove")
-        }
-        .mutate { remove(KPointer.from("/b")) }
+    val result = buildJsonObject {
+      put("a", "keep")
+      put("b", "remove")
+    }
+      .mutate { remove(KPointer.from("/b")) }
     result shouldBe buildJsonObject { put("a", "keep") }
   }
 
   test("remove key nested inside JsonObject") {
-    val result =
-      buildJsonObject {
-          putJsonObject("address") {
-            put("city", "Springfield")
-            put("zip", "12345")
-          }
-        }
-        .mutate { remove("/address/city") }
+    val result = buildJsonObject {
+      putJsonObject("address") {
+        put("city", "Springfield")
+        put("zip", "12345")
+      }
+    }
+      .mutate { remove("/address/city") }
     result shouldBe buildJsonObject { putJsonObject("address") { put("zip", "12345") } }
   }
 
   test("remove key navigating through JsonArray intermediate") {
-    val result =
-      buildJsonObject {
-          putJsonArray("items") {
-            add(
-              buildJsonObject {
-                put("name", "Alice")
-                put("temp", "delete")
-              }
-            )
+    val result = buildJsonObject {
+      putJsonArray("items") {
+        add(
+          buildJsonObject {
+            put("name", "Alice")
+            put("temp", "delete")
           }
-        }
-        .mutate { remove("/items/0/temp") }
+        )
+      }
+    }
+      .mutate { remove("/items/0/temp") }
     result shouldBe buildJsonObject { putJsonArray("items") { add(buildJsonObject { put("name", "Alice") }) } }
   }
 
   test("remove key whose value is a JsonObject") {
-    val result =
-      buildJsonObject {
-          put("a", "keep")
-          putJsonObject("nested") { put("x", 1) }
-        }
-        .mutate { remove("/nested") }
+    val result = buildJsonObject {
+      put("a", "keep")
+      putJsonObject("nested") { put("x", 1) }
+    }
+      .mutate { remove("/nested") }
     result shouldBe buildJsonObject { put("a", "keep") }
   }
 
   test("remove key whose value is a JsonArray") {
-    val result =
-      buildJsonObject {
-          put("a", "keep")
-          putJsonArray("items") {
-            add(1)
-            add(2)
-          }
-        }
-        .mutate { remove("/items") }
+    val result = buildJsonObject {
+      put("a", "keep")
+      putJsonArray("items") {
+        add(1)
+        add(2)
+      }
+    }
+      .mutate { remove("/items") }
     result shouldBe buildJsonObject { put("a", "keep") }
   }
 
   test("remove two keys in same mutate block") {
-    val result =
-      buildJsonObject {
-          put("a", "keep")
-          put("b", "remove1")
-          put("c", "remove2")
-        }
-        .mutate {
-          remove("/b")
-          remove("/c")
-        }
+    val result = buildJsonObject {
+      put("a", "keep")
+      put("b", "remove1")
+      put("c", "remove2")
+    }
+      .mutate {
+        remove("/b")
+        remove("/c")
+      }
     result shouldBe buildJsonObject { put("a", "keep") }
   }
 
   test("remove and set in same mutate block") {
-    val result =
-      buildJsonObject {
-          put("a", "keep")
-          put("b", "remove")
-        }
-        .mutate {
-          remove("/b")
-          "/a" to "updated"
-        }
+    val result = buildJsonObject {
+      put("a", "keep")
+      put("b", "remove")
+    }
+      .mutate {
+        remove("/b")
+        "/a" to "updated"
+      }
     result shouldBe buildJsonObject { put("a", "updated") }
   }
 

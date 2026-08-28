@@ -108,7 +108,7 @@ public fun Element.elementNodeAt(path: String): Element? = elementNodeAt(KPointe
  * @return The attribute value at the specified path, or `null` if the path does not resolve to an attribute.
  */
 public fun Element.attributeAt(pointer: KPointer): String? =
-    (elementAt(pointer) as? KsoupAttributeAdapter)?.backing?.value
+  (elementAt(pointer) as? KsoupAttributeAdapter)?.backing?.value
 
 /**
  * Parses [path] via [KPointer.from] and returns the native attribute value at that path, or `null`.
