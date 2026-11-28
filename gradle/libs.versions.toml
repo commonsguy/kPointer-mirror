@@ -4,7 +4,7 @@ clikt = "5.1.0"
 android-compileSdk = "36"
 android-minSdk = "24"
 conformanceSuite = "0.2.0"
-detekt = "1.23.8"
+detekt = "2.0.0-alpha.6"
 detektifier = "0.2.0"
 dokka = "2.2.0"
 json-schema-validator = "0.5.5"
@@ -26,7 +26,7 @@ yamlkt = "0.13.0"
 
 [libraries]
 clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
-detekt-rules-libraries = { group = "io.gitlab.arturbosch.detekt", name = "detekt-rules-libraries", version.ref = "detekt" }
+detekt-rules-libraries = { group = "dev.detekt", name = "detekt-rules-libraries", version.ref = "detekt" }
 dokka-versioning-plugin = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
 json-schema-validator = { module = "io.github.optimumcode:json-schema-validator", version.ref = "json-schema-validator" }
 junit-junit4 = { module = "junit:junit", version.ref = "junit-junit4" }
@@ -39,7 +39,7 @@ yamlkt = { module = "net.mamoe.yamlkt:yamlkt", version.ref = "yamlkt" }
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 detektifier = { id = "com.commonsware.detektifier", version.ref = "detektifier" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

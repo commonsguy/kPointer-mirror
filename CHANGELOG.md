@@ -15,6 +15,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (an integral value encodes as `28`, not `28.0`) and decodes to a `JsonPrimitiveAdapter`. Like
   kotlinx's own `JsonPrimitive` serializer, it requires a `Json` format.
 
+### Changed
+
+- Migrated Detekt from `1.23.8` (`io.gitlab.arturbosch.detekt`) to `2.0.0-alpha.6` (`dev.detekt`),
+  preserving the existing `detektAll` aggregate's analysis coverage and strictness exactly.
+- `hostTest` and `hostCheck` are joined by a new `compileAllKotlin` aggregate: `hostTest` only
+  compiles a source set some module's test task depends on, so a target with main code and no tests
+  previously went uncompiled by `hostCheck`.
+- `check` and `hostCheck` now share a single hoisted `projectCheckTasks` list instead of two
+  hand-maintained compositions, and each submodule's own `check` now reaches the root `detektAll`.
+  Root `check` is materially heavier as a result — it now also runs `checkAbi`, `detektAll`,
+  `koverGateReport`, and every format check.
+- `subprojects { ... }` in the root build script is now guarded against a subproject with no build
+  file, avoiding a phantom `check` task on a source-less container project.
+- `packageConformance` now refuses to overwrite an existing `site/docs/conformance/dist/` ZIP unless
+  `-PforceConformancePackage` is passed, since every ZIP there is a permanently-retained release
+  artifact.
+
+### Removed
+
+- Deleted the vestigial `buildSrc/` directory (untracked, source-less) and the dead
+  `allprojects { ... }` workaround that reassigned ktfmt's `*Scripts` task source — the plugin's own
+  source was already equivalent.
+
 ## [0.4.0] - 2026-07-21
 
 ### Changed

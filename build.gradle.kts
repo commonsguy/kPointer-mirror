@@ -14,9 +14,11 @@
  limitations under the License.
 */
 
-import io.gitlab.arturbosch.detekt.Detekt
+import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.extensions.FailOnSeverity
 import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
-import org.gradle.api.tasks.SourceTask
+import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrLink
+import org.jetbrains.kotlin.gradle.tasks.AbstractKotlinCompileTool
 
 plugins {
   alias(libs.plugins.android.kotlin.multiplatform.library) apply false
@@ -39,30 +41,12 @@ configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
   maxWidth.set(120)
 }
 
-// ktfmt's *Scripts tasks walk each project directory for top-level *.kts scripts. The repo-root
-// .ai-jail directory is not readable, so that walk fails with "Could not read path". The plugin backs
-// the source with a FileCollectionBackedFileTree, against which a wrapping SourceTask.exclude(...)
-// filters results only *after* the (failing) walk instead of pruning the directory. Replacing the
-// source with a native project.fileTree — a DefaultConfigurableFileTree whose DirectoryFileTree
-// carries the pattern — bakes the exclusion into the walk itself, so .ai-jail is pruned before Gradle
-// reads it. The include set (top-level *.kts, non-recursive) matches the plugin's own scripts scope.
-// Applied across allprojects so a root or subproject scripts task never trips on it.
-allprojects {
-  tasks
-    .matching { it.name == "ktfmtFormatScripts" || it.name == "ktfmtCheckScripts" }
-    .configureEach {
-      (this as SourceTask).source =
-        project.fileTree(project.projectDir) {
-          include("*.kts")
-          exclude(".ai-jail", "**/.ai-jail")
-        }
-    }
-}
-
-subprojects {
+// Guard against subprojects that have no build file: applying the three plugins to a source-less
+// project produces a phantom check task that exists only to be configured.
+configure(subprojects.filter { it.buildFile.exists() }) {
   apply(plugin = "com.ncorti.ktfmt.gradle")
   apply(plugin = "com.squareup.sort-dependencies")
-  apply(plugin = "io.gitlab.arturbosch.detekt")
+  apply(plugin = "dev.detekt")
 
   configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
     googleStyle()
@@ -73,6 +57,8 @@ subprojects {
     insertBlankLines.set(true)
     check(true)
   }
+
+  tasks.matching { it.name == "check" }.configureEach { dependsOn(rootProject.tasks.named("detektAll")) }
 }
 
 dependencies {
@@ -128,9 +114,9 @@ kover {
 }
 
 detekt {
-  toolVersion = "1.23.8"
   config.setFrom("config/detekt/detekt.yml")
   buildUponDefaultConfig = true
+  failOnSeverity = FailOnSeverity.Warning
   debug = true
 }
 
@@ -222,6 +208,23 @@ val packageConformance by
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true
     from(conformanceSourceDir)
+
+    // Every dist/ ZIP is an immutable, permanently-retained release artifact (see the comment above
+    // conformanceDistDir) — re-running this task at an unbumped conformanceSuite would otherwise
+    // silently overwrite a version that's already been released. Refuse unless explicitly forced.
+    val forced = providers.gradleProperty("forceConformancePackage").isPresent
+
+    doFirst {
+      val existing = archiveFile.get().asFile
+
+      if (existing.exists() && !forced) {
+        throw GradleException(
+          "${existing.name} already exists at ${existing.parentFile} and dist/ ZIPs are never overwritten. Bump " +
+            "conformanceSuite in gradle/libs.versions.toml first, or pass -PforceConformancePackage to override " +
+            "intentionally."
+        )
+      }
+    }
   }
 
 val checksumConformancePackage by tasks.registering {
@@ -250,6 +253,19 @@ val detektAll by
     exclude("resources/", "**/build/**", "**/androidDebug/**", "**/build.gradle.kts", "**/docs/**")
   }
 
+// hostTest only compiles a source set that some module's test task depends on, so a target with main
+// code and no tests goes uncompiled by hostCheck. AbstractKotlinCompileTool is the common ancestor of
+// KotlinCompile, Kotlin2JsCompile, and KotlinNativeCompile, so matching on it reaches every
+// compilation across every target. KotlinJsIrLink is excluded: it only re-links already-typechecked
+// klibs and surfaces no new errors, and its "Production" variant collides with
+// jsNodeTest/wasmJsNodeTest's implicit dependency on the "Development" variant's output directory.
+val compileAllKotlin by tasks.registering {
+  description = "Compiles every Kotlin compilation across all submodules, tested or not"
+  allprojects.forEach { proj ->
+    dependsOn(proj.tasks.withType(AbstractKotlinCompileTool::class.java).matching { it !is KotlinJsIrLink })
+  }
+}
+
 val hostTest by tasks.registering {
   description = "Runs all non-browser tests across all submodules"
   val targetNames =
@@ -270,8 +286,6 @@ sortDependencies {
   insertBlankLines = true
   check(true)
 }
-
-tasks.check { dependsOn(checkConformanceManifest, checkConformanceSite) }
 
 // Fan out across allprojects via lazy per-project matching views (Gradle re-queries once each
 // project's task container is populated, avoiding the eager-snapshot trap of reading task names too
@@ -299,21 +313,27 @@ ktfmtRepairTasks.forEach { repairs -> repairs.configureEach { mustRunAfter(sortR
 // ktfmtCheck could run before their repair tasks in the `cleanup` graph and pass on stale content.
 formatCheckTasks.forEach { checks -> checks.configureEach { mustRunAfter(formatTasks) } }
 
+// The single source of truth for what verification the project runs. `check` consumes it directly;
+// `hostCheck` consumes it plus the two host-only additions. Keeping one list is what stops a gate
+// added to one entry point from being silently absent from the other. koverGateReport stays a bare
+// string, root-only: kPointer applies com.commonsware.kovergate at the root, where koverGateReport is
+// the aggregate that already runs every submodule's own gate task.
+val projectCheckTasks = listOf(checkAbi, detektAll, "koverGateReport", checkConformanceManifest, checkConformanceSite)
+
+tasks
+  .matching { it.name == "check" }
+  .configureEach {
+    dependsOn(projectCheckTasks)
+    dependsOn(formatCheckTasks)
+  }
+
 val hostCheck by tasks.registering {
   description =
     "Runs all non-browser verification: formatting, dependency sorting, detekt, ABI, coverage, and conformance"
   group = "verification"
-  dependsOn(hostTest, checkAbi, checkConformanceManifest, checkConformanceSite)
+  dependsOn(hostTest, compileAllKotlin)
+  dependsOn(projectCheckTasks)
   dependsOn(formatCheckTasks)
-
-  // detektAll is a root aggregate that analyzes every module's source in one pass; koverGateReport
-  // aggregates each module's coverage. Neither has the bare-name leak, and neither participates in
-  // the repair-ordering above, so they stay matched by name (root and per-subproject).
-  val aggregateCheckNames = listOf("detektAll", "koverGateReport")
-
-  dependsOn(tasks.matching { it.name in aggregateCheckNames })
-
-  subprojects.forEach { sub -> dependsOn(sub.tasks.matching { it.name in aggregateCheckNames }) }
 }
 
 tasks.register("cleanup") {

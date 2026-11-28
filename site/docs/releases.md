@@ -14,6 +14,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `28.0`) and decodes to a `JsonPrimitiveAdapter`. Requires a `Json` format, like kotlinx's own
   `JsonPrimitive` serializer. See [Serializing a KpaPrimitive](usage/json.md#serializing-a-kpaprimitive).
 
+### Changed
+
+- Migrated Detekt from `1.23.8` to `2.0.0-alpha.6`, preserving the existing analysis coverage and
+  strictness exactly — a build-tooling change with no library-behavior impact.
+- Added a `compileAllKotlin` aggregate task so every Kotlin compilation across every submodule is
+  compiled during a full local check, whether or not that target has tests.
+- Consolidated `check` and `hostCheck` onto a single shared list of verification tasks, so a gate
+  added to one entry point can no longer be silently absent from the other. Root `check` now also
+  runs the ABI check, the aggregate Detekt analysis, the coverage gate, and all format checks.
+- `packageConformance` now refuses to overwrite an already-released `dist/` ZIP unless explicitly
+  forced, since every version there is retained permanently.
+
+### Removed
+
+- Removed the vestigial, untracked `buildSrc/` directory and a dead ktfmt workaround left over from
+  an earlier build-script layout.
+
 ## 0.4.0 — 2026-07-21
 
 ### Changed
