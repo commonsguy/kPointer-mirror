@@ -61,6 +61,17 @@ configure(subprojects.filter { it.buildFile.exists() }) {
   tasks.matching { it.name == "check" }.configureEach { dependsOn(rootProject.tasks.named("detektAll")) }
 }
 
+// ktfmt-gradle 0.27.0 builds each project's `*Scripts` task source by walking the entire project directory (every
+// `build/` directory included) and filtering to top-level `.kts` files afterward. That walk races with tasks rewriting
+// `build/` outputs and fails with "Could not read path". Restrict the walk to top-level scripts, as 0.28.0 does; remove
+// this once ktfmt-gradle is upgraded.
+allprojects {
+  tasks
+    .withType<com.ncorti.ktfmt.gradle.tasks.KtfmtBaseTask>()
+    .matching { it.name.endsWith("Scripts") }
+    .configureEach { setSource(fileTree(projectDir) { include("*.kts") }) }
+}
+
 dependencies {
   detektPlugins(libs.detekt.rules.libraries)
   dokka(project(":kpointer-adapter"))
