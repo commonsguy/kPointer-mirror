@@ -227,7 +227,7 @@ public value class KPointer internal constructor(private val segments: Immutable
    * Returns the parent pointer of this pointer.
    *
    * @return The parent [KPointer], which excludes the last segment if present.
-   * @throws UnsupportedOperationException if called on the root pointer, as it has no parent.
+   * @throws IllegalStateException if called on the root pointer, as it has no parent.
    */
   public val parent: KPointer
     get() {
@@ -282,34 +282,40 @@ public value class KPointer internal constructor(private val segments: Immutable
    * Note: `Index` vs `Key` is determined without document context, using integer-string detection as a proxy for array
    * vs. object membership — consistent with JSON Pointer addressing conventions.
    *
+   * kPointer represents array indices as [Int]. A prefix larger than [Int.MAX_VALUE] always exceeds this pointer's
+   * [depth] and fails as such. An index segment, or an adjusted index, larger than [Int.MAX_VALUE] is not an index
+   * kPointer can represent: an index adjustment on it fails with [RelativeAdjustNonInteger], and `#` on it yields a
+   * [RelativePointerResult.Key].
+   *
    * @param other A valid Relative JSON Pointer string.
    * @return A [RelativePointerResult] describing the resolved location or member key/index.
-   * @throws IllegalArgumentException if [other] is not a valid Relative JSON Pointer string, if the prefix exceeds this
-   *   pointer's [depth], if an index adjustment targets a non-integer segment or would produce a negative index, or if
-   *   `#` is used when the traversed pointer is the root.
+   * @throws KPointerException if [other] is not a valid Relative JSON Pointer string ([RelativeMalformedSyntax]); if
+   *   the prefix exceeds this pointer's [depth] ([RelativeLevelsExceedDepth]); if an index adjustment is applied at the
+   *   root ([RelativeAdjustOnRoot]); if an index adjustment targets a segment that is not an integer kPointer can
+   *   represent, or would produce an index above [Int.MAX_VALUE] ([RelativeAdjustNonInteger]); if an index adjustment
+   *   would produce a negative index ([RelativeNegativeIndex]); or if `#` is used when the traversed pointer is the
+   *   root ([RelativeHashOnRoot]).
    */
   public operator fun plus(other: String): RelativePointerResult {
     val parsed = parseRelativePointer(other)
-    requireOrThrow(parsed.levelsUp <= depth) {
-      RelativeLevelsExceedDepth("Cannot navigate ${parsed.levelsUp} levels up from a pointer of depth $depth")
-    }
-
-    val afterTraversal = KPointer(segments.subList(0, depth - parsed.levelsUp).toPersistentList())
+    // A prefix too large for an Int necessarily exceeds this pointer's depth, which is itself an Int.
+    val levelsUp =
+      parsed.levelsUpDigits.toIntOrNull()?.takeIf { it <= depth }
+        ?: throw RelativeLevelsExceedDepth(
+          "Cannot navigate ${parsed.levelsUpDigits} levels up from a pointer of depth $depth"
+        )
+    val afterTraversal = KPointer(segments.subList(0, depth - levelsUp).toPersistentList())
+    val adjustment = parsed.indexAdjustment
 
     val afterAdjustment =
-      if (parsed.indexAdjustment != 0) {
+      if (adjustment != null) {
         requireOrThrow(!afterTraversal.isRoot) {
           RelativeAdjustOnRoot("Cannot apply index adjustment to the root pointer")
         }
+
         val lastSeg = afterTraversal[afterTraversal.depth - 1]
-        val idx =
-          lastSeg.toIntOrNull()
-            ?: throw RelativeAdjustNonInteger("Index adjustment requires an integer segment, got: '$lastSeg'")
-        val newIdx = idx + parsed.indexAdjustment
-        requireOrThrow(newIdx >= 0) {
-          RelativeNegativeIndex("Index adjustment would result in negative index: $newIdx")
-        }
-        afterTraversal.parent + KPointer(persistentListOf(newIdx.toString()))
+
+        afterTraversal.parent + KPointer(persistentListOf(adjustIndex(lastSeg, adjustment).toString()))
       } else {
         afterTraversal
       }
@@ -411,7 +417,7 @@ public value class KPointer internal constructor(private val segments: Immutable
    *
    * @return A [Pair] where the first element is the popped segment string and the second element is a new [KPointer]
    *   with the remaining segments.
-   * @throws UnsupportedOperationException if called on the root pointer
+   * @throws IllegalStateException if called on the root pointer, as it has no segment to pop.
    */
   public fun pop(): Pair<String, KPointer> =
     when {
@@ -456,17 +462,80 @@ private fun decodeSegment(segment: String): String {
   return decoded.toString()
 }
 
+/**
+ * A syntactically valid Relative JSON Pointer, split into its parts.
+ *
+ * The prefix is kept as its digit string, not an [Int], because the grammar puts no upper bound on it; whether it is
+ * usable depends on the base pointer's depth, which is only known when the pointer is applied.
+ *
+ * @property levelsUpDigits The non-negative integer prefix, as written (no leading zeros).
+ * @property indexAdjustment The `+N`/`-N` index adjustment, or `null` if there is none or it is zero.
+ * @property suffix The pointer to descend into after traversal; [KPointer.ROOT] if there is none.
+ * @property isKey Whether the pointer ends in `#`.
+ */
 private data class ParsedRelativePointer(
-  val levelsUp: Int,
-  val indexAdjustment: Int,
+  val levelsUpDigits: String,
+  val indexAdjustment: IndexAdjustment?,
   val suffix: KPointer,
   val isKey: Boolean,
 )
 
+/**
+ * A non-zero `+N`/`-N` index adjustment from a Relative JSON Pointer.
+ *
+ * The magnitude is kept as its digit string because the grammar puts no upper bound on it.
+ *
+ * @property isNegative Whether the adjustment is `-N` rather than `+N`.
+ * @property digits The magnitude `N`, as written (no leading zeros).
+ */
+private data class IndexAdjustment(val isNegative: Boolean, val digits: String) {
+  override fun toString(): String = (if (isNegative) "-" else "+") + digits
+}
+
 internal val Char.isAsciiDigit: Boolean
   get() = this in '0'..'9'
 
-private fun parseRelativePointerPrefix(rel: String): Pair<Int, Int> {
+/**
+ * Applies [adjustment] to the array index in [segment] and returns the adjusted index.
+ *
+ * The arithmetic is done in [Long], so it cannot overflow. kPointer represents indices as [Int], so a [segment] or an
+ * adjusted index larger than [Int.MAX_VALUE] is not an index kPointer can represent. An adjustment whose magnitude
+ * exceeds [Int.MAX_VALUE] takes any [Int] index below zero when it is `-N`, or above [Int.MAX_VALUE] when it is `+N`,
+ * so it saturates to the matching [Long] bound and fails the corresponding range check.
+ *
+ * @param segment The last segment of the traversed pointer, expected to hold an array index.
+ * @param adjustment The index adjustment to apply.
+ * @return The adjusted index.
+ * @throws RelativeAdjustNonInteger if [segment] is not an [Int], or the adjusted index exceeds [Int.MAX_VALUE].
+ * @throws RelativeNegativeIndex if the adjusted index is negative.
+ */
+private fun adjustIndex(segment: String, adjustment: IndexAdjustment): Int {
+  val index =
+    segment.toIntOrNull()
+      ?: throw RelativeAdjustNonInteger(
+        "Index adjustment requires an integer segment no larger than ${Int.MAX_VALUE}, got: '$segment'"
+      )
+  val magnitude = adjustment.digits.toIntOrNull()?.toLong()
+  val adjusted =
+    when {
+      magnitude == null -> if (adjustment.isNegative) Long.MIN_VALUE else Long.MAX_VALUE
+      adjustment.isNegative -> index - magnitude
+      else -> index + magnitude
+    }
+
+  requireOrThrow(adjusted >= 0) {
+    RelativeNegativeIndex("Index adjustment would result in a negative index: $segment$adjustment")
+  }
+  requireOrThrow(adjusted <= Int.MAX_VALUE) {
+    RelativeAdjustNonInteger(
+      "Index adjustment would exceed the largest supported index (${Int.MAX_VALUE}): $segment$adjustment"
+    )
+  }
+
+  return adjusted.toInt()
+}
+
+private fun parseRelativePointerPrefix(rel: String): Pair<String, Int> {
   var i = 0
   while (i < rel.length && rel[i].isAsciiDigit) i++
   val levelStr = rel.substring(0, i)
@@ -475,18 +544,16 @@ private fun parseRelativePointerPrefix(rel: String): Pair<Int, Int> {
     if (levelStr[0] == '0')
       throw RelativeMalformedSyntax("Relative JSON Pointer prefix must not have leading zeros: '$rel'")
   }
-  val levelsUp =
-    levelStr.toIntOrNull() ?: throw IllegalArgumentException("Relative JSON Pointer prefix is too large: '$rel'")
 
-  return levelsUp to i
+  return levelStr to i
 }
 
-private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<Int, Int> {
+private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<IndexAdjustment?, Int> {
   var i = startIdx
-  var indexAdj = 0
+  var adjustment: IndexAdjustment? = null
 
   if (rel[i] == '+' || rel[i] == '-') {
-    val sign = if (rel[i] == '+') 1 else -1
+    val isNegative = rel[i] == '-'
     i++
     requireOrThrow(i < rel.length && rel[i].isAsciiDigit) {
       RelativeMalformedSyntax("Expected digits after index adjustment sign in relative pointer: '$rel'")
@@ -500,11 +567,12 @@ private fun parseRelativePointerSuffix(rel: String, startIdx: Int): Pair<Int, In
         RelativeMalformedSyntax("Index adjustment must not have leading zeros: '$rel'")
       }
     }
-    indexAdj =
-      sign * (adjStr.toIntOrNull() ?: throw IllegalArgumentException("Index adjustment value is too large: '$rel'"))
+
+    // A zero adjustment (`+0`/`-0`) is a no-op, exactly like no adjustment at all.
+    if (adjStr != "0") adjustment = IndexAdjustment(isNegative, adjStr)
   }
 
-  return indexAdj to i
+  return adjustment to i
 }
 
 private fun parseRelativePointer(rel: String): ParsedRelativePointer {
@@ -513,29 +581,29 @@ private fun parseRelativePointer(rel: String): ParsedRelativePointer {
     RelativeMalformedSyntax("Relative JSON Pointer must start with a non-negative integer, got: '$rel'")
   }
 
-  val (levelsUp, i) = parseRelativePointerPrefix(rel)
+  val (levelsUpDigits, i) = parseRelativePointerPrefix(rel)
 
   return when {
-    i >= rel.length -> ParsedRelativePointer(levelsUp, 0, KPointer.ROOT, false)
+    i >= rel.length -> ParsedRelativePointer(levelsUpDigits, null, KPointer.ROOT, false)
     rel[i] == '#' -> {
       requireOrThrow(i == rel.length - 1) {
         RelativeMalformedSyntax("Unexpected characters after '#' in relative pointer: '$rel'")
       }
-      ParsedRelativePointer(levelsUp, 0, KPointer.ROOT, true)
+      ParsedRelativePointer(levelsUpDigits, null, KPointer.ROOT, true)
     }
     else -> {
       val (indexAdj, nextI) = parseRelativePointerSuffix(rel, i)
       when {
-        nextI >= rel.length -> ParsedRelativePointer(levelsUp, indexAdj, KPointer.ROOT, false)
+        nextI >= rel.length -> ParsedRelativePointer(levelsUpDigits, indexAdj, KPointer.ROOT, false)
         rel[nextI] == '#' -> {
           requireOrThrow(nextI == rel.length - 1) {
             RelativeMalformedSyntax("Unexpected characters after '#' in relative pointer: '$rel'")
           }
-          ParsedRelativePointer(levelsUp, indexAdj, KPointer.ROOT, true)
+          ParsedRelativePointer(levelsUpDigits, indexAdj, KPointer.ROOT, true)
         }
         rel[nextI] == '/' -> {
           val suffix = KPointer.from(rel.substring(nextI))
-          ParsedRelativePointer(levelsUp, indexAdj, suffix, false)
+          ParsedRelativePointer(levelsUpDigits, indexAdj, suffix, false)
         }
         else ->
           throw RelativeMalformedSyntax(

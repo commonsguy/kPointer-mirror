@@ -17,6 +17,10 @@
 package com.commonsware.kpointer.pointer
 
 import com.commonsware.kpointer.KPointer
+import com.commonsware.kpointer.RelativeAdjustNonInteger
+import com.commonsware.kpointer.RelativeLevelsExceedDepth
+import com.commonsware.kpointer.RelativeMalformedSyntax
+import com.commonsware.kpointer.RelativeNegativeIndex
 import com.commonsware.kpointer.RelativePointerResult
 import de.infix.testBalloon.framework.core.testSuite
 import io.kotest.assertions.throwables.shouldThrow
@@ -161,10 +165,10 @@ val KPointerTestSuite by testSuite {
       shouldThrow<IllegalArgumentException> { KPointer.from("/foo/1") + "0+01" }
     }
     test("prefix too large throws") {
-      shouldThrow<IllegalArgumentException> { KPointer.from("/foo") + "99999999999999999999999" }
+      shouldThrow<RelativeLevelsExceedDepth> { KPointer.from("/foo") + "99999999999999999999999" }
     }
     test("adjustment value too large throws") {
-      shouldThrow<IllegalArgumentException> { KPointer.from("/foo/1") + "0+99999999999999999999999" }
+      shouldThrow<RelativeAdjustNonInteger> { KPointer.from("/foo/1") + "0+99999999999999999999999" }
     }
     test("invalid character after index adjustment throws") {
       shouldThrow<IllegalArgumentException> { KPointer.from("/foo/1") + "0+1x" }
@@ -177,6 +181,52 @@ val KPointerTestSuite by testSuite {
   testSuite("plus(String) - coverage for edge cases") {
     test("negative-signed number treated as key not index") {
       KPointer.from("/values/-1") + "0#" shouldBe RelativePointerResult.Key("-1")
+    }
+  }
+
+  testSuite("plus(String) - integer limits") {
+    test("prefix beyond Int range exceeds depth") {
+      shouldThrow<RelativeLevelsExceedDepth> { KPointer.from("/a/b") + "99999999999" }
+    }
+
+    test("prefix beyond Int range still reports later syntax errors first") {
+      shouldThrow<RelativeMalformedSyntax> { KPointer.from("/a/b") + "99999999999x" }
+    }
+
+    test("negative adjustment beyond Int range yields a negative index") {
+      shouldThrow<RelativeNegativeIndex> { KPointer.from("/a/3") + "0-99999999999" }
+    }
+
+    test("positive adjustment beyond Int range is not a representable index") {
+      shouldThrow<RelativeAdjustNonInteger> { KPointer.from("/a/3") + "0+99999999999" }
+    }
+
+    test("adjustment overflowing Int is not a representable index rather than wrapping negative") {
+      shouldThrow<RelativeAdjustNonInteger> { KPointer.from("/a/${Int.MAX_VALUE}") + "0+1" }
+    }
+
+    test("adjustment landing exactly on Int.MAX_VALUE succeeds") {
+      val result = KPointer.from("/a/${Int.MAX_VALUE - 1}") + "0+1"
+
+      result shouldBe RelativePointerResult.Pointer(KPointer.from("/a/${Int.MAX_VALUE}"))
+    }
+
+    test("adjustment of Int.MAX_VALUE down to zero succeeds") {
+      val result = KPointer.from("/a/${Int.MAX_VALUE}") + "0-${Int.MAX_VALUE}"
+
+      result shouldBe RelativePointerResult.Pointer(KPointer.from("/a/0"))
+    }
+
+    test("adjustment on a segment beyond Int range is not a representable index") {
+      shouldThrow<RelativeAdjustNonInteger> { KPointer.from("/a/99999999999") + "0+1" }
+    }
+
+    test("hash on a segment beyond Int range yields a key") {
+      KPointer.from("/a/99999999999") + "0#" shouldBe RelativePointerResult.Key("99999999999")
+    }
+
+    test("zero adjustment is a no-op, even at the root") {
+      KPointer.ROOT + "0+0" shouldBe RelativePointerResult.Pointer(KPointer.ROOT)
     }
   }
 }

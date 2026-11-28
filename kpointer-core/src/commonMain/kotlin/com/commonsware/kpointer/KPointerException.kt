@@ -92,6 +92,9 @@ public class RelativeAdjustOnRoot(message: String) : KPointerException(message)
 /**
  * A Relative JSON Pointer applied an index adjustment (`+N`/`-N`) to a segment that is not a non-negative integer.
  *
+ * kPointer represents array indices as [Int], so this is also raised when the segment, or the index the adjustment
+ * would produce, is larger than [Int.MAX_VALUE] and is therefore not an index kPointer can represent.
+ *
  * @param message A human-readable description of the failure.
  */
 public class RelativeAdjustNonInteger(message: String) : KPointerException(message)

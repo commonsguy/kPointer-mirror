@@ -41,6 +41,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `-PforceConformancePackage` is passed, since every ZIP there is a permanently-retained release
   artifact.
 
+### Fixed
+
+- `KPointer.plus(String)` now raises a `KPointerException` subtype for every Relative JSON Pointer
+  failure. Previously, a prefix or index adjustment too large for an `Int` threw a plain
+  `IllegalArgumentException`, which `canonicalErrorCode()` could not map. A prefix beyond `Int` range
+  now fails with `RelativeLevelsExceedDepth` (it necessarily exceeds any pointer's depth), and a
+  `-N` adjustment beyond `Int` range with `RelativeNegativeIndex`.
+- Index-adjustment arithmetic no longer overflows. `/a/2147483647` + `"0+1"` previously wrapped to
+  `-2147483648` and failed as `RelativeNegativeIndex`; any adjustment whose result exceeds
+  `Int.MAX_VALUE`, including a `+N` adjustment beyond `Int` range, now fails with
+  `RelativeAdjustNonInteger`, since kPointer cannot represent that index. An index segment beyond
+  `Int` range was already reported as `RelativeAdjustNonInteger` and still is.
+- The KDoc for `KPointer.parent` and `KPointer.pop()` said they throw `UnsupportedOperationException`
+  on the root pointer; they have always thrown `IllegalStateException`, and now document that.
+
 ### Removed
 
 - Deleted the vestigial `buildSrc/` directory (untracked, source-less) and the dead

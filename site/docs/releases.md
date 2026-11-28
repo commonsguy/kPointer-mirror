@@ -32,6 +32,18 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `packageConformance` now refuses to overwrite an already-released `dist/` ZIP unless explicitly
   forced, since every version there is retained permanently.
 
+### Fixed
+
+- Applying a Relative JSON Pointer (`KPointer + String`) now always fails with a `KPointerException`
+  subtype. A prefix too large for an `Int` used to throw a plain `IllegalArgumentException`; it now
+  throws `RelativeLevelsExceedDepth`, as does any prefix deeper than the base pointer.
+- Index adjustments no longer overflow. A `-N` adjustment that is too large fails with
+  `RelativeNegativeIndex`. An adjustment that would produce an index above `Int.MAX_VALUE` fails with
+  `RelativeAdjustNonInteger`, because kPointer can't represent that index. Previously such an
+  adjustment could wrap around and be misreported as a negative index.
+- Corrected the API docs for `KPointer.parent` and `KPointer.pop()`. On the root pointer they throw
+  `IllegalStateException`, not the `UnsupportedOperationException` the docs used to claim.
+
 ### Removed
 
 - Removed the vestigial, untracked `buildSrc/` directory and a dead ktfmt workaround left over from

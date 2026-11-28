@@ -164,6 +164,11 @@ val idx = base + "0#"   // RelativePointerResult.Index(1)   — "1" is an intege
 val key = base + "1#"   // RelativePointerResult.Key("foo") — "foo" is a string segment
 ```
 
+An invalid or inapplicable relative pointer throws a `KPointerException` subtype, such as
+`RelativeLevelsExceedDepth` when the prefix ascends past the root. kPointer stores array indices as
+`Int`, so an index adjustment that would produce an index above `Int.MAX_VALUE` throws
+`RelativeAdjustNonInteger`, and `#` on a segment too large for an `Int` yields a `Key`.
+
 Use `-` to compute the relative pointer *from* one pointer *to* another. The result always uses the
 minimal "go-up-N, then descend" form (never an index adjustment, never a trailing `#`):
 
