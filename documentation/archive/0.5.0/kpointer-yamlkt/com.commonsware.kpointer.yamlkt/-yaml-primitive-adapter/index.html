@@ -1,0 +1,337 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>YamlPrimitiveAdapter</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script>
+<link href="../../../styles/multimodule.css" rel="Stylesheet"></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    kPointer
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/index.html&quot;}"><div class="dropdown versions-dropdown" data-role="dropdown">
+  <div class="button button_dropdown versions-dropdown-button" role="combobox" data-role="dropdown-toggle" aria-controls="versions-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select version" tabindex="0" title="0.5.0"><span class="versions-dropdown-button-text">0.5.0</span></div>
+  <div class="dropdown--list dropdown--list_positioned_left versions-dropdown-data" role="listbox" data-role="dropdown-listbox" aria-label="Versions" id="versions-listbox">
+    <div class="dropdown--header" data-remove-style="true" style="display: none"><span>Select version</span><button class="button" data-role="dropdown-toggle" aria-label="Close versions selection"><i class="ui-kit-icon ui-kit-icon_cross"></i></button></div>
+<a href="index.html" class="dropdown--option dropdown--option_active dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.5.0"><span class="dropdown--option-icon dropdown--option-icon_selected"></span><span class="dropdown--option-text">0.5.0</span></a><a href="../../../older/0.4.0/kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.4.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.4.0</span></a><a href="../../../older/0.3.0/kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.3.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.3.0</span></a><a href="../../../older/0.2.0/kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.2.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.2.0</span></a><a href="../../../not-found-version.html?v=0.1.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.1.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.1.0</span></a></div>
+  <div class="dropdown--overlay"></div>
+</div>
+</dokka-template-command>        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":kpointer-yamlkt/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kpointer-yamlkt/commonMain" data-filter=":kpointer-yamlkt/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    kPointer
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="kpointer-yamlkt::com.commonsware.kpointer.yamlkt/YamlPrimitiveAdapter///PointingToDeclaration//-1990823036">
+  <div class="breadcrumbs"><a href="../../index.html">kpointer-yamlkt</a><span class="delimiter">/</span><a href="../index.html">com.commonsware.kpointer.yamlkt</a><span class="delimiter">/</span><span class="current">YamlPrimitiveAdapter</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Yaml</span><wbr><span>Primitive</span><wbr><span><span>Adapter</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">YamlPrimitiveAdapter</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>backing<span class="token operator">: </span><span data-unresolved-link="net.mamoe.yamlkt/YamlPrimitive///PointingToDeclaration/">YamlPrimitive</span></span></span><span class="token punctuation">)</span> : <a href="../-yaml-element-adapter/index.html">YamlElementAdapter</a>, <a href="../../../kpointer-adapter/com.commonsware.kpointer.adapter/-kpa-primitive/index.html">KpaPrimitive</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://codeberg.org/commonsguy/kPointer/src/tag/0.5.0/kpointer-yamlkt/src/commonMain/kotlin/com/commonsware/kpointer/yamlkt/Adapters.kt#L209">source</a>)</span></span></div><p class="paragraph">Adapter exposing a <span data-unresolved-link="net.mamoe.yamlkt/YamlPrimitive///PointingToDeclaration/">YamlPrimitive</span> (including <span data-unresolved-link="net.mamoe.yamlkt/YamlNull///PointingToDeclaration/">YamlNull</span>) as a <a href="../../../kpointer-adapter/com.commonsware.kpointer.adapter/-kpa-primitive/index.html">KpaPrimitive</a>.</p><p class="paragraph">Primitive typing follows the YAML 1.2 core schema:</p><ul><li><p class="paragraph"><a href="is-boolean.html">isBoolean</a> is <code class="lang-kotlin">true</code> only for literals whose content is one of <code class="lang-kotlin">true</code>, <code class="lang-kotlin">True</code>, <code class="lang-kotlin">TRUE</code>, <code class="lang-kotlin">false</code>, <code class="lang-kotlin">False</code>, <code class="lang-kotlin">FALSE</code>.</p></li><li><p class="paragraph"><a href="is-number.html">isNumber</a> is <code class="lang-kotlin">true</code> for literals whose content parses via <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/index.html">String.toLongOrNull</a> or <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/index.html">String.toDoubleOrNull</a> and is not already classified as a boolean.</p></li><li><p class="paragraph"><a href="is-string.html">isString</a> is <code class="lang-kotlin">true</code> for any non-boolean, non-numeric <span data-unresolved-link="net.mamoe.yamlkt/YamlLiteral///PointingToDeclaration/">YamlLiteral</span>.</p></li></ul><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>backing</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The underlying <span data-unresolved-link="net.mamoe.yamlkt/YamlPrimitive///PointingToDeclaration/">YamlPrimitive</span>.</p></div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="1909270869%2FConstructors%2F-1990823036" anchor-label="YamlPrimitiveAdapter" id="1909270869%2FConstructors%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-yaml-primitive-adapter.html"><span>Yaml</span><wbr><span>Primitive</span><wbr><span><span>Adapter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1909270869%2FConstructors%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">backing<span class="token operator">: </span><span data-unresolved-link="net.mamoe.yamlkt/YamlPrimitive///PointingToDeclaration/">YamlPrimitive</span></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="852072905%2FProperties%2F-1990823036" anchor-label="backing" id="852072905%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="backing.html"><span><span>backing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="852072905%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="backing.html">backing</a><span class="token operator">: </span><span data-unresolved-link="net.mamoe.yamlkt/YamlPrimitive///PointingToDeclaration/">YamlPrimitive</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1545294258%2FProperties%2F-1990823036" anchor-label="booleanOrNull" id="1545294258%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="boolean-or-null.html"><span>boolean</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1545294258%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="boolean-or-null.html">booleanOrNull</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code>/<code class="lang-kotlin">false</code> parsed from the matching YAML 1.2 boolean literal; <code class="lang-kotlin">null</code> if <a href="is-boolean.html">isBoolean</a> is <code class="lang-kotlin">false</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1766415365%2FProperties%2F-1990823036" anchor-label="doubleOrNull" id="-1766415365%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="double-or-null.html"><span>double</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1766415365%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="double-or-null.html">doubleOrNull</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The literal content parsed as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> if <a href="is-number.html">isNumber</a>; <code class="lang-kotlin">null</code> otherwise.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1534852966%2FProperties%2F-1990823036" anchor-label="isBoolean" id="1534852966%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-boolean.html"><span>is</span><wbr><span><span>Boolean</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1534852966%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="is-boolean.html">isBoolean</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> if <a href="../../../kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/--root--.html">backing</a> is a <span data-unresolved-link="net.mamoe.yamlkt/YamlLiteral///PointingToDeclaration/">YamlLiteral</span> whose content matches a YAML 1.2 boolean literal.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1392009957%2FProperties%2F-1990823036" anchor-label="isNull" id="1392009957%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-null.html"><span>is</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1392009957%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="is-null.html">isNull</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> if <a href="../../../kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/--root--.html">backing</a> is <span data-unresolved-link="net.mamoe.yamlkt/YamlNull///PointingToDeclaration/">YamlNull</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1095928925%2FProperties%2F-1990823036" anchor-label="isNumber" id="-1095928925%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-number.html"><span>is</span><wbr><span><span>Number</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1095928925%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="is-number.html">isNumber</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> if <a href="../../../kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/--root--.html">backing</a> is a non-boolean <span data-unresolved-link="net.mamoe.yamlkt/YamlLiteral///PointingToDeclaration/">YamlLiteral</span> whose content parses as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> or <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2052480987%2FProperties%2F-1990823036" anchor-label="isString" id="2052480987%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-string.html"><span>is</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2052480987%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="is-string.html">isString</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> if <a href="../../../kpointer-yamlkt/com.commonsware.kpointer.yamlkt/-yaml-primitive-adapter/--root--.html">backing</a> is a <span data-unresolved-link="net.mamoe.yamlkt/YamlLiteral///PointingToDeclaration/">YamlLiteral</span> whose content is not a YAML 1.2 boolean or number.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="310588976%2FProperties%2F-1990823036" anchor-label="longOrNull" id="310588976%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="long-or-null.html"><span>long</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="310588976%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="long-or-null.html">longOrNull</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The literal content parsed as <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> if <a href="is-number.html">isNumber</a> and the content has no fractional part; <code class="lang-kotlin">null</code> otherwise.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2043922501%2FProperties%2F-1990823036" anchor-label="stringOrNull" id="-2043922501%2FProperties%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="string-or-null.html"><span>string</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2043922501%2FProperties%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="string-or-null.html">stringOrNull</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The literal content if <a href="is-string.html">isString</a>; <code class="lang-kotlin">null</code> otherwise.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-2481104%2FFunctions%2F-1990823036" anchor-label="renderedString" id="-2481104%2FFunctions%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="rendered-string.html"><span>rendered</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2481104%2FFunctions%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="rendered-string.html"><span class="token function">renderedString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Returns the literal content for <span data-unresolved-link="net.mamoe.yamlkt/YamlLiteral///PointingToDeclaration/">YamlLiteral</span>; <code class="lang-kotlin">"null"</code> for <span data-unresolved-link="net.mamoe.yamlkt/YamlNull///PointingToDeclaration/">YamlNull</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="391586346%2FFunctions%2F-1990823036" anchor-label="toYamlElement" id="391586346%2FFunctions%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-yaml-element.html"><span>to</span><wbr><span>Yaml</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="391586346%2FFunctions%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-yaml-element.html"><span class="token function">toYamlElement</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="net.mamoe.yamlkt/YamlElement///PointingToDeclaration/">YamlElement</span></div><div class="brief "><p class="paragraph">Returns the <span data-unresolved-link="net.mamoe.yamlkt/YamlPrimitive///PointingToDeclaration/">YamlPrimitive</span> backing this adapter as a <span data-unresolved-link="net.mamoe.yamlkt/YamlElement///PointingToDeclaration/">YamlElement</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1227427384%2FFunctions%2F-1990823036" anchor-label="toYamlElement" id="-1227427384%2FFunctions%2F-1990823036" data-filterable-set=":kpointer-yamlkt/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kpointer-yamlkt/commonMain" data-filterable-set=":kpointer-yamlkt/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../to-yaml-element.html"><span>to</span><wbr><span>Yaml</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1227427384%2FFunctions%2F-1990823036"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-yamlkt/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../../kpointer-adapter/com.commonsware.kpointer.adapter/-kpa-element/index.html">KpaElement</a><span class="token punctuation">.</span><a href="../to-yaml-element.html"><span class="token function">toYamlElement</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="net.mamoe.yamlkt/YamlElement///PointingToDeclaration/">YamlElement</span></div><div class="brief "><p class="paragraph">Returns the <span data-unresolved-link="net.mamoe.yamlkt/YamlElement///PointingToDeclaration/">YamlElement</span> backing <a href="../../../kpointer-adapter/com.commonsware.kpointer.adapter/-kpa-element/index.html">this</a> adapter, or throws if <a href="../../../kpointer-adapter/com.commonsware.kpointer.adapter/-kpa-element/index.html">this</a> is not a <a href="../-yaml-element-adapter/index.html">YamlElementAdapter</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

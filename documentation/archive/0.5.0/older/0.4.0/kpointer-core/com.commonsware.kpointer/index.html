@@ -1,0 +1,362 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>com.commonsware.kpointer</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script>
+<link href="../../styles/multimodule.css" rel="Stylesheet"></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    kPointer
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;com.commonsware.kpointer/index.html&quot;}"><div class="dropdown versions-dropdown" data-role="dropdown">
+  <div class="button button_dropdown versions-dropdown-button" role="combobox" data-role="dropdown-toggle" aria-controls="versions-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select version" tabindex="0" title="0.4.0"><span class="versions-dropdown-button-text">0.4.0</span></div>
+  <div class="dropdown--list dropdown--list_positioned_left versions-dropdown-data" role="listbox" data-role="dropdown-listbox" aria-label="Versions" id="versions-listbox">
+    <div class="dropdown--header" data-remove-style="true" style="display: none"><span>Select version</span><button class="button" data-role="dropdown-toggle" aria-label="Close versions selection"><i class="ui-kit-icon ui-kit-icon_cross"></i></button></div>
+<a href="../../../../kpointer-core/com.commonsware.kpointer/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.5.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.5.0</span></a><a href="index.html" class="dropdown--option dropdown--option_active dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.4.0"><span class="dropdown--option-icon dropdown--option-icon_selected"></span><span class="dropdown--option-text">0.4.0</span></a><a href="../../../0.3.0/kpointer-core/com.commonsware.kpointer/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.3.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.3.0</span></a><a href="../../../0.2.0/kpointer-core/com.commonsware.kpointer/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.2.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.2.0</span></a><a href="../../../0.1.0/kpointer-core/com.commonsware.kpointer/index.html" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.1.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.1.0</span></a></div>
+  <div class="dropdown--overlay"></div>
+</div>
+</dokka-template-command>        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":kpointer-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kpointer-core/commonMain" data-filter=":kpointer-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    kPointer
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="kpointer-core::com.commonsware.kpointer////PointingToDeclaration//-1152129325">
+  <div class="breadcrumbs"><a href="../index.html">kpointer-core</a><span class="delimiter">/</span><span class="current">com.commonsware.kpointer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1755957405%2FClasslikes%2F-1152129325" anchor-label="FragmentMalformedPercentEncoding" id="1755957405%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-fragment-malformed-percent-encoding/index.html"><span>Fragment</span><wbr><span>Malformed</span><wbr><span>Percent</span><wbr><span><span>Encoding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1755957405%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-fragment-malformed-percent-encoding/index.html">FragmentMalformedPercentEncoding</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A URI fragment pointer string contained a truncated or otherwise invalid <code class="lang-kotlin">%XX</code> percent-encoding sequence.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="938967860%2FClasslikes%2F-1152129325" anchor-label="FragmentMissingHash" id="938967860%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-fragment-missing-hash/index.html"><span>Fragment</span><wbr><span>Missing</span><wbr><span><span>Hash</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="938967860%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-fragment-missing-hash/index.html">FragmentMissingHash</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A URI fragment pointer string did not start with <code class="lang-kotlin">#</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1703498193%2FClasslikes%2F-1152129325" anchor-label="JsAccessPathMalformed" id="-1703498193%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-js-access-path-malformed/index.html"><span>Js</span><wbr><span>Access</span><wbr><span>Path</span><wbr><span><span>Malformed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1703498193%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-js-access-path-malformed/index.html">JsAccessPathMalformed</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A JavaScript access path string was syntactically malformed: an unterminated bracket or quote, an empty bracket, a dangling backslash, junk after a closing quote, or an empty/leading/trailing/double-dot segment.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1903467992%2FClasslikes%2F-1152129325" anchor-label="KPointer" id="1903467992%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-k-pointer/index.html"><span><span>KPointer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1903467992%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-k-pointer/index.html">KPointer</a></div><div class="brief "><p class="paragraph">Represents a JSON Pointer as defined in RFC 6901.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1478167835%2FClasslikes%2F-1152129325" anchor-label="KPointerException" id="1478167835%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-k-pointer-exception/index.html"><span>KPointer</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1478167835%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-k-pointer-exception/index.html">KPointerException</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a></div><div class="brief "><p class="paragraph">Base type for every failure kPointer raises while parsing a pointer string or applying a Relative JSON Pointer.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-645871399%2FClasslikes%2F-1152129325" anchor-label="PointerInvalidTildeEscape" id="-645871399%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-invalid-tilde-escape/index.html"><span>Pointer</span><wbr><span>Invalid</span><wbr><span>Tilde</span><wbr><span><span>Escape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-645871399%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-pointer-invalid-tilde-escape/index.html">PointerInvalidTildeEscape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A JSON Pointer segment contained a <code class="lang-kotlin">~</code> not immediately followed by <code class="lang-kotlin">0</code> or <code class="lang-kotlin">1</code> (including a trailing <code class="lang-kotlin">~</code>), an invalid escape sequence per RFC 6901's <code class="lang-kotlin">escaped</code> grammar rule.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1543788426%2FClasslikes%2F-1152129325" anchor-label="PointerMissingLeadingSlash" id="1543788426%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-missing-leading-slash/index.html"><span>Pointer</span><wbr><span>Missing</span><wbr><span>Leading</span><wbr><span><span>Slash</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1543788426%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-pointer-missing-leading-slash/index.html">PointerMissingLeadingSlash</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A strict RFC 6901 pointer string did not start with <code class="lang-kotlin">/</code> (and was not the empty string).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="475547358%2FClasslikes%2F-1152129325" anchor-label="RelativeAdjustNonInteger" id="475547358%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-adjust-non-integer/index.html"><span>Relative</span><wbr><span>Adjust</span><wbr><span>Non</span><wbr><span><span>Integer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="475547358%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-relative-adjust-non-integer/index.html">RelativeAdjustNonInteger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A Relative JSON Pointer applied an index adjustment (<code class="lang-kotlin">+N</code>/<code class="lang-kotlin">-N</code>) to a segment that is not a non-negative integer.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-517505490%2FClasslikes%2F-1152129325" anchor-label="RelativeAdjustOnRoot" id="-517505490%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-adjust-on-root/index.html"><span>Relative</span><wbr><span>Adjust</span><wbr><span>On</span><wbr><span><span>Root</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-517505490%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-relative-adjust-on-root/index.html">RelativeAdjustOnRoot</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A Relative JSON Pointer applied an index adjustment (<code class="lang-kotlin">+N</code>/<code class="lang-kotlin">-N</code>) when the traversed pointer was the root.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="298554383%2FClasslikes%2F-1152129325" anchor-label="RelativeHashOnRoot" id="298554383%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-hash-on-root/index.html"><span>Relative</span><wbr><span>Hash</span><wbr><span>On</span><wbr><span><span>Root</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="298554383%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-relative-hash-on-root/index.html">RelativeHashOnRoot</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A Relative JSON Pointer used the <code class="lang-kotlin">#</code> suffix when the resolved pointer was the root.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-251061756%2FClasslikes%2F-1152129325" anchor-label="RelativeLevelsExceedDepth" id="-251061756%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-levels-exceed-depth/index.html"><span>Relative</span><wbr><span>Levels</span><wbr><span>Exceed</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-251061756%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-relative-levels-exceed-depth/index.html">RelativeLevelsExceedDepth</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A Relative JSON Pointer requested more levels up than the base pointer's depth.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1904189318%2FClasslikes%2F-1152129325" anchor-label="RelativeMalformedSyntax" id="1904189318%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-malformed-syntax/index.html"><span>Relative</span><wbr><span>Malformed</span><wbr><span><span>Syntax</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1904189318%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-relative-malformed-syntax/index.html">RelativeMalformedSyntax</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A Relative JSON Pointer string was syntactically malformed (empty, no leading non-negative integer, a leading-zero number, a malformed index adjustment, or unexpected trailing characters).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-616141049%2FClasslikes%2F-1152129325" anchor-label="RelativeNegativeIndex" id="-616141049%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-negative-index/index.html"><span>Relative</span><wbr><span>Negative</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-616141049%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-relative-negative-index/index.html">RelativeNegativeIndex</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-k-pointer-exception/index.html">KPointerException</a></div><div class="brief "><p class="paragraph">A Relative JSON Pointer index adjustment (<code class="lang-kotlin">+N</code>/<code class="lang-kotlin">-N</code>) produced a negative index.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1203318410%2FClasslikes%2F-1152129325" anchor-label="RelativePointerResult" id="1203318410%2FClasslikes%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-relative-pointer-result/index.html"><span>Relative</span><wbr><span>Pointer</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1203318410%2FClasslikes%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-relative-pointer-result/index.html">RelativePointerResult</a></div><div class="brief "><p class="paragraph">The result of applying a Relative JSON Pointer (see <a href="-k-pointer/plus.html">KPointer.plus</a>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-647575413%2FFunctions%2F-1152129325" anchor-label="canonicalErrorCode" id="-647575413%2FFunctions%2F-1152129325" data-filterable-set=":kpointer-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kpointer-core/commonMain" data-filterable-set=":kpointer-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canonical-error-code.html"><span>canonical</span><wbr><span>Error</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-647575413%2FFunctions%2F-1152129325"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kpointer-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-k-pointer-exception/index.html">KPointerException</a><span class="token punctuation">.</span><a href="canonical-error-code.html"><span class="token function">canonicalErrorCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Maps this core parse/relative failure to its canonical conformance error code.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
