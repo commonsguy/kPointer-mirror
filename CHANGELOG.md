@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-28
+
 ### Added
 
 - `kpointer-kxs` gains `KpaPrimitiveSerializer`, a public `KSerializer<KpaPrimitive>` bridging a
@@ -232,7 +234,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial release, after migration from the original [cw-json](https://codeberg.org/commonsguy/cw-json) project.
 
-[Unreleased]: https://codeberg.org/commonsguy/kPointer/compare/0.4.0...HEAD
+[Unreleased]: https://codeberg.org/commonsguy/kPointer/compare/0.5.0...HEAD
+[0.5.0]: https://codeberg.org/commonsguy/kPointer/releases/tag/0.5.0
 [0.4.0]: https://codeberg.org/commonsguy/kPointer/releases/tag/0.4.0
 [0.3.0]: https://codeberg.org/commonsguy/kPointer/releases/tag/0.3.0
 [0.2.0]: https://codeberg.org/commonsguy/kPointer/releases/tag/0.2.0

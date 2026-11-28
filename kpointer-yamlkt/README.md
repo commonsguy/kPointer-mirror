@@ -29,7 +29,7 @@ This library is published on
 
 ```kotlin
 dependencies {
-    implementation("com.commonsware.kpointer:kpointer-yamlkt:0.4.0")
+    implementation("com.commonsware.kpointer:kpointer-yamlkt:0.5.0")
 }
 ```
 
@@ -37,7 +37,7 @@ dependencies {
 
 ```toml
 [versions]
-kpointer = "0.4.0"
+kpointer = "0.5.0"
 
 [libraries]
 kpointer-yamlkt = { module = "com.commonsware.kpointer:kpointer-yamlkt", version.ref = "kpointer" }

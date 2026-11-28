@@ -29,7 +29,7 @@ This library is published on [Maven Central](https://central.sonatype.com/artifa
 
 ```kotlin
 dependencies {
-    implementation("com.commonsware.kpointer:kpointer-adapter:0.4.0")
+    implementation("com.commonsware.kpointer:kpointer-adapter:0.5.0")
 }
 ```
 
@@ -37,7 +37,7 @@ dependencies {
 
 ```toml
 [versions]
-kpointer = "0.4.0"
+kpointer = "0.5.0"
 
 [libraries]
 kpointer-adapter = { module = "com.commonsware.kpointer:kpointer-adapter", version.ref = "kpointer" }

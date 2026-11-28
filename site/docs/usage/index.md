@@ -36,7 +36,7 @@ module you need; the lower layers come transitively.
 
     ```toml
     [versions]
-    kpointer = "0.4.0"
+    kpointer = "0.5.0"
 
     [libraries]
     kpointer-kxs = { module = "com.commonsware.kpointer:kpointer-kxs", version.ref = "kpointer" }
@@ -46,7 +46,7 @@ module you need; the lower layers come transitively.
 
     ```toml
     [versions]
-    kpointer = "0.4.0"
+    kpointer = "0.5.0"
 
     [libraries]
     kpointer-yamlkt = { module = "com.commonsware.kpointer:kpointer-yamlkt", version.ref = "kpointer" }
@@ -56,7 +56,7 @@ module you need; the lower layers come transitively.
 
     ```toml
     [versions]
-    kpointer = "0.4.0"
+    kpointer = "0.5.0"
 
     [libraries]
     kpointer-ksoup = { module = "com.commonsware.kpointer:kpointer-ksoup", version.ref = "kpointer" }
@@ -66,7 +66,7 @@ module you need; the lower layers come transitively.
 
     ```toml
     [versions]
-    kpointer = "0.4.0"
+    kpointer = "0.5.0"
 
     [libraries]
     kpointer-core = { module = "com.commonsware.kpointer:kpointer-core", version.ref = "kpointer" }
