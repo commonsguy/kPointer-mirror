@@ -149,6 +149,22 @@ val RelativeApplyRunnerFailureSuite by testSuite {
     (result as ConformanceResult.Failed).expected shouldBe "error"
   }
 
+  test("relativeApply error: non-KPointerException yields Failed naming the exception type") {
+    // A prefix too large for Int is rejected with IllegalArgumentException, not a KPointerException.
+    val fixture =
+      RelativeApplyFixture(
+        name = "test",
+        base = "/a/b",
+        relative = "99999999999",
+        expect = RelativeApplyResult.Error(errorCode = null),
+      )
+
+    val result = RelativeApplyConformanceRunner.runFixture(fixture)
+
+    result shouldBe
+      ConformanceResult.Failed(name = "test", expected = "KPointerException", actual = "IllegalArgumentException")
+  }
+
   // ─── parseFixtures ────────────────────────────────────────────────────────────
 
   test("relativeApply: parseFixtures throws when cases array is missing") {

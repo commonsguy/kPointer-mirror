@@ -17,6 +17,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Updated `kotlinx-serialization-json` from `1.11.0` to `1.13.0`. This is an `api` dependency of
+  `kpointer-kxs`, so consumers of that module now receive `1.13.0` transitively.
+- Updated `kotlinx-collections-immutable` from `0.5.1` to `0.5.2` (an `api` dependency of
+  `kpointer-adapter`).
+- Built with Kotlin `2.4.21` (from `2.4.10`), raising the transitive `kotlin-stdlib` requirement to
+  `2.4.21`. TestBalloon (`1.2.0`) and Poko (`0.23.2`) were bumped in lockstep.
+- Kotlin `2.4.20`+ ABI validation now also dumps the Android target, so each published module gains
+  an `api/android/` reference dump alongside its existing JVM and klib dumps. The JVM and klib dumps
+  are unchanged.
 - Migrated Detekt from `1.23.8` (`io.gitlab.arturbosch.detekt`) to `2.0.0-alpha.6` (`dev.detekt`),
   preserving the existing `detektAll` aggregate's analysis coverage and strictness exactly.
 - `hostTest` and `hostCheck` are joined by a new `compileAllKotlin` aggregate: `hostTest` only

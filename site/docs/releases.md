@@ -16,6 +16,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Updated `kotlinx-serialization-json` to `1.13.0` (from `1.11.0`). `kpointer-kxs` exposes it as an
+  `api` dependency, so projects using that module receive `1.13.0` transitively.
+- Updated `kotlinx-collections-immutable` to `0.5.2` (from `0.5.1`), an `api` dependency of
+  `kpointer-adapter`.
+- Built with Kotlin `2.4.21` (from `2.4.10`), so the transitive `kotlin-stdlib` requirement is now
+  `2.4.21`.
 - Migrated Detekt from `1.23.8` to `2.0.0-alpha.6`, preserving the existing analysis coverage and
   strictness exactly — a build-tooling change with no library-behavior impact.
 - Added a `compileAllKotlin` aggregate task so every Kotlin compilation across every submodule is

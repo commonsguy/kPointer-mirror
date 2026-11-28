@@ -57,6 +57,21 @@ val SyntaxParseCapabilitySuite by testSuite {
     }
   }
 
+  test("capability: a capability unknown to the runner does not cause a skip") {
+    val fixture =
+      SyntaxParseFixture(
+        name = "test",
+        input = "/foo",
+        encoding = SyntaxEncoding.RFC6901,
+        expect = SyntaxParseExpect.Success(rfc6901 = "/foo", fragment = "#/foo", depth = 1, isRoot = false),
+        requiresCapability = "futureCapability",
+      )
+
+    val result = SyntaxParseConformanceRunner.runFixture(fixture, noJsPath)
+
+    result shouldBe ConformanceResult.Passed(name = fixture.name)
+  }
+
   test("capability: jsPath output mismatch yields Failed when capability declared") {
     val fixture =
       SyntaxParseFixture(
